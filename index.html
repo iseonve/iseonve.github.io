@@ -487,6 +487,25 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   html body #ix-ab .ix-abh em { font-weight: 100; }
   #ix-works .ix-ct, #ix-ab .ix-steps strong, #ix-works .ix-side p, #ix-works .ix-stats strong { font-weight: 200 !important; }
 </style>
+<style id="ix-cursor-css">
+  /* cursor: a small dot, with a thin ring that follows a little behind; the ring grows pink on links and shows VIEW on project cards */
+  html body #cur, html body .sc { display: none !important; }
+  #ix-cursor { position: fixed; left: 0; top: 0; z-index: 10050; pointer-events: none; opacity: 0; transition: opacity .3s ease; }
+  html.cc #ix-cursor.on { opacity: 1; }
+  #ix-cursor .ix-cd, #ix-cursor .ix-cr { position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform; }
+  #ix-cursor .ix-cd { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #F2F2F2; transition: background .25s ease, opacity .25s ease, width .25s ease, height .25s ease, margin .25s ease; }
+  #ix-cursor .ix-cr { width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1px solid rgba(255,255,255,.45); display: grid; place-items: center;
+    transition: width .35s cubic-bezier(.2,.7,.2,1), height .35s cubic-bezier(.2,.7,.2,1), margin .35s cubic-bezier(.2,.7,.2,1), border-color .25s ease, background .25s ease; }
+  #ix-cursor .ix-cr b { font: 400 10px/1 var(--ix-mono); letter-spacing: .18em; color: #F2F2F2; opacity: 0; transition: opacity .2s ease; white-space: nowrap; }
+  #ix-cursor.link .ix-cr { width: 50px; height: 50px; margin: -25px 0 0 -25px; border-color: var(--ix-pink); }
+  #ix-cursor.link .ix-cd { background: var(--ix-pink); }
+  #ix-cursor.view .ix-cr { width: 92px; height: 92px; margin: -46px 0 0 -46px; border-color: rgba(240,105,159,.8); background: rgba(240,105,159,.14); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+  #ix-cursor.view .ix-cr b { opacity: 1; }
+  #ix-cursor.view .ix-cd { opacity: 0; }
+  #ix-cursor.down .ix-cr { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+  #ix-cursor.view.down .ix-cr { width: 80px; height: 80px; margin: -40px 0 0 -40px; }
+  @media (hover: none) { #ix-cursor { display: none; } }
+</style>
 </head>
 <body>
 <div id="root"></div>
@@ -733,6 +752,34 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
       (function fade() { var k = Math.min(1, scrollY / 200); c.style.opacity = String(1 - k); c.style.pointerEvents = k > .9 ? 'none' : ''; requestAnimationFrame(fade); })();
     }
     setTimeout(chrome, 1000);
+  })();
+  // ---- cursor: dot + trailing ring (the page hides the system cursor while html has the "cc" class) ----
+  (function cursor() {
+    if (!document.body) { requestAnimationFrame(cursor); return; }
+    var c = document.createElement('div'); c.id = 'ix-cursor'; c.setAttribute('aria-hidden', 'true');
+    c.innerHTML = '<span class="ix-cr"><b>VIEW ↗</b></span><span class="ix-cd"></span>';
+    document.body.appendChild(c);
+    var dot = c.querySelector('.ix-cd'), ring = c.querySelector('.ix-cr');
+    var mx = -100, my = -100, rx = -100, ry = -100;
+    function state(t) {
+      var card = t && t.closest && t.closest('.ix-card');
+      var link = !card && t && t.closest && t.closest('a, button, [role=button], summary, label');
+      c.classList.toggle('view', !!card); c.classList.toggle('link', !!link);
+    }
+    addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      mx = e.clientX; my = e.clientY; c.classList.add('on'); state(e.target);
+    }, { passive: true });
+    addEventListener('scroll', function () { state(document.elementFromPoint(mx, my)); }, { passive: true });
+    document.addEventListener('pointerleave', function () { c.classList.remove('on'); });
+    addEventListener('pointerdown', function () { c.classList.add('down'); });
+    addEventListener('pointerup', function () { c.classList.remove('down'); });
+    (function loop() {
+      rx += (mx - rx) * 0.2; ry += (my - ry) * 0.2;
+      dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+      ring.style.transform = 'translate(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px)';
+      requestAnimationFrame(loop);
+    })();
   })();
   var PINK = '#f0699f', HOLD = 2600;
 
