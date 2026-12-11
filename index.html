@@ -44,6 +44,9 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   /* hero: the name is replaced by the rolling headline; the old ?/! glyph is replaced by the intro overlay below */
   #stage .id { visibility: hidden !important; }
   #bang, #flash, #stage .lbl { display: none !important; }
+  /* mouse glow colour: the dot field tints the glow after the nearest hero object; with the objects gone it fell back
+     to pale peach. Shift the field's colour back to pink (grey dots have no hue, so they stay grey) */
+  #stage > canvas.dotfield { filter: hue-rotate(-38deg) saturate(3.4); }
   /* the project sections (PJ.01 privacy, PJ.02 SENSE, PJ.03 Lotte) are taken off the main page; their own pages stay */
   #page > section.head, #page > section.state, #page > section.cardsec { display: none !important; }
   /* the small "ME.00 — ABOUT" label above the About section is removed; the section itself stays */
