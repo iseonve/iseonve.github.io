@@ -590,6 +590,17 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   @media (max-width: 760px) { #ix-works .ix-cards { grid-template-columns: 1fr !important; } }
 </style>
 <style id="ix-noglow">html body #ix-glow { display: none !important; }</style>
+<style id="ix-hero-center">
+  /* first screen: no right column, no bottom line; the typing block sits in the middle */
+  html body #ix-hero { grid-template-columns: 1fr !important; border-bottom: 0 !important; }
+  html body #ix-hero .ix-hs { display: none !important; }
+  html body #ix-hero .ix-hl { align-items: center !important; padding-right: 0 !important; text-align: center; }
+  html body #ix-h { align-items: center !important; text-align: center !important; }
+  html body #ix-h .ix-row { justify-content: center !important; }
+  html body #ix-hero .ix-eye { justify-content: center !important; }
+  html body #ix-ko { text-align: center !important; }
+  html body #ix-cta { justify-content: center !important; }
+</style>
 </head>
 <body>
 <div id="root"></div>
