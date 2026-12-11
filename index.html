@@ -119,6 +119,12 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
     var c = st.querySelector('.center'); st.insertBefore(wrap, c || null);
     cb();
   }
+  (function tint() {
+    // the glow takes the colour of the nearest object; tag every (invisible) object as the pink capsule so it is only ever pink.
+    // Nothing is added to the page, only an attribute on the existing objects changes.
+    [].forEach.call(document.querySelectorAll('#stage .obj[data-obj]'), function (o) { if (o.getAttribute('data-obj') !== 'box') o.setAttribute('data-obj', 'box'); });
+    setTimeout(tint, 400);
+  })();
   var startHero = function () {};
   mountHero(function () {
     var K = [['질문', '을', '인사이트', '로', '바꾸는 디자이너'], ['불편', '을', '해결', '로', '바꾸는 디자이너'], ['데이터', '를', '기능', '으로', '바꾸는 디자이너']];
