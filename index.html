@@ -37,16 +37,21 @@ ctx.drawImage(src,x,y,sw,sh);ctx.restore();return true}})();
 (function r(){var s=document.getElementById('stage');if(s&&s.dataset.phase&&document.querySelector('.page .head')){requestAnimationFrame(function(){document.documentElement.classList.add('mp-ready')});return}requestAnimationFrame(r)})();
 setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);</script>
 <style id="no-objects">/* hero objects removed (USB, earbud case, key fob, ? capsule) */
-#stage .obj, #stage .ohit { display: none !important; }</style>
+#stage .ohit { display: none !important; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style id="ix-hero-css">
   /* hero: the name is replaced by the rolling headline; the old ?/! glyph is replaced by the intro overlay below */
   #stage .id { visibility: hidden !important; }
   #bang, #flash, #stage .lbl { display: none !important; }
-  /* mouse glow colour: the dot field tints the glow after the nearest hero object; with the objects gone it fell back
-     to pale peach. Shift the field's colour back to pink (grey dots have no hue, so they stay grey) */
-  #stage > canvas.dotfield { filter: hue-rotate(-38deg) saturate(3.4); }
+  /* mouse glow colour: the dot field tints the glow after the nearest hero object, so the objects stay where they
+     always were but are made invisible (not removed): the glow then looks exactly as it did originally */
+  html body #stage .obj { visibility: hidden !important; pointer-events: none !important; }
+  /* pinned to where they sat on the original first screen (measured at 1280x800), so the glow picks the same colours */
+  html body #stage .obj.o-lock   { position: fixed !important; left: 0 !important;      top: 44vh !important;  width: 40vw !important;   height: 40vw !important;   transform: none !important; }
+  html body #stage .obj.o-case   { position: fixed !important; left: 62.2vw !important; top: 4.5vh !important; width: 35.6vw !important; height: 35.6vw !important; transform: none !important; }
+  html body #stage .obj.o-folder { position: fixed !important; left: 13vw !important;   top: 0 !important;     width: 30vw !important;   height: 30vw !important;   transform: none !important; }
+  html body #stage .obj.o-box    { position: fixed !important; left: 63vw !important;   top: 61vh !important;  width: 20vw !important;   height: 20vw !important;   transform: none !important; }
   /* the project sections (PJ.01 privacy, PJ.02 SENSE, PJ.03 Lotte) are taken off the main page; their own pages stay */
   #page > section.head, #page > section.state, #page > section.cardsec { display: none !important; }
   /* the small "ME.00 — ABOUT" label above the About section is removed; the section itself stays */
