@@ -472,6 +472,11 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   }
 </style>
 <style id="ix-nocrop">html body #stage .crop { display: none !important; }</style>
+<style id="ix-hline">
+  /* a thin line under the header row on the first screen */
+  html body #stage header.hd, html body #stage header.hd.scrolled { padding-bottom: 22px !important; border-bottom: 1px solid rgba(255,255,255,.12) !important; transition: border-color .4s ease !important; }
+  html body.ix-scrolled:not(.ix-menu) #stage header.hd { border-bottom-color: transparent !important; }
+</style>
 </head>
 <body>
 <div id="root"></div>
