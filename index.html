@@ -58,7 +58,10 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   /* intro overlay: draws the ? and ! above the hero until the ! has landed in the logo */
   #ix-intro { position: fixed; inset: 0; z-index: 9999; pointer-events: none; transition: opacity 450ms ease; }  /* no background of its own: the hero's dot field shows through */
   #ix-intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  html.ix-done #stage .chrome { opacity: 1 !important; visibility: visible !important; }
+  body.ix-done #stage .chrome { opacity: 1 !important; visibility: visible !important; }
+  /* during the flight: the header is already shown, with the logo's i left empty for the ! to land in */
+  body.ix-hdr #stage header.hd { opacity: 1 !important; visibility: visible !important; transition: opacity 500ms ease; }
+  body.ix-run #stage header.hd .logo b { opacity: 0 !important; }
   #stage header.hd .logo b.ix-land { display: inline-block; animation: ixland 900ms ease-out; }
   @keyframes ixland { 0% { text-shadow: 0 0 2px #fff, 0 0 28px rgba(240,105,159,1), 0 0 60px rgba(240,105,159,.9); transform: scale(1.35); } 100% { text-shadow: none; transform: scale(1); } }
 </style>
@@ -161,7 +164,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   // ---- intro: grey dot ? -> pink !, which flips and flies into the logo as its i ----
   function logoI() { return document.querySelector('#stage header.hd .logo b'); }
   function finish() {
-    root.classList.add('ix-done'); root.classList.remove('lock');
+    document.body.classList.add('ix-done'); document.body.classList.remove('ix-run'); root.classList.remove('lock');
     var b = logoI(); if (b) b.classList.add('ix-land');
     var ov = document.getElementById('ix-intro'); if (ov) { ov.style.opacity = '0'; setTimeout(function () { ov.remove(); }, 500); }
     startHero();
@@ -178,7 +181,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   size(); addEventListener('resize', size);
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function cl(t) { return Math.max(0, Math.min(1, t)); }
-  var G = [110, 110, 116], Kc = [240, 105, 159], t0 = performance.now(), done = false, tgt = null;
+  var G = [110, 110, 116], Kc = [240, 105, 159], t0 = 0, done = false, tgt = null;
   function target() {
     var b = logoI();
     if (!b) return { x: 64, y: 57, s: 22 / (7 * P) };
@@ -191,6 +194,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
     if (f > 0 && f < 1) { ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fillRect(0, 0, Wd, Ht); ctx.restore(); }
     else ctx.clearRect(0, 0, Wd, Ht);
     var m = ease(cl((t - 1300) / 800));
+    if (t > 2300) document.body.classList.add('ix-hdr');
     if (f > 0 && !tgt) tgt = target();
     var cx = gx, cy = gy, sc = 1, ang = 0;
     if (tgt) { cx = gx + (tgt.x - gx) * f; cy = gy + (tgt.y - gy) * f; sc = 1 + (tgt.s - 1) * Math.pow(f, 2.2); ang = Math.PI * f; }
@@ -209,7 +213,16 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
     if (t > 4050 && !done) { done = true; finish(); return; }
     requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  // start only once the page is ready to be seen (logo in place, fonts loaded), so the whole ? -> ! -> logo is visible
+  document.body.classList.add('ix-run');
+  var waited = performance.now();
+  (function ready() {
+    var ok = logoI() && root.classList.contains('mp-ready');
+    if (!ok && performance.now() - waited < 6000) { requestAnimationFrame(ready); return; }
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
+      size(); t0 = performance.now(); requestAnimationFrame(frame);
+    });
+  })();
 })();
 </script>
 </body>
