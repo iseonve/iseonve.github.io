@@ -1,202 +1,207 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<base target="_top">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>iseo Kim — Unstuck by Design</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#171717">
+<title>iseo Kim — Unstuck by Design</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#171717">
 <meta name="description" content="사용자의 물음표를 느낌표로 바꾸는 UI/UX 디자이너 김이서의 포트폴리오">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Doto:wght@800;900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
-<style>
-  /* first screen: the rolling headline. Below it, main-backup.html (the previous main: objects + project chapters) */
-  :root { --bg: #171717; --pink: #f0699f; --fg: #F2F2F2; --dim: #8A8A8E; --mono: 'JetBrains Mono', ui-monospace, monospace; --text: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font-family: var(--mono); overflow: hidden; }
-  a { color: inherit; text-decoration: none; }
-  .snap { height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; }
-  section { position: relative; height: 100%; scroll-snap-align: start; overflow: hidden; }
-  .s1 { background-color: var(--bg); background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.3px); background-size: 14px 14px; }
-  .s1::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 48%, rgba(23,23,23,0) 0%, rgba(23,23,23,.85) 70%); pointer-events: none; }
-  header { position: absolute; inset: 0 0 auto 0; height: 84px; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; z-index: 3; }
-  .logo { font-weight: 700; font-size: 19px; letter-spacing: -.01em; }
-  .logo b { color: var(--pink); font-weight: 700; text-shadow: 0 0 12px rgba(240,105,159,.55); }
-  nav { display: flex; gap: 28px; font-size: 11px; letter-spacing: .18em; color: #BDBDBD; }
-  nav a:hover { color: #fff; }
-  nav .car { display: inline-block; margin-left: 6px; width: 0; height: 0; border-left: 3px solid transparent; border-right: 3px solid transparent; border-top: 4px solid var(--pink); vertical-align: middle; }
-  main { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; }
-  h1 { margin: 0; font-family: 'Doto', var(--mono); font-weight: 900; font-size: clamp(30px, 5.3vw, 70px); line-height: 1.12; letter-spacing: .01em; text-transform: uppercase; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  .row { display: flex; align-items: center; justify-content: center; gap: .32em; min-height: 1.12em; }
-  .w { display: inline-flex; align-items: center; gap: 10px; transition: color 600ms ease, text-shadow 600ms ease; }
-  .w.k { text-shadow: 0 0 18px rgba(240,105,159,.45); }
-  .dot { width: .2em; height: .2em; background: var(--pink); box-shadow: 0 0 10px rgba(240,105,159,.8); display: none; }
-  .w.cur .dot { display: inline-block; animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  .ko { margin: 0; font-family: var(--text); font-weight: 500; font-size: clamp(14px, 1.3vw, 17px); letter-spacing: -.01em; color: #D6D6DA; transition: opacity 220ms ease; }
-  .ko b { font-weight: 500; color: var(--pink); }
-  .hint { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 9px; letter-spacing: .34em; color: #6A6A70; cursor: pointer; background: none; border: 0; font-family: var(--mono); }
-  .mouse { width: 14px; height: 22px; border: 1px solid #55555A; border-radius: 8px; position: relative; }
-  .mouse::after { content: ''; position: absolute; left: 50%; top: 5px; width: 2px; height: 4px; margin-left: -1px; background: var(--pink); animation: wheel 1.6s ease infinite; }
-  @keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(7px); opacity: 0; } }
-  header, main, .hint { transition: opacity 700ms ease; }
-  body.pre header, body.pre main, body.pre .hint { opacity: 0; }
-  body.pre.hdr header { opacity: 1; }
-  body.pre .logo b { opacity: 0; }
-  .logo b { display: inline-block; }
-  .logo b.land { animation: land 900ms ease-out; }
-  @keyframes land { 0% { text-shadow: 0 0 2px #fff, 0 0 28px rgba(240,105,159,1), 0 0 60px rgba(240,105,159,.9); transform: scale(1.35); } 100% { text-shadow: 0 0 12px rgba(240,105,159,.55); transform: scale(1); } }
-  #intro { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
-  .s2 iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--bg); }
-  @media (max-width: 700px) { header { padding: 0 20px; } nav { gap: 16px; font-size: 10px; } }
-  @media (prefers-reduced-motion: reduce) { .snap { scroll-behavior: auto; } }
+<link rel="stylesheet" href="main/app.css?v=1794877652">
+<link rel="stylesheet" href="main/tone.css?v=1794877652">
+<style>html,body{background:#171717}
+/* hold the page back until the intro stage is up, so a reload never flashes the half-styled chapters */
+#root{opacity:0;transition:opacity .35s ease}html.mp-ready #root{opacity:1}</style>
+<script>
+/* SENSE symbol on the earbuds case screen (replaces the word): violet, glowing, on the screen's dark ground */
+(function(){var img=new Image(),ok=false,wait=[];img.onload=function(){ok=true;wait.splice(0).forEach(function(f){try{f()}catch(e){}})};img.src='img/sense-symbol.png';
+window.__senseSym=function(ctx,w,h,col,redo){if(!ok){wait.push(redo);return false}
+ctx.save();ctx.shadowBlur=0;ctx.fillStyle=(col&&col.bg)||'#05030a';ctx.fillRect(0,0,w,h);
+var sh=h*.62,sw=sh*img.width/img.height,x=(w-sw)/2,y=(h-sh)/2;
+var c=document.createElement('canvas');c.width=img.width*8;c.height=img.height*8;var g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(img,0,0,c.width,c.height);g.globalCompositeOperation='source-in';g.fillStyle=(col&&col.ink)||'#b98bff';g.fillRect(0,0,c.width,c.height);
+ctx.shadowColor=(col&&col.glow)||'rgba(154,75,255,.9)';ctx.shadowBlur=26;ctx.drawImage(c,x,y,sw,sh);ctx.shadowBlur=10;ctx.drawImage(c,x,y,sw,sh);
+ctx.shadowBlur=0;ctx.fillStyle='rgba(0,0,0,.16)';for(var k=0;k<h;k+=4)ctx.fillRect(0,k,w,1);ctx.restore();return true}})();
+</script>
+<script>
+/* hover on a first-screen object: its screen shows the project's mark */
+window.__isHov=function(n){var o=document.querySelector('.obj[data-obj="'+n+'"]');return !!(o&&o.classList.contains('hov'))};
+(function(){var L={sense:['img/sense-symbol.png','#b98bff','rgba(154,75,255,.9)',.62],gpt:['img/chatgpt-mark.png','#7dffae','rgba(43,255,126,.85)',.62],lotte:['img/lotte-glyph.png','#ff6a5a','rgba(255,77,61,.9)',.78]},I={};
+Object.keys(L).forEach(function(k){var im=new Image();im.onload=function(){I[k].ok=true;I[k].w.splice(0).forEach(function(f){try{f()}catch(e){}})};I[k]={im:im,ok:false,w:[]};im.src=L[k][0]});
+window.__drawLogo=function(ctx,w,h,k,redo){var e=I[k],cfg=L[k];if(!e)return false;if(!e.ok){redo&&e.w.push(redo);return false}var img=e.im;
+ctx.save();ctx.shadowBlur=0;ctx.fillStyle='#030304';ctx.fillRect(0,0,w,h);var sh=h*cfg[3],sw=sh*img.width/img.height;if(sw>w*.8){sw=w*.8;sh=sw*img.height/img.width}var x=(w-sw)/2,y=(h-sh)/2,src=img;
+if(cfg[1]){var c=document.createElement('canvas');c.width=img.width*8;c.height=img.height*8;var g=c.getContext('2d');g.drawImage(img,0,0,c.width,c.height);g.globalCompositeOperation='source-in';g.fillStyle=cfg[1];g.fillRect(0,0,c.width,c.height);src=c;ctx.shadowColor=cfg[2];ctx.shadowBlur=26;ctx.drawImage(src,x,y,sw,sh);ctx.shadowBlur=10}
+ctx.drawImage(src,x,y,sw,sh);ctx.restore();return true}})();
+</script>
+<script>try{history.scrollRestoration='manual'}catch(e){}window.scrollTo(0,0);
+(function r(){var s=document.getElementById('stage');if(s&&s.dataset.phase&&document.querySelector('.page .head')){requestAnimationFrame(function(){document.documentElement.classList.add('mp-ready')});return}requestAnimationFrame(r)})();
+setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);</script>
+<style id="no-objects">/* hero objects removed (USB, earbud case, key fob, ? capsule) */
+#stage .obj, #stage .ohit { display: none !important; }</style>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style id="ix-hero-css">
+  /* hero: the name is replaced by the rolling headline; the old ?/! glyph is replaced by the intro overlay below */
+  #stage .id { visibility: hidden !important; }
+  #bang, #flash, #stage .lbl { display: none !important; }
+  /* the old intro draws its own ? and ! into the dot field; keep the field hidden until that intro is over */
+  #stage:not(.typed) > canvas.dotfield { opacity: 0 !important; }
+  #ix-hero { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; pointer-events: none; opacity: 0; transition: opacity 700ms ease; }
+  html.ix-on #ix-hero { opacity: 1; }
+  #ix-h { margin: 0; font-family: 'Doto', 'JetBrains Mono', monospace; font-weight: 900; font-size: clamp(30px, 5.3vw, 70px); line-height: 1.12; letter-spacing: .01em; text-transform: uppercase; text-align: center; color: #F2F2F2; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  #ix-h .row { display: flex; align-items: center; justify-content: center; gap: .32em; min-height: 1.12em; }
+  #ix-h .w { display: inline-flex; align-items: center; gap: 10px; transition: color 600ms ease; }
+  #ix-h .w.k { text-shadow: 0 0 18px rgba(240,105,159,.45); }
+  #ix-h .dot { width: .2em; height: .2em; background: #f0699f; box-shadow: 0 0 10px rgba(240,105,159,.8); display: none; }
+  #ix-h .w.cur .dot { display: inline-block; animation: ixblink 1s steps(1) infinite; }
+  @keyframes ixblink { 50% { opacity: 0; } }
+  #ix-ko { margin: 0; font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: clamp(14px, 1.3vw, 17px); letter-spacing: -.01em; color: #D6D6DA; transition: opacity 220ms ease; }
+  #ix-ko b { font-weight: 500; color: #f0699f; }
+  /* intro overlay: covers the page until the ! has landed in the logo */
+  #ix-intro { position: fixed; inset: 0; z-index: 9999; pointer-events: none; background-color: #171717; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.3px); background-size: 14px 14px; transition: opacity 450ms ease; }
+  #ix-intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  html.ix-done #ix-intro { opacity: 0; }
+  html.ix-gone #ix-intro { display: none; }
+  html.ix-done #stage .chrome { opacity: 1 !important; visibility: visible !important; }
+  #stage header.hd .logo b.ix-land { display: inline-block; animation: ixland 900ms ease-out; }
+  @keyframes ixland { 0% { text-shadow: 0 0 2px #fff, 0 0 28px rgba(240,105,159,1), 0 0 60px rgba(240,105,159,.9); transform: scale(1.35); } 100% { text-shadow: none; transform: scale(1); } }
 </style>
 </head>
-<body class="pre">
-<div class="snap" id="snap">
-  <section class="s1" id="s1">
-    <header>
-      <a class="logo" href="index.html" aria-label="iseo Kim"><b>i</b>seo Kim</a>
-      <nav><a href="#works" data-go="works">PROJECT<span class="car"></span></a><a href="about.html">ABOUT</a><a href="#contact" data-go="contact">CONTACT</a></nav>
-    </header>
-    <main>
-      <h1 id="h" aria-label="The designer who turns questions into insights"></h1>
-      <p class="ko" id="ko" lang="ko"><b id="n1">물음표</b><span id="p1">를</span> <b id="n2">느낌표</b><span id="p2">로</span> <span id="k3">바꾸는 디자이너</span></p>
-    </main>
-    <button class="hint" id="hint" type="button"><span class="mouse"></span>SCROLL TO SEE THE WORKS</button>
-    <canvas id="intro" aria-hidden="true"></canvas>
-  </section>
-  <section class="s2" id="s2">
-    <!-- the previous main (objects + project chapters), kept as main-backup.html -->
-    <iframe id="works" src="main-backup.html" title="iseo Kim — projects" loading="eager"></iframe>
-  </section>
-</div>
+<body>
+<div id="root"></div>
+<script type="module" src="main/app.js?v=1794877652"></script>
+<script src="main/tone.js?v=1794877652" defer></script>
+<div id="ix-intro" aria-hidden="true"><canvas id="ix-cv"></canvas></div>
 <script>
 (function () {
-  // links from the subpages (index.html#works, index.html#contact) skip the intro and open the works below
-  var hash = location.hash.replace('#', ''), fr = document.getElementById('works');
-  window.goWorks = function (where) {
-    if (where) fr.src = 'main-backup.html#' + where;
-    document.getElementById('s2').scrollIntoView();
-  };
-  if (hash) { window.__skipIntro = true; fr.src = 'main-backup.html#' + hash; }
-  [].forEach.call(document.querySelectorAll('[data-go]'), function (a) {
-    a.addEventListener('click', function (e) { e.preventDefault(); window.goWorks(a.getAttribute('data-go') === 'contact' ? 'contact' : ''); });
-  });
-  document.getElementById('hint').addEventListener('click', function () { window.goWorks(''); });
-})();
-(function () {
-  // Korean subline: changes with each English keyword pair
-  var K = [['질문', '을', '인사이트', '로', '바꾸는 디자이너'], ['불편', '을', '해결', '로', '바꾸는 디자이너'], ['데이터', '를', '기능', '으로', '바꾸는 디자이너']];
-  var FIRST = ['물음표', '를', '느낌표', '로', '바꾸는 디자이너'];
-  var ko = document.getElementById('ko'), cur = -1;
-  var ids = ['n1', 'p1', 'n2', 'p2', 'k3'].map(function (i) { return document.getElementById(i); });
-  window.onHeroPair = function (k) {
-    if (k === cur) return;
-    cur = k; ko.style.opacity = 0;
-    setTimeout(function () { var v = k < 0 ? FIRST : K[k]; ids.forEach(function (el, n) { el.textContent = v[n]; }); ko.style.opacity = 1; }, 230);
-  };
-})();
-(function () {
-  // headline: ? and ! are typed over by keyword pairs, one pair at a time
+  var root = document.documentElement;
+  var skip = !!location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches;
   var PINK = '#f0699f', HOLD = 2600;
-  var A = ['Questions', 'Pain points', 'Data'], B = ['Insights', 'Solutions', 'Functions'];
-  var W = [['The', 0], ['designer', 0], ['who', 1], ['turns', 1], ['#1', 1], ['into', 2], ['#2', 2]];
-  var s = { x1: '?', x2: '!', line: 0 };
-  var h = document.getElementById('h');
-  var rows = [0, 1, 2].map(function () { var r = document.createElement('span'); r.className = 'row'; h.appendChild(r); return r; });
-  var els = W.map(function (w) {
-    var el = document.createElement('span'); el.className = 'w'; el.setAttribute('aria-hidden', 'true');
-    var t = document.createElement('span'); var d = document.createElement('span'); d.className = 'dot';
-    el.appendChild(t); el.appendChild(d); rows[w[1]].appendChild(el);
-    if (w[0][0] === '#') { el.classList.add('k'); }
-    return { el: el, t: t, key: w[0] };
-  });
-  function render() {
-    els.forEach(function (o) {
-      var k = o.key;
-      o.t.textContent = k === '#1' ? s.x1 : k === '#2' ? s.x2 : k;
-      o.el.style.color = (k === '#1' || k === '#2') ? PINK : '#F2F2F2';
-      o.el.classList.toggle('cur', (k === '#1' && s.line === 1) || (k === '#2' && s.line === 2));
+
+  // ---- headline, placed in the hero where the name used to be ----
+  function mountHero(cb) {
+    var st = document.getElementById('stage');
+    if (!st) { requestAnimationFrame(function () { mountHero(cb); }); return; }
+    if (document.getElementById('ix-hero')) { cb(); return; }
+    var wrap = document.createElement('div'); wrap.id = 'ix-hero';
+    wrap.innerHTML = '<h1 id="ix-h" aria-label="The designer who turns questions into insights"></h1>' +
+      '<p id="ix-ko" lang="ko"><b>물음표</b><span>를</span> <b>느낌표</b><span>로</span> <span>바꾸는 디자이너</span></p>';
+    var c = st.querySelector('.center'); st.insertBefore(wrap, c || null);
+    cb();
+  }
+  var startHero = function () {};
+  mountHero(function () {
+    var K = [['질문', '을', '인사이트', '로', '바꾸는 디자이너'], ['불편', '을', '해결', '로', '바꾸는 디자이너'], ['데이터', '를', '기능', '으로', '바꾸는 디자이너']];
+    var FIRST = ['물음표', '를', '느낌표', '로', '바꾸는 디자이너'];
+    var ko = document.getElementById('ix-ko'), kids = [].slice.call(ko.children), curK = -1;
+    function onPair(k) {
+      if (k === curK) return; curK = k; ko.style.opacity = 0;
+      setTimeout(function () { var v = k < 0 ? FIRST : K[k]; kids.forEach(function (el, n) { el.textContent = v[n]; }); ko.style.opacity = 1; }, 230);
+    }
+    var A = ['Questions', 'Pain points', 'Data'], B = ['Insights', 'Solutions', 'Functions'];
+    var W = [['The', 0], ['designer', 0], ['who', 1], ['turns', 1], ['#1', 1], ['into', 2], ['#2', 2]];
+    var s = { x1: '?', x2: '!', line: 0 }, h = document.getElementById('ix-h');
+    var rows = [0, 1, 2].map(function () { var r = document.createElement('span'); r.className = 'row'; h.appendChild(r); return r; });
+    var els = W.map(function (w) {
+      var el = document.createElement('span'); el.className = 'w' + (w[0][0] === '#' ? ' k' : ''); el.setAttribute('aria-hidden', 'true');
+      var t = document.createElement('span'), d = document.createElement('span'); d.className = 'dot';
+      el.appendChild(t); el.appendChild(d); rows[w[1]].appendChild(el);
+      return { el: el, t: t, key: w[0] };
     });
+    function render() {
+      els.forEach(function (o) {
+        var k = o.key;
+        o.t.textContent = k === '#1' ? s.x1 : k === '#2' ? s.x2 : k;
+        o.el.style.color = (k === '#1' || k === '#2') ? PINK : '#F2F2F2';
+        o.el.classList.toggle('cur', (k === '#1' && s.line === 1) || (k === '#2' && s.line === 2));
+      });
+    }
+    function set(p) { for (var k in p) s[k] = p[k]; render(); }
+    function later(fn, ms) { setTimeout(fn, ms); }
+    function type(key, from, to, t) {
+      var line = key === 'x1' ? 1 : 2, n;
+      for (n = from.length - 1; n >= 0; n--) (function (v) { later(function () { var p = { line: line }; p[key] = v; set(p); }, t += 45); })(from.slice(0, n));
+      for (n = 1; n <= to.length; n++) (function (v) { later(function () { var p = { line: line }; p[key] = v; set(p); }, t += 70); })(to.slice(0, n));
+      return t;
+    }
+    function pair(k) {
+      var t = 0;
+      later(function () { onPair(k); }, 200);
+      t = type('x1', k === 0 ? '?' : '', A[k], t) + 350;
+      t = type('x2', k === 0 ? '!' : '', B[k], t) + HOLD;
+      t = type('x2', B[k], '', t);
+      t = type('x1', A[k], '', t);
+      if (k < 2) { later(function () { pair(k + 1); }, t + 300); return; }
+      t = type('x1', '', '?', t + 200);
+      t = type('x2', '', '!', t + 150);
+      later(function () { set({ line: 0 }); onPair(-1); }, t + 120);
+      later(function () { pair(0); }, t + 1800);
+    }
+    set({ x1: '?', x2: '!', line: 0 });
+    startHero = function () { root.classList.add('ix-on'); later(function () { pair(0); }, 1600); follow(); };
+    // on scroll, the headline leaves the same way the old name did: copy its fade and lift
+    var idEl = null;
+    function follow() {
+      idEl = idEl || document.querySelector('#stage .id');
+      var wrap = document.getElementById('ix-hero');
+      if (idEl && wrap) {
+        if (window.scrollY > 0) { wrap.style.opacity = idEl.style.opacity === '' ? '' : idEl.style.opacity; wrap.style.transform = idEl.style.transform; }
+        else { wrap.style.opacity = ''; wrap.style.transform = ''; }
+      }
+      requestAnimationFrame(follow);
+    }
+    if (skip) finish();
+  });
+
+  // ---- intro: grey dot ? -> pink !, which flips and flies into the logo as its i ----
+  function logoI() { return document.querySelector('#stage header.hd .logo b'); }
+  function finish() {
+    root.classList.add('ix-done'); root.classList.remove('lock');
+    var b = logoI(); if (b) b.classList.add('ix-land');
+    setTimeout(function () { root.classList.add('ix-gone'); }, 500);
+    startHero();
   }
-  function set(p) { for (var k in p) s[k] = p[k]; render(); }
-  function later(fn, ms) { setTimeout(fn, ms); }
-  function type(key, from, to, t) {
-    var line = key === 'x1' ? 1 : 2, n;
-    for (n = from.length - 1; n >= 0; n--) (function (v) { later(function () { var p = { line: line }; p[key] = v; set(p); }, t += 45); })(from.slice(0, n));
-    for (n = 1; n <= to.length; n++) (function (v) { later(function () { var p = { line: line }; p[key] = v; set(p); }, t += 70); })(to.slice(0, n));
-    return t;
-  }
-  function pair(k) {
-    var t = 0;
-    later(function () { window.onHeroPair(k); }, 200);
-    t = type('x1', k === 0 ? '?' : '', A[k], t) + 350;
-    t = type('x2', k === 0 ? '!' : '', B[k], t) + HOLD;
-    t = type('x2', B[k], '', t);
-    t = type('x1', A[k], '', t);
-    if (k < 2) { later(function () { pair(k + 1); }, t + 300); return; }
-    t = type('x1', '', '?', t + 200);
-    t = type('x2', '', '!', t + 150);
-    later(function () { set({ line: 0 }); window.onHeroPair(-1); }, t + 120);
-    later(function () { pair(0); }, t + 1800);
-  }
-  set({ x1: '?', x2: '!', line: 0 });
-  window.startHero = function () { later(function () { pair(0); }, 1600); };
-})();
-(function () {
-  // intro: a grey dot-matrix ? rearranges its dots into a pink !, then the ! flips and flies into the logo as its i
-  var cv = document.getElementById('intro'), ctx = cv.getContext('2d');
-  var lb = document.querySelector('.logo b'), tgt = null;
-  function finish() { cv.style.display = 'none'; document.body.classList.remove('pre'); lb.classList.add('land'); window.startHero(); }
-  if (window.__skipIntro || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    finish();
-    if (window.__skipIntro) setTimeout(function () { document.getElementById('s2').scrollIntoView({ behavior: 'auto' }); }, 0);
-    return;
-  }
+  if (skip) { root.classList.add('ix-gone'); return; }
+  var cv = document.getElementById('ix-cv'), ctx = cv.getContext('2d');
   var Q = ['.###.', '#...#', '....#', '...#.', '..#..', '.....', '..#..'];
   var E = ['..#..', '..#..', '..#..', '..#..', '..#..', '.....', '..#..'];
   function pts(g) { var a = []; g.forEach(function (r, y) { for (var x = 0; x < 5; x++) if (r[x] === '#') a.push([x, y]); }); return a; }
   var q = pts(Q), e = pts(E);
   var map = q.map(function (p, i) { return e[Math.round(i * (e.length - 1) / (q.length - 1))]; });
-  var P = 16, S = 7, W, H, dpr = Math.min(2, window.devicePixelRatio || 1);
-  function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  var P = 16, S = 7, Wd, Ht, dpr = Math.min(2, window.devicePixelRatio || 1);
+  function size() { Wd = cv.clientWidth; Ht = cv.clientHeight; cv.width = Wd * dpr; cv.height = Ht * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   size(); addEventListener('resize', size);
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function cl(t) { return Math.max(0, Math.min(1, t)); }
-  var G = [110, 110, 116], K = [240, 105, 159], t0 = performance.now(), started = false;
+  var G = [110, 110, 116], Kc = [240, 105, 159], t0 = performance.now(), done = false, tgt = null;
   function target() {
-    var r = lb.getBoundingClientRect(), c = cv.getBoundingClientRect();
-    return { x: r.left - c.left + r.width / 2, y: r.top - c.top + r.height * 0.54, s: (r.height * 0.62) / (7 * P) };
+    var b = logoI();
+    if (!b) return { x: 64, y: 57, s: 22 / (7 * P) };
+    var r = b.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height * 0.54, s: (r.height * 0.62) / (7 * P) };
   }
   function frame(now) {
-    var t = now - t0, ox = W / 2 - 2 * P, oy = H / 2 - 3 * P;
-    var gx = W / 2 + P / 2, gy = H / 2 + P / 2;     // centre of the 5x7 glyph
-    var f = ease(cl((t - 2700) / 1300));           // fly + flip into the logo
-    if (f > 0 && f < 1) {                          // while flying, fade the last frame instead of wiping it: a pink trail
-      ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fillRect(0, 0, W, H); ctx.restore();
-    } else ctx.clearRect(0, 0, W, H);
-    var m = ease(cl((t - 1300) / 800));            // ? -> ! morph
-    if (t > 2500 && !document.body.classList.contains('hdr')) document.body.classList.add('hdr');
+    var t = now - t0, ox = Wd / 2 - 2 * P, oy = Ht / 2 - 3 * P, gx = Wd / 2 + P / 2, gy = Ht / 2 + P / 2;
+    var f = ease(cl((t - 2700) / 1300));
+    if (f > 0 && f < 1) { ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fillRect(0, 0, Wd, Ht); ctx.restore(); }
+    else ctx.clearRect(0, 0, Wd, Ht);
+    var m = ease(cl((t - 1300) / 800));
     if (f > 0 && !tgt) tgt = target();
     var cx = gx, cy = gy, sc = 1, ang = 0;
     if (tgt) { cx = gx + (tgt.x - gx) * f; cy = gy + (tgt.y - gy) * f; sc = 1 + (tgt.s - 1) * Math.pow(f, 2.2); ang = Math.PI * f; }
     var cs = Math.cos(ang), sn = Math.sin(ang);
-    var col = G.map(function (g, i) { return Math.round(g + (K[i] - g) * m); });
+    var col = G.map(function (g, i) { return Math.round(g + (Kc[i] - g) * m); });
     ctx.fillStyle = 'rgb(' + col.join(',') + ')';
     ctx.shadowColor = 'rgba(240,105,159,' + (0.9 * m) + ')'; ctx.shadowBlur = 14 * m + 10 * Math.sin(Math.PI * f);
     q.forEach(function (p, i) {
-      var a = cl((t - i * 60) / 220);
-      if (a <= 0) return;
+      var a = cl((t - i * 60) / 220); if (a <= 0) return;
       var x = p[0] + (map[i][0] - p[0]) * m, y = p[1] + (map[i][1] - p[1]) * m;
       var lx = ox + x * P + P / 2 - gx, ly = oy + y * P + P / 2 - gy;
-      var px = cx + (lx * cs - ly * sn) * sc, py = cy + (lx * sn + ly * cs) * sc;
-      var sz = Math.max(1.6, S * sc);
-      ctx.globalAlpha = a;
-      ctx.fillRect(px - sz / 2, py - sz / 2, sz, sz);
+      var px = cx + (lx * cs - ly * sn) * sc, py = cy + (lx * sn + ly * cs) * sc, sz = Math.max(1.6, S * sc);
+      ctx.globalAlpha = a; ctx.fillRect(px - sz / 2, py - sz / 2, sz, sz);
     });
     ctx.globalAlpha = 1;
-    if (t > 4050 && !started) { started = true; finish(); return; }
+    if (t > 4050 && !done) { done = true; finish(); return; }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
