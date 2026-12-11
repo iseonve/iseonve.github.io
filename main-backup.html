@@ -36,6 +36,8 @@ ctx.drawImage(src,x,y,sw,sh);ctx.restore();return true}})();
 <script>try{history.scrollRestoration='manual'}catch(e){}window.scrollTo(0,0);
 (function r(){var s=document.getElementById('stage');if(s&&s.dataset.phase&&document.querySelector('.page .head')){requestAnimationFrame(function(){document.documentElement.classList.add('mp-ready')});return}requestAnimationFrame(r)})();
 setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);</script>
+<style id="no-objects">/* hero objects removed (USB, earbud case, key fob, ? capsule) */
+#stage .obj, #stage .ohit { display: none !important; }</style>
 </head>
 <body>
 <div id="root"></div>
