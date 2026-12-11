@@ -38,7 +38,7 @@ ctx.drawImage(src,x,y,sw,sh);ctx.restore();return true}})();
 setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);</script>
 <style id="no-objects">/* hero objects removed (USB, earbud case, key fob, ? capsule) */
 #stage .ohit { display: none !important; }</style>
-<link href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Inter+Tight:wght@200;300&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style id="ix-hero-css">
   /* hero: the name is replaced by the rolling headline; the old ?/! glyph is replaced by the intro overlay below */
@@ -60,22 +60,46 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   #gather .glab { display: none !important; }
   /* section heights: the About section starts below the first screen, so its lanyard never runs into the headline */
   /* section heights: the works row starts just below the first screen (the headline is gone by then), About follows */
-  #about { margin-top: 200px !important; }
+  #about { margin-top: 40px !important; }
   /* header: the old "Project 03 · Lotte" section label no longer matches anything on the page */
   #stage header.hd .hnow { display: none !important; }
 
-  /* ---- selected works: one light row of three cards ---- */
-  #ix-works { position: relative; z-index: 2; width: min(1180px, 92vw); margin: calc(100vh - 444px) auto 0; }
-  #ix-works .ix-whead { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,.1); font: 500 11px/1 'JetBrains Mono', monospace; letter-spacing: .3em; color: #8A8A8E; text-transform: uppercase; }
-  #ix-works .ix-whead b { color: #f0699f; font-weight: 500; }
-  #ix-works .ix-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  #ix-works .ix-card { position: relative; display: flex; flex-direction: column; gap: 14px; min-height: 320px; padding: 28px 26px 24px; border-radius: 16px; background: rgba(18,18,20,.92); border: 1px solid rgba(255,255,255,.08); color: #F2F2F2; text-decoration: none; transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s ease, box-shadow .35s ease; }
-  #ix-works .ix-card:hover, #ix-works .ix-card:focus-visible { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 0 0 1px var(--c), 0 18px 50px rgba(var(--cg), .16); outline: none; }
-  #ix-works .ix-no { font: 500 11px/1 'JetBrains Mono', monospace; letter-spacing: .18em; color: var(--c); text-transform: uppercase; }
-  #ix-works .ix-ct { margin: 6px 0 0; font: 900 clamp(24px, 2.3vw, 32px)/1.08 'Doto', 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .01em; }
-  #ix-works .ix-cd { margin: 0; font: 500 15px/1.55 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif; letter-spacing: -.01em; color: #CFCFD3; }
-  #ix-works .ix-tags { font: 400 11px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; color: #8A8A8E; text-transform: uppercase; }
-  #ix-works .ix-go { margin-top: auto; font: 500 11px/1 'JetBrains Mono', monospace; letter-spacing: .18em; color: var(--c); }
+  /* ---- selected works: project index, thin-line cards on a faint grid ---- */
+  #ix-works { position: relative; z-index: 2; margin: max(40px, calc(100vh - 660px)) 0 0; padding: 72px 0 96px;
+    background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 64px 64px; background-position: center top;
+    -webkit-mask-image: linear-gradient(transparent, #000 90px, #000 calc(100% - 90px), transparent); mask-image: linear-gradient(transparent, #000 90px, #000 calc(100% - 90px), transparent); }
+  #ix-works .ix-in { width: min(1240px, 92vw); margin: 0 auto; }
+  #ix-works .ix-mono { font: 400 11px/1.5 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: #7d7d84; }
+  #ix-works .ix-mono b { color: #f0699f; font-weight: 400; }
+  #ix-works .ix-top { display: flex; justify-content: space-between; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  #ix-works .ix-intro { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px; margin: 44px 0 48px; }
+  #ix-works .ix-title { margin: 0; font: 200 clamp(56px, 8.4vw, 128px)/.9 'Inter Tight', 'Inter Display', Inter, 'Pretendard Variable', sans-serif; letter-spacing: -.02em; text-transform: uppercase; color: #F2F2F2; }
+  #ix-works .ix-side { display: grid; gap: 14px; justify-items: end; text-align: right; padding-bottom: 8px; }
+  #ix-works .ix-side p { margin: 0; font: 300 clamp(17px, 1.5vw, 21px)/1.3 'Inter Tight', 'Inter Display', Inter, sans-serif; text-transform: uppercase; color: #dcdce0; letter-spacing: .01em; }
+  #ix-works .ix-stats { display: flex; border-top: 1px solid rgba(255,255,255,.1); }
+  #ix-works .ix-stats div { padding: 12px 0 0 22px; text-align: left; }
+  #ix-works .ix-stats div + div { border-left: 1px solid rgba(255,255,255,.1); margin-left: 22px; }
+  #ix-works .ix-stats strong { display: block; font: 200 40px/1 'Inter Tight', 'Inter Display', Inter, sans-serif; color: #F2F2F2; }
+  #ix-works .ix-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  #ix-works .ix-card { position: relative; display: flex; flex-direction: column; padding: 14px 14px 20px; background: rgba(7,7,10,.82); border: 1px solid rgba(255,255,255,.12); color: #F2F2F2; text-decoration: none; transition: border-color .35s ease, transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s ease; }
+  #ix-works .ix-card::before, #ix-works .ix-card::after { content: ''; position: absolute; width: 10px; height: 10px; border: 1px solid var(--c); opacity: 0; transition: opacity .3s ease, transform .3s ease; }
+  #ix-works .ix-card::before { top: -6px; left: -6px; border-right: 0; border-bottom: 0; transform: translate(4px, 4px); }
+  #ix-works .ix-card::after { bottom: -6px; right: -6px; border-left: 0; border-top: 0; transform: translate(-4px, -4px); }
+  #ix-works .ix-card:hover, #ix-works .ix-card:focus-visible { border-color: rgba(var(--cg), .7); transform: translateY(-4px); box-shadow: 0 24px 60px rgba(var(--cg), .12); outline: none; }
+  #ix-works .ix-card:hover::before, #ix-works .ix-card:hover::after, #ix-works .ix-card:focus-visible::before, #ix-works .ix-card:focus-visible::after { opacity: 1; transform: none; }
+  #ix-works .ix-meta { display: flex; justify-content: space-between; padding: 2px 2px 12px; }
+  #ix-works .ix-meta .ix-n { color: var(--c); }
+  #ix-works .ix-img { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #111; }
+  #ix-works .ix-img img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.55) brightness(.78); transform: scale(1.01); transition: filter .5s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  #ix-works .ix-card:hover .ix-img img { filter: none; transform: scale(1.05); }
+  #ix-works .ix-img::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 1px, transparent 1px 3px); pointer-events: none; }
+  #ix-works .ix-hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin: 22px 6px 0; }
+  #ix-works .ix-ct { margin: 0; font: 300 clamp(26px, 2.4vw, 34px)/1 'Inter Tight', 'Inter Display', Inter, sans-serif; text-transform: uppercase; letter-spacing: -.01em; }
+  #ix-works .ix-go { font: 400 18px/1 'JetBrains Mono', monospace; color: #7d7d84; transition: color .3s ease, transform .3s ease; }
+  #ix-works .ix-card:hover .ix-go { color: var(--c); transform: translate(2px, -2px); }
+  #ix-works .ix-cd { margin: 14px 6px 0; font: 400 14px/1.6 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif; letter-spacing: -.01em; color: #b8b8be; }
+  #ix-works .ix-tags { margin: 18px 6px 0; padding-top: 14px; border-top: 1px dashed rgba(255,255,255,.12); }
 
   /* ---- contact line under THANKS FOR YOUR VISIT ---- */
   #ix-contact { grid-row: 3; justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 28px; position: relative; z-index: 2; }
@@ -102,7 +126,9 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
     #ix-h .ix-row { flex-wrap: wrap; row-gap: 0; }
     #ix-hero { gap: 28px; padding: 0 20px; }
     #ix-works .ix-cards { grid-template-columns: 1fr; }
-    #ix-works .ix-card { min-height: 0; }
+    #ix-works .ix-intro { grid-template-columns: 1fr; gap: 24px; }
+    #ix-works .ix-side { justify-items: start; text-align: left; }
+    #ix-works .ix-top span + span { display: none; }
   }
   /* closing: less space between "THANKS FOR YOUR VISIT!" and the footer line (the emptied link row is taken out) */
   html body #gather { display: none !important; }
@@ -131,6 +157,214 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   #stage header.hd .logo b.ix-land { display: inline-block; animation: ixland 900ms ease-out; }
   @keyframes ixland { 0% { text-shadow: 0 0 2px #fff, 0 0 28px rgba(240,105,159,1), 0 0 60px rgba(240,105,159,.9); transform: scale(1.35); } 100% { text-shadow: none; transform: scale(1); } }
 </style>
+<style id="ix-tech-css">
+  /* ===== IT / tech restyle: thin grotesk headlines, mono HUD labels, thin lines, faint grid. Layout and motion unchanged. ===== */
+  :root { --ix-pink: #f0699f; --ix-thin: 'Inter Tight', 'Inter Display', Inter, 'Pretendard Variable', sans-serif; --ix-mono: 'JetBrains Mono', ui-monospace, monospace; }
+
+  /* logo: thin grotesk instead of the dot font (the intro ! still lands on its i) */
+  html body #stage header.hd .logo, html body #stage header.hd .logo b { font-family: var(--ix-thin) !important; font-weight: 400 !important; letter-spacing: -.02em !important; }
+
+  /* hero headline: same rolling typing, thin uppercase grotesk */
+  html body #ix-h { font-family: var(--ix-thin); font-weight: 200; font-size: clamp(40px, 6.6vw, 104px); line-height: 1; letter-spacing: -.025em; gap: 6px; }
+  html body #ix-h .ix-row { gap: .24em; min-height: 1em; }
+  html body #ix-h .ix-w.ix-k { font-weight: 300; text-shadow: 0 0 28px rgba(240,105,159,.55); }
+  html body #ix-h .ix-cur { width: .42em; height: .05em; margin-bottom: .08em; }
+  html body #ix-hero { gap: 34px; }
+  html body #ix-ko { font-weight: 400; color: #bdbdc3; }
+  .ix-eye { font: 400 11px/1 var(--ix-mono); letter-spacing: .22em; text-transform: uppercase; color: #8a8a91; display: flex; gap: 14px; align-items: center; }
+  .ix-eye b { color: var(--ix-pink); font-weight: 400; }
+  .ix-eye i { width: 40px; height: 1px; background: rgba(255,255,255,.25); }
+  /* HUD: small mono notes in the first screen's corners, and a section index on the right edge */
+  #ix-hud { position: fixed; inset: 0; z-index: 3; pointer-events: none; transition: opacity .5s ease; }
+  #ix-hud .ix-note { position: absolute; font: 400 10px/1.7 var(--ix-mono); letter-spacing: .18em; text-transform: uppercase; color: #77777e; }
+  #ix-hud .ix-note b { color: var(--ix-pink); font-weight: 400; }
+  #ix-hud .ix-bl { left: 56px; bottom: 44px; }
+  #ix-hud .ix-br { right: 56px; bottom: 44px; text-align: right; }
+  #ix-ticks { position: fixed; right: 30px; top: 50%; transform: translateY(-50%); z-index: 4; display: grid; gap: 14px; transition: opacity .5s ease; }
+  #ix-ticks a { display: flex; align-items: center; justify-content: flex-end; gap: 10px; text-decoration: none; font: 400 9px/1 var(--ix-mono); letter-spacing: .2em; color: transparent; text-transform: uppercase; transition: color .3s ease; }
+  #ix-ticks a i { display: block; width: 12px; height: 1px; background: rgba(255,255,255,.3); transition: width .3s ease, background .3s ease; }
+  #ix-ticks a:hover { color: #8a8a91; }
+  #ix-ticks a.on i { width: 26px; background: var(--ix-pink); }
+  body:not(.ix-done) #ix-hud, body:not(.ix-done) #ix-ticks { opacity: 0 !important; }
+
+  /* the same faint grid behind About and the footer as behind the works */
+  html body #about, html body footer.foot { background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px) !important; background-size: 64px 64px !important; }
+
+  /* About: section line like the works, dot-letter headlines become thin grotesk */
+  html body #about .g-k { visibility: visible !important; font-size: 0 !important; text-align: left !important; display: flex !important; align-items: flex-end; padding-bottom: 18px !important; border-bottom: 1px solid rgba(255,255,255,.1); }
+  html body #about .g-k::after { content: '//02\00a0\00a0 About me'; font: 400 11px/1.5 var(--ix-mono); letter-spacing: .14em; text-transform: uppercase; color: #7d7d84; }
+  html body #about h2[aria-label] .dl, html body #about .b-nm .dl, html body footer.foot h2.dm > span:not(.ix-th) { display: none !important; }
+  html body #about .g-l h2[aria-label]::after, html body #about .g-r h2[aria-label]::after { content: attr(aria-label); display: block; font: 200 clamp(44px, 4.4vw, 64px)/.98 var(--ix-thin); letter-spacing: -.025em; word-spacing: .06em; white-space: normal; text-transform: uppercase; color: #F2F2F2; }
+  html body #about .g-r h2[aria-label]::after { color: var(--ix-pink); text-shadow: 0 0 26px rgba(240,105,159,.35); }
+  html body #about .g-l h2, html body #about .g-r h2 { height: auto !important; }
+  html body #about .g-lab { font-family: var(--ix-mono) !important; letter-spacing: .18em !important; }
+  html body #about .g-tx { font-weight: 400 !important; color: #c4c4ca !important; line-height: 1.75 !important; }
+  html body #about .g-go { border-bottom: 1px solid rgba(240,105,159,.5); padding-bottom: 4px; }
+
+  /* ID badge: dark card with a thin pink line instead of the solid pink card */
+  html body #about .badge { background: linear-gradient(180deg, #121014, #09080a) !important; color: #F2F2F2 !important; border: 1px solid rgba(240,105,159,.55) !important; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(240,105,159,.14), inset 0 1px 0 rgba(255,255,255,.06) !important; }
+  html body #about .badge .b-top, html body #about .badge .b-top span { color: #F2F2F2 !important; }
+  html body #about .badge .b-top span:first-child { font-family: var(--ix-thin) !important; font-weight: 300 !important; }
+  html body #about .badge .b-top span:last-child { color: var(--ix-pink) !important; }
+  html body #about .badge .b-ph { background: #000 !important; outline: 1px solid rgba(255,255,255,.08); }
+  html body #about .badge .b-nm::after { content: attr(aria-label); font: 300 38px/1 var(--ix-thin); letter-spacing: -.02em; text-transform: uppercase; color: #F2F2F2; }
+  html body #about .badge .b-row, html body #about .badge .b-row span { color: #8a8a91 !important; }
+  html body #about .badge .b-scr { background: #000 !important; border: 1px solid rgba(255,255,255,.08); }
+  html body #about .badge .b-bar { filter: invert(1) opacity(.55); }
+  html body #about .badge .wi svg { display: none !important; }
+  html body #about .badge .wi::after { content: attr(aria-label); font: 300 28px/1 var(--ix-thin); letter-spacing: -.01em; text-transform: uppercase; color: var(--ix-pink); white-space: nowrap; text-shadow: 0 0 18px rgba(240,105,159,.45); }
+  html body #about .badge .wi { height: auto !important; }
+  html body #about .badge .wi:not(.on)::after { opacity: 0; }
+  html body #about .badge .wi.on::after { animation: ixwi .5s ease; }
+  @keyframes ixwi { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } }
+  html body footer.foot h2.dm svg { display: none !important; }
+  html body #about .strap { background: #141215 !important; border-left: 1px solid rgba(240,105,159,.35); border-right: 1px solid rgba(240,105,159,.35); }
+
+  /* footer: section line, thin THANKS headline */
+  #ix-fhead { width: min(1240px, 92vw); margin: 0 auto 56px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.1); display: flex; justify-content: space-between; font: 400 11px/1.5 var(--ix-mono); letter-spacing: .14em; text-transform: uppercase; color: #7d7d84; grid-column: 1 / -1; justify-self: center; }
+  #ix-fhead b { color: var(--ix-pink); font-weight: 400; }
+  html body footer.foot h2.dm .ix-th { display: block; font: 200 clamp(56px, 8.4vw, 128px)/.92 var(--ix-thin); letter-spacing: -.025em; text-transform: uppercase; text-align: center; color: #F2F2F2; }
+  html body footer.foot h2.dm .ix-th em { font-style: normal; font-weight: 300; color: var(--ix-pink); text-shadow: 0 0 30px rgba(240,105,159,.45); }
+  html body #ix-contact a { font-family: var(--ix-thin) !important; font-weight: 300 !important; font-size: clamp(20px, 2vw, 28px) !important; letter-spacing: -.01em; }
+
+  @media (max-width: 760px) {
+    html body #about { overflow-x: clip !important; } #ix-hud, #ix-ticks { display: none; } .ix-eye { gap: 8px; font-size: 10px; letter-spacing: .16em; white-space: nowrap; } .ix-eye i, .ix-eye span:last-child { display: none; }
+    html body #ix-h { font-size: clamp(30px, 9.4vw, 44px); }
+    html body #about .g-l h2[aria-label]::after, html body #about .g-r h2[aria-label]::after { font-size: 40px; }
+  }
+</style>
+
+<style id="ix-tech-calm">
+  /* calmer: no device-like decoration (scanlines, corner brackets, status notes, barcode); one pink accent */
+  #ix-works .ix-img::after, #ix-works .ix-card::before, #ix-works .ix-card::after { display: none !important; }
+  #ix-hud { display: none !important; }
+  html body #about .badge .b-bar { display: none !important; }
+  html body #about .badge .b-top span:last-child { visibility: hidden !important; }
+  #ix-works .ix-meta .ix-n { color: var(--ix-pink); transition: color .3s ease; }
+  #ix-works .ix-card:hover .ix-meta .ix-n, #ix-works .ix-card:focus-visible .ix-meta .ix-n { color: var(--c); }
+  #ix-works { padding-bottom: 32px !important; }
+  #about { margin-top: 0 !important; }
+  /* badge: black card, pink band across the top */
+  html body #about .badge::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 74px; background: var(--ix-pink); z-index: 0; border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  html body #about .badge > * { position: relative; z-index: 1; }
+  html body #about .badge .b-top span:first-child { color: #141214 !important; font-weight: 400 !important; }
+  html body #about .badge .clip { z-index: 2; }
+</style>
+<style id="ix-tech-mono">
+  /* pink only where the "!" idea lives (logo i, typed keywords, cursor, mouse glow, section numbers, VISIT!); the rest goes white/grey */
+  html body #about .g-r h2[aria-label]::after { color: #F2F2F2 !important; text-shadow: none !important; }
+  html body #about .badge::before { background: #F2F2F2 !important; }
+  html body #about .badge { border-color: rgba(255,255,255,.22) !important; box-shadow: 0 30px 80px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.06) !important; }
+  html body #about .badge .wi::after { color: #F2F2F2 !important; text-shadow: none !important; }
+  html body #about .strap { border-color: rgba(255,255,255,.14) !important; }
+  html body #about .strap b { color: #8a8a91 !important; }
+  html body #about .g-go, html body #about .g-go span { color: #F2F2F2 !important; border-bottom-color: rgba(255,255,255,.35) !important; }
+  html body #about .g-go:hover, html body #about .g-go:hover span { color: var(--ix-pink) !important; }
+  html body #about .g-lab i { color: #F2F2F2 !important; }
+  html body #about .g-tx em { color: #F2F2F2 !important; font-weight: 600 !important; }
+  html body #ix-contact a { border-bottom-color: rgba(255,255,255,.35) !important; }
+  html body #ix-contact a:hover { color: var(--ix-pink) !important; border-bottom-color: var(--ix-pink) !important; }
+  #ix-ticks a.on i { background: #F2F2F2 !important; }
+  #ix-works .ix-side .ix-mono b { color: #8a8a91 !important; }
+  .ix-eye b, #ix-works .ix-mono b, #ix-fhead b, #ix-works .ix-meta .ix-n { color: var(--ix-pink); }
+</style>
+<style id="ix-tech-mono2">
+  html body #about .badge .wi, html body #about .badge .wv { text-shadow: none !important; filter: none !important; }
+  html body #about .g-k::before { content: '//02'; font: 400 11px/1.5 var(--ix-mono); letter-spacing: .14em; color: var(--ix-pink); margin-right: 1.2em; }
+  html body #about .g-k::after { content: 'About me' !important; }
+</style>
+<style id="ix-me-css">
+  /* About: the ID badge is replaced by a dot portrait (same dots as the hero) and a short spec table */
+  html body #about .g-mid .strap, html body #about .g-mid .badge { display: none !important; }
+  html body #about .g-mid { height: auto !important; display: flex !important; justify-content: center; align-items: flex-start; }
+  #ix-me { width: min(400px, 100%); margin-top: 40px; }
+  #ix-me .ix-mf { position: relative; border: 1px solid rgba(255,255,255,.12); background: rgba(7,7,10,.6); padding: 12px; }
+  #ix-me .ix-mh { display: flex; justify-content: space-between; padding: 0 2px 10px; font: 400 10px/1 var(--ix-mono); letter-spacing: .16em; text-transform: uppercase; color: #6f6f76; }
+  #ix-me canvas { display: block; width: 100%; aspect-ratio: 4 / 5; cursor: crosshair; }
+  #ix-me dl { margin: 0; border-top: 1px solid rgba(255,255,255,.12); }
+  #ix-me .ix-row2 { display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 13px 2px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  #ix-me dt { font: 400 10px/1.6 var(--ix-mono); letter-spacing: .16em; text-transform: uppercase; color: #6f6f76; }
+  #ix-me dd { margin: 0; font: 300 15px/1.45 var(--ix-thin); color: #e8e8ec; }
+  #ix-me dd .ix-led { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #F2F2F2; margin-right: 8px; vertical-align: 2px; box-shadow: 0 0 8px rgba(255,255,255,.8); animation: ixled 1.6s ease-in-out infinite; }
+  @keyframes ixled { 50% { opacity: .3; } }
+  @media (max-width: 760px) { #ix-me { margin-top: 0; } #ix-me .ix-row2 { grid-template-columns: 96px 1fr; } }
+</style>
+<style id="ix-ab-css">
+  /* About: new layout (three drafts: ?ab=a two columns, ?ab=b headline + grid, ?ab=c pinned portrait) */
+  html body #about .ab0 { display: none !important; }
+  html body #about { padding: 40px 0 120px !important; overflow: visible !important; contain: none !important; }
+  html body #about #ix-ab { display: block !important; visibility: visible !important; opacity: 1 !important; height: auto !important; overflow: visible !important; }
+  #ix-ab { position: relative; z-index: 2; width: min(1240px, 92vw); margin: 0 auto; color: #F2F2F2; }
+  #ix-ab .ix-mono { font: 400 11px/1.5 var(--ix-mono); letter-spacing: .14em; text-transform: uppercase; color: #7d7d84; }
+  #ix-ab .ix-mono b { color: var(--ix-pink); font-weight: 400; }
+  #ix-ab .ix-top { display: flex; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.1); margin-bottom: 56px; }
+  #ix-ab .ix-abh { margin: 0; font: 200 clamp(48px, 5.6vw, 84px)/.98 var(--ix-thin); letter-spacing: -.03em; text-transform: uppercase; }
+  #ix-ab .ix-abh em { font-style: normal; color: #8a8a91; }
+  #ix-ab .ix-lab { margin: 0 0 14px; font: 400 10px/1.5 var(--ix-mono); letter-spacing: .18em; text-transform: uppercase; color: #7d7d84; }
+  #ix-ab .ix-lab b { color: #F2F2F2; font-weight: 400; margin-right: 6px; }
+  #ix-ab .ix-tx p:not(.ix-lab) { margin: 0; font: 400 16px/1.8 'Pretendard Variable', Pretendard, sans-serif; letter-spacing: -.01em; color: #c4c4ca; word-break: keep-all; }
+  #ix-ab .ix-tx b { color: #F2F2F2; font-weight: 600; }
+  #ix-ab .ix-mf { border: 1px solid rgba(255,255,255,.12); background: rgba(7,7,10,.6); padding: 12px; }
+  #ix-ab .ix-mh { display: flex; justify-content: space-between; padding: 0 2px 10px; font: 400 10px/1 var(--ix-mono); letter-spacing: .16em; text-transform: uppercase; color: #6f6f76; }
+  #ix-ab canvas { display: block; width: 100%; aspect-ratio: 4 / 5; cursor: crosshair; }
+  #ix-ab .ix-spec { margin: 0; border-top: 1px solid rgba(255,255,255,.12); }
+  #ix-ab .ix-row2 { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 13px 2px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  #ix-ab dt { font: 400 10px/1.6 var(--ix-mono); letter-spacing: .16em; text-transform: uppercase; color: #6f6f76; }
+  #ix-ab dd { margin: 0; font: 300 15px/1.45 var(--ix-thin); color: #e8e8ec; }
+  #ix-ab .ix-led { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #F2F2F2; margin-right: 8px; vertical-align: 2px; box-shadow: 0 0 8px rgba(255,255,255,.8); animation: ixled 1.6s ease-in-out infinite; }
+  @keyframes ixled { 50% { opacity: .3; } }
+  #ix-ab .ix-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.12); }
+  #ix-ab .ix-steps li { padding: 16px 14px 18px; display: grid; gap: 6px; }
+  #ix-ab .ix-steps li + li { border-left: 1px solid rgba(255,255,255,.08); }
+  #ix-ab .ix-sn { font: 400 10px/1 var(--ix-mono); letter-spacing: .16em; color: var(--ix-pink); }
+  #ix-ab .ix-steps strong { font: 300 20px/1.1 var(--ix-thin); text-transform: uppercase; letter-spacing: -.01em; font-weight: 300; }
+  #ix-ab .ix-steps li span:last-child { font: 400 13px/1.4 'Pretendard Variable', Pretendard, sans-serif; color: #8a8a91; }
+  #ix-ab .ix-more { display: inline-flex; gap: 10px; margin-top: 28px; font: 400 11px/1 var(--ix-mono); letter-spacing: .18em; text-transform: uppercase; color: #F2F2F2; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.35); padding-bottom: 6px; }
+  #ix-ab .ix-more:hover { color: var(--ix-pink); border-color: var(--ix-pink); }
+  #ix-ab .ix-stick { position: relative; will-change: transform; }
+
+  /* A: two columns, portrait stays while the right side scrolls */
+  #ix-ab.ix-va .ix-two { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 96px); align-items: stretch; }
+  #ix-ab.ix-va .ix-tr { display: grid; gap: 48px; }
+  #ix-ab.ix-va .ix-tx2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  #ix-ab.ix-va .ix-more { justify-self: start; margin-top: 0; }
+
+  /* B: one headline across, then a grid of cells */
+  #ix-ab.ix-vb .ix-abh { margin-bottom: 48px; font-size: clamp(48px, 7vw, 112px); }
+  #ix-ab.ix-vb .ix-bento { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid rgba(255,255,255,.12); border-left: 1px solid rgba(255,255,255,.12); }
+  #ix-ab.ix-vb .ix-cell { padding: 28px; border-right: 1px solid rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.12); background: rgba(7,7,10,.35); }
+  #ix-ab.ix-vb .ix-cp { grid-row: span 2; padding: 0; } #ix-ab.ix-vb .ix-cp .ix-mf { border: 0; background: none; padding: 16px; }
+  #ix-ab.ix-vb .ix-cs { grid-column: span 2; } #ix-ab.ix-vb .ix-cs .ix-steps { border: 0; } #ix-ab.ix-vb .ix-cs .ix-steps li:first-child { padding-left: 0; }
+  #ix-ab.ix-vb .ix-cspec { grid-column: 1 / -1; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+  #ix-ab.ix-vb .ix-cspec .ix-spec { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); border: 0; }
+  #ix-ab.ix-vb .ix-cspec .ix-row2 { grid-template-columns: 1fr; gap: 8px; border: 0; padding: 0 16px 0 0; }
+  #ix-ab.ix-vb .ix-cspec .ix-more { margin: 0; white-space: nowrap; }
+
+  /* C: portrait pinned on the left, Who / How / Spec arrive one by one on the right */
+  #ix-ab.ix-vc .ix-pin { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 96px); }
+  #ix-ab.ix-vc .ix-cnt { margin-top: 16px; font-size: 12px; }
+  #ix-ab.ix-vc .ix-st { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; gap: 28px; opacity: .18; transition: opacity .6s ease; }
+  #ix-ab.ix-vc .ix-st.on { opacity: 1; }
+  #ix-ab.ix-vc .ix-st .ix-lab { margin: 0; }
+
+  @media (max-width: 760px) {
+    #ix-ab .ix-top span + span { display: none; }
+    #ix-ab.ix-va .ix-two, #ix-ab.ix-vc .ix-pin, #ix-ab.ix-va .ix-tx2 { grid-template-columns: 1fr; }
+    #ix-ab .ix-stick { transform: none !important; }
+    #ix-ab .ix-steps { grid-template-columns: 1fr 1fr; } #ix-ab .ix-steps li:nth-child(3) { border-left: 0; } #ix-ab .ix-steps li:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.08); }
+    #ix-ab.ix-vb .ix-bento { grid-template-columns: 1fr; } #ix-ab.ix-vb .ix-cp, #ix-ab.ix-vb .ix-cs { grid-row: auto; grid-column: auto; }
+    #ix-ab.ix-vb .ix-cspec { display: block; } #ix-ab.ix-vb .ix-cspec .ix-spec { grid-template-columns: 1fr 1fr; row-gap: 18px; } #ix-ab.ix-vb .ix-cspec .ix-more { margin-top: 24px; }
+    #ix-ab.ix-vc .ix-st { min-height: 0; padding: 40px 0; opacity: 1; }
+    #ix-ab .ix-row2 { grid-template-columns: 96px 1fr; }
+  }
+</style>
+<style id="ix-ab-photo">
+  #ix-ab .ix-ph { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
+</style>
+<style id="ix-nogrid">
+  /* no background grid anywhere */
+  html body #ix-works, html body #about, html body footer.foot { background-image: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
+</style>
 </head>
 <body>
 <div id="root"></div>
@@ -147,20 +381,25 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
 
   // ---- selected works (between the headline and About) and a contact line under THANKS ----
   var WORKS = [
-    { no: 'PJ.01 · AI Privacy', t: 'Your data,<br>your call', d: 'AI 속 내 개인정보, 내가 컨트롤합니다.', tags: '기능 제안 · 콘셉트 · 2026', href: 'work-01.html', c: '#2bff7e', cg: '43,255,126' },
-    { no: 'PJ.02 · SENSE', t: 'When you<br>can\u2019t leave', d: '피할 수 없는 순간에도, 할 수 있는 대응을 찾습니다.', tags: '이동 지원 서비스 · UX 리서치 · 2026', href: 'work-02.html', c: '#b07cff', cg: '154,75,255' },
-    { no: 'PJ.03 · Lotte Web', t: 'Live pages<br>for Lotte', d: '방문자가 매일 보는 롯데 웹사이트를 직접 운영했어요.', tags: '웹 디자인 · PC / MO · 2023–2026', href: 'work-03.html', c: '#ff5a4a', cg: '255,77,61' }
+    { no: 'PJ.01 · AI Privacy', t: 'AI Privacy', d: 'AI 속 내 개인정보, 내가 컨트롤합니다.', tags: '기능 제안 · 콘셉트', yr: 'Concept / 2026', img: 'img/cs01/hero-bg.webp', href: 'work-01.html', c: '#2bff7e', cg: '43,255,126' },
+    { no: 'PJ.02 · SENSE', t: 'SENSE', d: '피할 수 없는 순간에도, 할 수 있는 대응을 찾습니다.', tags: '이동 지원 서비스 · UX 리서치', yr: 'UX Research / 2026', img: 'img/sense/hero-subway-v4.webp', href: 'work-02.html', c: '#b07cff', cg: '154,75,255' },
+    { no: 'PJ.03 · Lotte Web', t: 'Lotte Web', d: '방문자가 매일 보는 롯데 웹사이트를 직접 운영했어요.', tags: '웹 디자인 · PC / MO', yr: 'Web / 2023–2026', img: 'img/pj03/esg-main-pc.webp', href: 'work-03.html', c: '#ff5a4a', cg: '255,77,61' }
   ];
   (function addSections() {
     var about = document.getElementById('about');
     if (about && !document.getElementById('ix-works')) {
       var w = document.createElement('div'); w.id = 'ix-works';
-      w.innerHTML = '<div class="ix-whead"><span><b>!</b> Selected works</span><span>03</span></div><div class="ix-cards">' +
-        WORKS.map(function (p) {
+      w.innerHTML = '<div class="ix-in"><div class="ix-top ix-mono"><span><b>//01</b>&nbsp; Project index</span><span>03 case studies / selected work</span></div>' +
+        '<div class="ix-intro"><h2 class="ix-title">Selected<br>work.</h2><div class="ix-side"><span class="ix-mono"><b>●</b> UI/UX Designer</span>' +
+        '<p>Research. Interface.<br>Live service.</p><div class="ix-stats"><div><strong>03</strong><span class="ix-mono">Projects</span></div><div><strong>2y 7m</strong><span class="ix-mono">Web ops</span></div></div></div></div>' +
+        '<div class="ix-cards">' +
+        WORKS.map(function (p, i) {
           return '<a class="ix-card" href="' + p.href + '" style="--c:' + p.c + ';--cg:' + p.cg + '">' +
-            '<span class="ix-no">' + p.no + '</span><h3 class="ix-ct">' + p.t + '</h3><p class="ix-cd">' + p.d + '</p>' +
-            '<span class="ix-tags">' + p.tags + '</span><span class="ix-go">VIEW PROJECT \u2197</span></a>';
-        }).join('') + '</div>';
+            '<span class="ix-meta ix-mono"><span class="ix-n">//0' + (i + 1) + '</span><span>' + p.yr + '</span></span>' +
+            '<span class="ix-img"><img src="' + p.img + '" alt="" loading="lazy"></span>' +
+            '<span class="ix-hd"><h3 class="ix-ct">' + p.t + '</h3><span class="ix-go">\u2197</span></span>' +
+            '<p class="ix-cd">' + p.d + '</p><span class="ix-tags ix-mono">' + p.tags + '</span></a>';
+        }).join('') + '</div></div>';
       about.parentNode.insertBefore(w, about);
     }
     var thanks = document.querySelector('footer.foot > h2.dm');
@@ -169,8 +408,141 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
       c.innerHTML = '<span>Say hello</span><a href="mailto:iseonve@gmail.com">iseonve@gmail.com</a>';
       thanks.parentNode.insertBefore(c, thanks.nextSibling);
     }
+    if (thanks && !thanks.querySelector('.ix-th')) {
+      var th = document.createElement('span'); th.className = 'ix-th'; th.setAttribute('aria-hidden', 'true');
+      th.innerHTML = 'Thanks for<br>your <em>visit!</em>'; thanks.appendChild(th);
+    }
+    if (thanks && !document.getElementById('ix-fhead')) {
+      var fh = document.createElement('div'); fh.id = 'ix-fhead';
+      fh.innerHTML = '<span><b>//03</b>&nbsp;&nbsp;Contact</span><span>Open to work / Seoul, KR</span>';
+      thanks.parentNode.insertBefore(fh, thanks);
+    }
+    if (!document.getElementById('ix-hud') && document.body) {
+      var hud = document.createElement('div'); hud.id = 'ix-hud'; hud.setAttribute('aria-hidden', 'true');
+      hud.innerHTML = '<div class="ix-note ix-bl"><b>\u25cf</b> Available / 2027<br>Seoul, KR</div><div class="ix-note ix-br">Research / Interface<br>Live service</div>';
+      document.body.appendChild(hud);
+      var tk = document.createElement('nav'); tk.id = 'ix-ticks'; tk.setAttribute('aria-label', 'Sections');
+      tk.innerHTML = [['top', 'Intro'], ['ix-works', 'Work'], ['about', 'About'], ['foot', 'Contact']].map(function (a) { return '<a href="#" data-t="' + a[0] + '">' + a[1] + '<i></i></a>'; }).join('');
+      document.body.appendChild(tk);
+      tk.addEventListener('click', function (e) {
+        var a = e.target.closest('a'); if (!a) return; e.preventDefault();
+        var t = a.dataset.t, el = t === 'foot' ? document.querySelector('footer.foot') : document.getElementById(t);
+        window.scrollTo({ top: t === 'top' || !el ? 0 : el.getBoundingClientRect().top + scrollY - 40, behavior: 'smooth' });
+      });
+      (function spy() {
+        var y = scrollY + innerHeight * .45, on = 'top';
+        [['ix-works'], ['about'], ['foot']].forEach(function (a) { var el = a[0] === 'foot' ? document.querySelector('footer.foot') : document.getElementById(a[0]); if (el && el.getBoundingClientRect().top + scrollY < y) on = a[0]; });
+        [].forEach.call(tk.children, function (a) { a.classList.toggle('on', a.dataset.t === on); });
+        hud.style.opacity = scrollY > 120 ? '0' : '';
+        requestAnimationFrame(spy);
+      })();
+    }
+    var abo = document.getElementById('about');
+    if (abo && !document.getElementById('ix-ab')) {
+      var V = (new URLSearchParams(location.search).get('ab') || 'c').toLowerCase();
+      var HEAD = 'I find where people <em>get stuck.</em>';
+      var WHO = '어릴 때부터 디자인 한 길을 걸어왔어요. 스타트업에서 기획자와 화면을 그리며, 사용자가 막힘 없이 지나가는 길을 만드는 일에 보람을 느껴 UX로 방향을 잡았어요. 롯데이노베이트 운영팀에서는 2년 7개월 동안 실제 방문자가 매일 보는 웹사이트를 맡았어요.';
+      var HOW = '지금은 사용자가 <b>멈춘 순간</b>을 찾아 다시 잇는 UI/UX 디자이너예요. 먼저 듣고, 잘게 나누고, 여러 시안으로 비교한 뒤 직접 코드로 구현해 개발자와 같은 화면을 보며 이야기해요.';
+      var SPEC = [['Role', 'UI/UX Designer'], ['Based', 'Seoul, KR'], ['Experience', '2y 7m · Web operations'], ['Focus', 'UX research · UI · Web'], ['Tools', 'Figma · HTML / CSS · JS'], ['Status', '<span class="ix-led"></span>Open to work']];
+      var STEPS = [['Listens', '먼저 듣기'], ['Breaks down', '잘게 나누기'], ['Compares', '시안으로 비교'], ['Connects', '코드로 잇기']];
+      var portrait = '<div class="ix-mf"><div class="ix-mh"><span>ME.00</span><span>Iseo Kim</span></div><img class="ix-ph" src="img/about/badge.webp?2" alt="Iseo Kim" loading="lazy"></div>';
+      var spec = '<dl class="ix-spec">' + SPEC.map(function (r) { return '<div class="ix-row2"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>';
+      var steps = '<ol class="ix-steps">' + STEPS.map(function (r, i) { return '<li><span class="ix-sn">0' + (i + 1) + '</span><strong>' + r[0] + '</strong><span>' + r[1] + '</span></li>'; }).join('') + '</ol>';
+      var who = '<div class="ix-tx"><p class="ix-lab"><b>?</b> Who</p><p>' + WHO + '</p></div>';
+      var how = '<div class="ix-tx"><p class="ix-lab"><b>!</b> How</p><p>' + HOW + '</p></div>';
+      var more = '<a class="ix-more" href="https://iseonve.github.io/about.html">More about me <span>↗</span></a>';
+      var top = '<div class="ix-top ix-mono"><span><b>//02</b>&nbsp; About me</span><span>Who / How / Spec</span></div>';
+      var html;
+      if (V === 'b') {
+        html = top + '<h2 class="ix-abh">' + HEAD + '</h2><div class="ix-bento">' +
+          '<div class="ix-cell ix-cp">' + portrait + '</div><div class="ix-cell">' + who + '</div><div class="ix-cell">' + how + '</div>' +
+          '<div class="ix-cell ix-cs"><p class="ix-lab">Process</p>' + steps + '</div>' +
+          '<div class="ix-cell ix-cspec">' + spec + more + '</div></div>';
+      } else if (V === 'c') {
+        html = top + '<div class="ix-pin"><div class="ix-pl"><div class="ix-stick">' + portrait + '<div class="ix-cnt ix-mono"><b>01</b> / 03</div></div></div><div class="ix-pr">' +
+          '<section class="ix-st" data-n="01"><p class="ix-lab ix-mono">01 — Who</p><h2 class="ix-abh">' + HEAD + '</h2>' + who + '</section>' +
+          '<section class="ix-st" data-n="02"><p class="ix-lab ix-mono">02 — How</p>' + how + steps + '</section>' +
+          '<section class="ix-st" data-n="03"><p class="ix-lab ix-mono">03 — Spec</p>' + spec + more + '</section></div></div>';
+      } else {
+        html = top + '<div class="ix-two"><div class="ix-tl"><div class="ix-stick">' + portrait + '</div></div><div class="ix-tr">' +
+          '<h2 class="ix-abh">' + HEAD + '</h2><div class="ix-tx2">' + who + how + '</div>' + steps + spec + more + '</div></div>';
+      }
+      var ab = document.createElement('div'); ab.id = 'ix-ab'; ab.className = 'ix-v' + V; ab.innerHTML = html;
+      abo.appendChild(ab);
+      // keep the portrait in view while the text beside it scrolls (the page's body is its own scroll box, so CSS sticky can't do this)
+      var stick = ab.querySelector('.ix-stick');
+      (function pin() {
+        if (stick && innerWidth > 760) {
+          var col = stick.parentNode, r = col.getBoundingClientRect(), h = stick.offsetHeight;
+          var want = V === 'c' ? (innerHeight - h) / 2 : 120;
+          var off = Math.max(0, Math.min(want - r.top, r.height - h));
+          stick.style.transform = 'translateY(' + off.toFixed(1) + 'px)';
+        }
+        if (stick) requestAnimationFrame(pin);
+      })();
+      if (V === 'c') {
+        var cnt = ab.querySelector('.ix-cnt b'), sts = [].slice.call(ab.querySelectorAll('.ix-st'));
+        (function spyc() {
+          var n = '01'; sts.forEach(function (st) { var r = st.getBoundingClientRect(); if (r.top < innerHeight * 0.55) n = st.dataset.n; st.classList.toggle('on', r.top < innerHeight * 0.7 && r.bottom > innerHeight * 0.3); });
+          if (cnt.textContent !== n) cnt.textContent = n; requestAnimationFrame(spyc);
+        })();
+      }
+    }
     setTimeout(addSections, (about && thanks) ? 1000 : 100);
   })();
+  // ---- dot portrait: the About photo redrawn with the hero's dots; the dots gather when it scrolls into view and step aside from the mouse ----
+  function dotPortrait(cv) {
+    var img = new Image(), ctx = cv.getContext('2d'), dots = [], W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+    var t0 = 0, seen = false, mx = -9999, my = -9999, running = false;
+    function build() {
+      W = cv.clientWidth; H = cv.clientHeight; if (!W || !H) return false;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var S = 4, cols = Math.floor(W / S), rows = Math.floor(H / S);
+      var o = document.createElement('canvas'); o.width = cols; o.height = rows; var oc = o.getContext('2d');
+      // cover-fit the 4:5 photo, then read one pixel per dot
+      // crop to head and shoulders, with extra contrast so the face reads in dots
+      var CX = 90, CY = 40, CW = 540, CH = 675;
+      oc.filter = 'contrast(1.35) brightness(1.02)';
+      oc.drawImage(img, CX, CY, CW, CH, 0, 0, cols, rows);
+      var d = oc.getImageData(0, 0, cols, rows).data; dots = [];
+      for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+        var i = (y * cols + x) * 4, l = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
+        l = Math.min(1, Math.max(0, (l - 0.22) / 0.7)); l = l * l * (3 - 2 * l);
+        var vx = (x / cols - 0.5) / 0.62, vy = (y / rows - 0.46) / 0.72; l *= Math.max(0, 1 - Math.pow(vx * vx + vy * vy, 1.6));
+        if (l < 0.05) continue;
+        var tx = x * S + S / 2, ty = y * S + S / 2, a = Math.random() * Math.PI * 2, rr = 80 + Math.random() * 260;
+        dots.push({ tx: tx, ty: ty, sx: tx + Math.cos(a) * rr, sy: ty + Math.sin(a) * rr, x: tx, y: ty, r: S * 0.5 * (0.12 + 0.88 * Math.sqrt(l)), l: l, dl: Math.random() * 500 });
+      }
+      return true;
+    }
+    function ease(t) { return 1 - Math.pow(1 - t, 3); }
+    function draw(now) {
+      if (!seen) { running = false; return; }
+      var t = now - t0; ctx.clearRect(0, 0, W, H); var busy = false;
+      for (var i = 0; i < dots.length; i++) {
+        var p = dots[i], k = Math.min(1, Math.max(0, (t - p.dl) / 1400)), e = ease(k);
+        if (k < 1) busy = true;
+        var x = p.sx + (p.tx - p.sx) * e, y = p.sy + (p.ty - p.sy) * e;
+        var dx = x - mx, dy = y - my, dd = dx * dx + dy * dy;
+        if (dd < 3600) { var f = (1 - Math.sqrt(dd) / 60) * 14; var n = Math.sqrt(dd) || 1; x += dx / n * f; y += dy / n * f; busy = true; }
+        var g = Math.round(90 + 165 * p.l);
+        ctx.fillStyle = 'rgba(' + g + ',' + g + ',' + (g + 4 > 255 ? 255 : g + 4) + ',' + (0.35 + 0.65 * p.l) * e + ')';
+        ctx.beginPath(); ctx.arc(x, y, p.r, 0, 6.2832); ctx.fill();
+      }
+      if (busy || mx > -9999) requestAnimationFrame(draw); else running = false;
+    }
+    function go() { if (!running) { running = true; requestAnimationFrame(draw); } }
+    cv.addEventListener('pointermove', function (e) { var b = cv.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; go(); });
+    cv.addEventListener('pointerleave', function () { mx = my = -9999; go(); });
+    img.onload = function () {
+      if (!build()) { setTimeout(img.onload, 200); return; }
+      new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting && !seen) { seen = true; t0 = performance.now(); go(); }
+      }, { threshold: 0.25 }).observe(cv);
+      var lw = W; addEventListener('resize', function () { if (cv.clientWidth !== lw) { lw = cv.clientWidth; build(); if (seen) { t0 = -1e9; go(); } } });
+    };
+    img.src = 'img/about/badge.webp?2';
+  }
   var PINK = '#f0699f', HOLD = 2600;
 
   // the hero's dot field has its own ?/! intro (phases q, bang, flip). Skip those phases so its
@@ -188,7 +560,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
     if (!st) { requestAnimationFrame(function () { mountHero(cb); }); return; }
     if (document.getElementById('ix-hero')) { cb(); return; }
     var wrap = document.createElement('div'); wrap.id = 'ix-hero';
-    wrap.innerHTML = '<h1 id="ix-h" aria-label="The designer who turns questions into insights"></h1>' +
+    wrap.innerHTML = '<div class="ix-eye"><b>//00</b><span>UI/UX Designer</span><i></i><span>Portfolio 2026</span></div><h1 id="ix-h" aria-label="The designer who turns questions into insights"></h1>' +
       '<p id="ix-ko" lang="ko"><b>물음표</b><span>를</span> <b>느낌표</b><span>로</span> <span>바꾸는 디자이너</span></p>';
     var c = st.querySelector('.center'); st.insertBefore(wrap, c || null);
     cb();
