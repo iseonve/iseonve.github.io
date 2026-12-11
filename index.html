@@ -506,6 +506,74 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   #ix-cursor.view.down .ix-cr { width: 80px; height: 80px; margin: -40px 0 0 -40px; }
   @media (hover: none) { #ix-cursor { display: none; } }
 </style>
+<style id="ix-upgrade">
+  /* 1 · every section lines up with the header's edges */
+  :root { --ix-gut: 56px; }
+  #ix-works .ix-in, html body #about #ix-ab, #ix-foot, html body footer.foot .fbar { width: auto !important; max-width: none !important; margin-left: var(--ix-gut) !important; margin-right: var(--ix-gut) !important; }
+
+  /* 2 · first screen: headline on the left, a column of facts on the right, framed by the header line and a bottom line */
+  html body #ix-hero { inset: 103px var(--ix-gut) 48px !important; display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); align-items: stretch !important; justify-content: stretch !important; gap: 0 !important; border-bottom: 1px solid rgba(255,255,255,.12); transform-origin: 50% 0; }
+  #ix-hero .ix-hl { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 30px; padding-right: 48px; min-width: 0; }
+  html body #ix-h { align-items: flex-start !important; text-align: left !important; font-size: clamp(40px, 5vw, 92px) !important; }
+  html body #ix-h .ix-row { justify-content: flex-start !important; }
+  html body #ix-hero .ix-eye { justify-content: flex-start; }
+  html body #ix-ko { text-align: left; }
+  #ix-hero .ix-hs { border-left: 1px solid rgba(255,255,255,.12); padding: 0 0 44px 40px; display: flex; flex-direction: column; justify-content: flex-end; gap: 22px; }
+  #ix-hero .ix-hlab { margin: 0; font: 400 10px/1 var(--ix-mono); letter-spacing: .2em; text-transform: uppercase; color: #6f6f76; }
+  #ix-hero .ix-hpos { margin: 0; font: 200 clamp(22px, 1.9vw, 28px)/1.12 var(--ix-thin); text-transform: uppercase; letter-spacing: -.01em; color: #e8e8ec; }
+  #ix-hero .ix-hstat { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.12); }
+  #ix-hero .ix-hstat div { display: flex; align-items: baseline; gap: 10px; padding: 14px 0; }
+  #ix-hero .ix-hstat div + div { border-left: 1px solid rgba(255,255,255,.12); padding-left: 18px; }
+  #ix-hero .ix-hstat strong { font: 100 40px/1 var(--ix-thin); color: #F2F2F2; font-weight: 100; }
+  #ix-hero .ix-hstat span { font: 400 9px/1.3 var(--ix-mono); letter-spacing: .16em; text-transform: uppercase; color: #6f6f76; }
+  #ix-hero .ix-hst { margin: 0; display: flex; align-items: center; gap: 10px; font: 400 10px/1 var(--ix-mono); letter-spacing: .18em; text-transform: uppercase; color: #8a8a91; }
+  #ix-hero .ix-hst i { width: 6px; height: 6px; border-radius: 50%; background: #F2F2F2; box-shadow: 0 0 8px rgba(255,255,255,.7); animation: ixled 1.6s ease-in-out infinite; }
+  @keyframes ixled { 50% { opacity: .3; } }
+  html body #ix-cta { position: static !important; justify-content: flex-start !important; margin-top: 10px; }
+
+  /* 3 · works: one featured case large, two beside it; images share one dark tone */
+  #ix-works .ix-cards { grid-template-columns: 1.45fr 1fr !important; grid-template-areas: "b a" "b c"; }
+  #ix-works .ix-card:nth-child(1) { grid-area: a; } #ix-works .ix-card:nth-child(2) { grid-area: b; } #ix-works .ix-card:nth-child(3) { grid-area: c; }
+  #ix-works .ix-card:nth-child(2) .ix-img { flex: 1; aspect-ratio: auto; min-height: 360px; }
+  #ix-works .ix-card:nth-child(2) .ix-ct { font-size: clamp(34px, 3.4vw, 52px); }
+  #ix-works .ix-card:nth-child(2) .ix-meta .ix-n::after { content: '\00a0\00a0 Featured'; color: #8a8a91; }
+  #ix-works .ix-card:not(:nth-child(2)) .ix-img { aspect-ratio: 16 / 8; }
+  #ix-works .ix-img img { filter: grayscale(.35) brightness(.62) contrast(1.06) !important; }
+  #ix-works .ix-img::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, transparent 55%, rgba(7,7,10,.55)); }
+  #ix-works .ix-card:hover .ix-img img { filter: none !important; }
+
+  /* 4 · motion */
+  .ix-rv { opacity: 0; transform: translateY(34px); transition: opacity .9s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+  .ix-rv.ix-in { opacity: 1; transform: none; }
+  #ix-works .ix-card.ix-rv.ix-in:hover { transform: translateY(-4px); }
+  #ix-works .ix-top.ix-rv, #ix-ab .ix-top.ix-rv, #ix-foot .ix-fh.ix-rv { transform: none; position: relative; border-bottom-color: transparent !important; }
+  #ix-works .ix-top.ix-rv::after, #ix-ab .ix-top.ix-rv::after, #ix-foot .ix-fh.ix-rv::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: rgba(255,255,255,.14); transform: scaleX(0); transform-origin: left; transition: transform 1.3s cubic-bezier(.6,0,.2,1) .1s; }
+  #ix-works .ix-top.ix-in::after, #ix-ab .ix-top.ix-in::after, #ix-foot .ix-fh.ix-in::after { transform: scaleX(1); }
+
+  /* 5 · about: shorter steps, photo edges fall into the dark */
+  #ix-ab.ix-vc .ix-st { min-height: 62vh !important; }
+  #ix-ab .ix-mf { position: relative; }
+  #ix-ab .ix-mf::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 12px; top: 34px; pointer-events: none; box-shadow: inset 0 0 70px 10px rgba(7,7,10,.75); }
+  #ix-ab .ix-ph { filter: saturate(.88) contrast(1.03); }
+
+  @media (max-width: 760px) {
+    :root { --ix-gut: 18px; }
+    html body #ix-hero { inset: 90px var(--ix-gut) 24px !important; grid-template-columns: 1fr; border-bottom: 0; }
+    #ix-hero .ix-hs { display: none; }
+    #ix-hero .ix-hl { padding-right: 0; gap: 24px; }
+    html body #ix-h { font-size: clamp(30px, 9.4vw, 44px) !important; }
+    #ix-works .ix-cards { grid-template-columns: 1fr !important; grid-template-areas: "b" "a" "c"; }
+    #ix-works .ix-card:nth-child(2) .ix-img { min-height: 0; aspect-ratio: 4 / 3; flex: none; }
+    #ix-works .ix-card:not(:nth-child(2)) .ix-img { aspect-ratio: 16 / 10; }
+    #ix-ab.ix-vc .ix-st { min-height: 0 !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ix-rv { opacity: 1 !important; transform: none !important; transition: none !important; } }
+</style>
+<style id="ix-upgrade2">
+  html body footer.foot > #ix-foot, html body footer.foot > .fbar { width: calc(100% - 2 * var(--ix-gut)) !important; max-width: none !important; margin-left: var(--ix-gut) !important; margin-right: var(--ix-gut) !important; justify-self: auto !important; align-self: auto !important; }
+  #ix-hero .ix-hstat strong { font-size: 34px; white-space: nowrap; }
+  #ix-hero .ix-hstat div { flex-wrap: nowrap; }
+</style>
 </head>
 <body>
 <div id="root"></div>
@@ -531,8 +599,8 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
     if (about && !document.getElementById('ix-works')) {
       var w = document.createElement('div'); w.id = 'ix-works';
       w.innerHTML = '<div class="ix-in"><div class="ix-top ix-mono"><span><b>//01</b>&nbsp; Project index</span><span>03 case studies / selected work</span></div>' +
-        '<div class="ix-intro"><h2 class="ix-title">Selected<br>work.</h2><div class="ix-side"><span class="ix-mono"><b>●</b> UI/UX Designer</span>' +
-        '<p>Research. Interface.<br>Live service.</p><div class="ix-stats"><div><strong>03</strong><span class="ix-mono">Projects</span></div><div><strong>2y 7m</strong><span class="ix-mono">Web ops</span></div></div></div></div>' +
+        '<div class="ix-intro"><h2 class="ix-title">Selected<br>work.</h2><div class="ix-side"><span class="ix-mono">Case studies / 2023 – 2026</span>' +
+        '<p>From the stuck moment<br>to the shipped screen.</p></div></div>' +
         '<div class="ix-cards">' +
         WORKS.map(function (p, i) {
           return '<a class="ix-card" href="' + p.href + '" style="--c:' + p.c + ';--cg:' + p.cg + '">' +
@@ -744,10 +812,10 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
       });
     }
     var hero = document.getElementById('ix-hero');
-    if (st && !document.getElementById('ix-cta')) {
+    if (st && document.querySelector('#ix-hero .ix-hl') && !document.getElementById('ix-cta')) {
       var c = document.createElement('div'); c.id = 'ix-cta';
       c.innerHTML = '<a class="ix-pill" href="#" data-t="ix-works">Explore the work <b>↓</b></a><a class="ix-link" href="#" data-t="about">About / Profile</a>';
-      st.appendChild(c);
+      var hl = document.querySelector('#ix-hero .ix-hl'); (hl || st).appendChild(c);
       c.addEventListener('click', function (e) { var a = e.target.closest('a[data-t]'); if (!a) return; e.preventDefault(); goTo(a.dataset.t); });
       (function fade() { var k = Math.min(1, scrollY / 200); c.style.opacity = String(1 - k); c.style.pointerEvents = k > .9 ? 'none' : ''; requestAnimationFrame(fade); })();
     }
@@ -781,6 +849,37 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
       requestAnimationFrame(loop);
     })();
   })();
+  // ---- motion: things come up as they scroll into view, section lines draw in, hero numbers count up ----
+  (function reveal() {
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var SEL = '#ix-works .ix-top, #ix-works .ix-title, #ix-works .ix-side, #ix-works .ix-card, #ix-ab .ix-top, #ix-ab .ix-abh, #ix-ab .ix-tx, #ix-ab .ix-steps, #ix-ab .ix-spec, #ix-foot .ix-fh, #ix-foot .ix-mail, #ix-foot .ix-links';
+    var io = reduce || !('IntersectionObserver' in window) ? null : new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ix-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    function scan() {
+      [].forEach.call(document.querySelectorAll(SEL), function (el) {
+        if (el.dataset.rv) return; el.dataset.rv = '1';
+        if (!io) { el.classList.add('ix-rv', 'ix-in'); return; }
+        var sib = el.parentNode ? [].indexOf.call(el.parentNode.children, el) : 0;
+        if (el.classList.contains('ix-card')) el.style.transitionDelay = (sib * 90) + 'ms';
+        el.classList.add('ix-rv'); io.observe(el);
+      });
+      setTimeout(scan, 800);
+    }
+    scan();
+    (function count() {
+      var hs = document.querySelector('#ix-hero.on .ix-hstat');
+      if (!hs) { setTimeout(count, 300); return; }
+      [].forEach.call(hs.querySelectorAll('[data-count]'), function (el) {
+        var to = +el.dataset.count, pad = +(el.dataset.pad || 0), suf = el.dataset.suffix || '', t0 = performance.now(), D = reduce ? 0 : 1400;
+        (function step(now) {
+          var k = D ? Math.min(1, (now - t0) / D) : 1, v = Math.round(to * (1 - Math.pow(1 - k, 3)));
+          var tx = String(v); while (tx.length < pad) tx = '0' + tx; el.textContent = tx + suf;
+          if (k < 1) requestAnimationFrame(step);
+        })(t0);
+      });
+    })();
+  })();
   var PINK = '#f0699f', HOLD = 2600;
 
   // the hero's dot field has its own ?/! intro (phases q, bang, flip). Skip those phases so its
@@ -798,8 +897,11 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
     if (!st) { requestAnimationFrame(function () { mountHero(cb); }); return; }
     if (document.getElementById('ix-hero')) { cb(); return; }
     var wrap = document.createElement('div'); wrap.id = 'ix-hero';
-    wrap.innerHTML = '<div class="ix-eye"><b>//00</b><span>UI/UX Designer</span><i></i><span>Portfolio 2026</span></div><h1 id="ix-h" aria-label="The designer who turns questions into insights"></h1>' +
-      '<p id="ix-ko" lang="ko"><b>물음표</b><span>를</span> <b>느낌표</b><span>로</span> <span>바꾸는 디자이너</span></p>';
+    wrap.innerHTML = '<div class="ix-hl"><div class="ix-eye"><b>//00</b><span>UI/UX Designer</span><i></i><span>Portfolio 2026</span></div><h1 id="ix-h" aria-label="The designer who turns questions into insights"></h1>' +
+      '<p id="ix-ko" lang="ko"><b>물음표</b><span>를</span> <b>느낌표</b><span>로</span> <span>바꾸는 디자이너</span></p></div>' +
+      '<aside class="ix-hs"><p class="ix-hlab">Position</p><p class="ix-hpos">Research.<br>Interface.<br>Live service.</p>' +
+      '<div class="ix-hstat"><div><strong data-count="3" data-pad="2">03</strong><span>Projects</span></div><div><strong data-count="2" data-suffix="y 7m">2y 7m</strong><span>Web ops</span></div></div>' +
+      '<p class="ix-hst"><i></i>Available / Seoul, KR</p></aside>';
     var c = st.querySelector('.center'); st.insertBefore(wrap, c || null);
     cb();
   }
