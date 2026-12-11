@@ -732,6 +732,21 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
     #ix-ab.ix-vg .ix-gst { grid-column: 2 !important; margin-top: 0; }
   }
 </style>
+<style id="ix-ab-fewlines">
+  /* About: far fewer lines - only the section line at the top stays; the rest is separated by space */
+  #ix-ab.ix-vg .ix-gid { border-bottom: 0 !important; padding-bottom: 8px !important; }
+  #ix-ab.ix-vg .ix-gtx { margin-top: 28px; }
+  #ix-ab.ix-vg .ix-gtx .ix-tx { border-bottom: 0 !important; padding: 0 !important; }
+  #ix-ab.ix-vg .ix-gsec { border-bottom: 0 !important; }
+  #ix-ab.ix-vg .ix-gsec::after { display: none !important; }
+  #ix-ab.ix-vg .ix-gcap { border: 0 !important; gap: 28px; }
+  #ix-ab.ix-vg .ix-gcap li { border: 0 !important; padding: 0 !important; min-height: 0 !important; gap: 12px; }
+  #ix-ab.ix-vg .ix-gcap li:hover { background: none; }
+  #ix-ab.ix-vg .ix-glist { border-top: 0 !important; margin-top: clamp(56px, 6vw, 96px) !important; gap: 28px; }
+  #ix-ab.ix-vg .ix-glist > div { border: 0 !important; padding: 0 !important; }
+  #ix-ab.ix-vg .ix-gend { margin-top: 56px; }
+  @media (max-width: 760px) { #ix-ab.ix-vg .ix-gcap { row-gap: 32px; } #ix-ab.ix-vg .ix-glist { row-gap: 36px; } }
+</style>
 </head>
 <body>
 <div id="root"></div>
