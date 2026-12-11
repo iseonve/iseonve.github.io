@@ -544,11 +544,11 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
 
   /* 4 · motion */
   .ix-rv { opacity: 0; transform: translateY(34px); transition: opacity .9s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
-  .ix-rv.ix-in { opacity: 1; transform: none; }
-  #ix-works .ix-card.ix-rv.ix-in:hover { transform: translateY(-4px); }
+  .ix-rv.ix-shown { opacity: 1; transform: none; }
+  #ix-works .ix-card.ix-rv.ix-shown:hover { transform: translateY(-4px); }
   #ix-works .ix-top.ix-rv, #ix-ab .ix-top.ix-rv, #ix-foot .ix-fh.ix-rv { transform: none; position: relative; border-bottom-color: transparent !important; }
   #ix-works .ix-top.ix-rv::after, #ix-ab .ix-top.ix-rv::after, #ix-foot .ix-fh.ix-rv::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: rgba(255,255,255,.14); transform: scaleX(0); transform-origin: left; transition: transform 1.3s cubic-bezier(.6,0,.2,1) .1s; }
-  #ix-works .ix-top.ix-in::after, #ix-ab .ix-top.ix-in::after, #ix-foot .ix-fh.ix-in::after { transform: scaleX(1); }
+  #ix-works .ix-top.ix-shown::after, #ix-ab .ix-top.ix-shown::after, #ix-foot .ix-fh.ix-shown::after { transform: scaleX(1); }
 
   /* 5 · about: shorter steps, photo edges fall into the dark */
   #ix-ab.ix-vc .ix-st { min-height: 62vh !important; }
@@ -573,6 +573,21 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   html body footer.foot > #ix-foot, html body footer.foot > .fbar { width: calc(100% - 2 * var(--ix-gut)) !important; max-width: none !important; margin-left: var(--ix-gut) !important; margin-right: var(--ix-gut) !important; justify-self: auto !important; align-self: auto !important; }
   #ix-hero .ix-hstat strong { font-size: 34px; white-space: nowrap; }
   #ix-hero .ix-hstat div { flex-wrap: nowrap; }
+</style>
+<style id="ix-bg-cards">
+  /* one near-black background everywhere, like the reference (#030304) */
+  html, html body, html body .pbg, html body #root, html body #page, html body #page > section, html body #about, html body footer.foot, html body #ix-works { background-color: #030304 !important; }
+  html body .pbg i { display: none !important; }
+  html body #about, html body footer.foot, html body #page > section { background-image: none !important; }
+  html body #stage { background: transparent !important; }
+
+  /* works: three cards in one row, all the same size */
+  #ix-works .ix-cards { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-template-areas: none !important; }
+  #ix-works .ix-card:nth-child(n) { grid-area: auto !important; }
+  #ix-works .ix-card:nth-child(n) .ix-img { flex: none !important; min-height: 0 !important; aspect-ratio: 16 / 10 !important; }
+  #ix-works .ix-card:nth-child(2) .ix-ct { font-size: clamp(26px, 2.4vw, 34px) !important; }
+  #ix-works .ix-card:nth-child(2) .ix-meta .ix-n::after { content: none !important; }
+  @media (max-width: 760px) { #ix-works .ix-cards { grid-template-columns: 1fr !important; } }
 </style>
 </head>
 <body>
@@ -854,12 +869,12 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var SEL = '#ix-works .ix-top, #ix-works .ix-title, #ix-works .ix-side, #ix-works .ix-card, #ix-ab .ix-top, #ix-ab .ix-abh, #ix-ab .ix-tx, #ix-ab .ix-steps, #ix-ab .ix-spec, #ix-foot .ix-fh, #ix-foot .ix-mail, #ix-foot .ix-links';
     var io = reduce || !('IntersectionObserver' in window) ? null : new IntersectionObserver(function (en) {
-      en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ix-in'); io.unobserve(e.target); } });
+      en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ix-shown'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -12% 0px' });
     function scan() {
       [].forEach.call(document.querySelectorAll(SEL), function (el) {
         if (el.dataset.rv) return; el.dataset.rv = '1';
-        if (!io) { el.classList.add('ix-rv', 'ix-in'); return; }
+        if (!io) { el.classList.add('ix-rv', 'ix-shown'); return; }
         var sib = el.parentNode ? [].indexOf.call(el.parentNode.children, el) : 0;
         if (el.classList.contains('ix-card')) el.style.transitionDelay = (sib * 90) + 'ms';
         el.classList.add('ix-rv'); io.observe(el);
