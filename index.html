@@ -614,6 +614,124 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   html body #ix-cta .ix-link { display: none !important; }
   html body #ix-cta { position: absolute !important; left: 0; right: 0; bottom: 0; margin: 0 !important; justify-content: center !important; }
 </style>
+<style id="ix-ab-def">
+  #ix-ab .ix-kick { display: flex; align-items: center; gap: 14px; margin: 0; font: 400 10px/1 var(--ix-mono); letter-spacing: .22em; text-transform: uppercase; color: #8a8a91; }
+  #ix-ab .ix-kick i { width: 36px; height: 1px; background: rgba(255,255,255,.3); }
+  #ix-ab .ix-endrow { display: flex; justify-content: center; }
+  #ix-ab .ix-srow { margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.12); }
+  #ix-ab .ix-srow div { padding: 18px 16px 20px; display: grid; gap: 8px; }
+  #ix-ab .ix-srow div + div { border-left: 1px solid rgba(255,255,255,.08); }
+
+  /* D · manifesto */
+  #ix-ab.ix-vd { display: grid !important; justify-items: center; gap: 64px; padding: 40px 0; }
+  #ix-ab.ix-vd .ix-mega { text-align: center; font-size: clamp(56px, 8.6vw, 150px) !important; line-height: .92; }
+  #ix-ab.ix-vd .ix-dmid { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; align-items: center; width: min(980px, 100%); }
+  #ix-ab.ix-vd .ix-dph { width: 200px; height: 200px; border-radius: 50%; overflow: hidden; border: 1px solid rgba(255,255,255,.18); }
+  #ix-ab.ix-vd .ix-dph .ix-ph { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 28%; }
+  #ix-ab.ix-vd .ix-dtx { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  #ix-ab.ix-vd .ix-rows { list-style: none; margin: 0; padding: 0; width: 100%; border-top: 1px solid rgba(255,255,255,.12); }
+  #ix-ab.ix-vd .ix-rows li { display: grid; grid-template-columns: 80px 1fr auto; align-items: baseline; gap: 24px; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.12); transition: padding .4s ease, color .3s ease; }
+  #ix-ab.ix-vd .ix-rows li:hover { padding-left: 18px; }
+  #ix-ab.ix-vd .ix-rows li:hover strong { color: var(--ix-pink); }
+  #ix-ab.ix-vd .ix-rows strong { font: 100 clamp(40px, 5vw, 76px)/1 var(--ix-thin); text-transform: uppercase; letter-spacing: -.03em; transition: color .3s ease; }
+  #ix-ab.ix-vd .ix-rk { font: 400 14px/1 'Pretendard Variable', Pretendard, sans-serif; color: #8a8a91; }
+  #ix-ab.ix-vd .ix-srow { width: 100%; }
+
+  /* E · photo band */
+  #ix-ab.ix-ve { display: grid !important; gap: 72px; }
+  #ix-ab.ix-ve .ix-band { position: relative; height: min(78vh, 720px); overflow: hidden; border: 1px solid rgba(255,255,255,.1); }
+  #ix-ab.ix-ve .ix-band .ix-ph { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 30%; filter: grayscale(.2) brightness(.62); }
+  #ix-ab.ix-ve .ix-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,3,4,.1) 30%, rgba(3,3,4,.92)); }
+  #ix-ab.ix-ve .ix-bandtx { position: absolute; left: 48px; right: 48px; bottom: 44px; z-index: 1; display: grid; gap: 22px; }
+  #ix-ab.ix-ve .ix-bandtx .ix-abh { font-size: clamp(48px, 6.6vw, 112px) !important; }
+  #ix-ab.ix-ve .ix-cols3 { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 48px; }
+  #ix-ab.ix-ve .ix-time { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+  #ix-ab.ix-ve .ix-time::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 1px; background: rgba(255,255,255,.18); }
+  #ix-ab.ix-ve .ix-time li { position: relative; display: grid; gap: 8px; padding-top: 30px; }
+  #ix-ab.ix-ve .ix-time li i { position: absolute; left: 0; top: 0; width: 11px; height: 11px; border-radius: 50%; background: #030304; border: 1px solid var(--ix-pink); }
+  #ix-ab.ix-ve .ix-time strong { font: 200 26px/1 var(--ix-thin); text-transform: uppercase; }
+  #ix-ab.ix-ve .ix-time li span:last-child { font: 400 13px/1.4 'Pretendard Variable', Pretendard, sans-serif; color: #8a8a91; }
+
+  /* F · marquee */
+  #ix-ab.ix-vf { display: grid !important; gap: 72px; }
+  #ix-ab.ix-vf .ix-mq { overflow: hidden; margin: 0 calc(-1 * var(--ix-gut)); border-top: 1px solid rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.12); padding: 18px 0; }
+  #ix-ab.ix-vf .ix-mqt { display: flex; width: max-content; align-items: center; gap: 40px; animation: ixmq 32s linear infinite; }
+  #ix-ab.ix-vf .ix-mqt span { font: 100 clamp(56px, 7vw, 120px)/1 var(--ix-thin); text-transform: uppercase; letter-spacing: -.03em; color: #F2F2F2; white-space: nowrap; }
+  #ix-ab.ix-vf .ix-mqt b { font-size: clamp(28px, 3vw, 48px); color: var(--ix-pink); font-weight: 300; }
+  @keyframes ixmq { to { transform: translateX(-33.333%); } }
+  #ix-ab.ix-vf .ix-fgrid { display: grid; grid-template-columns: minmax(220px, 3fr) 6fr minmax(240px, 3fr); gap: 48px; align-items: start; }
+  #ix-ab.ix-vf .ix-fph .ix-ph { aspect-ratio: 3 / 4; border: 1px solid rgba(255,255,255,.12); }
+  #ix-ab.ix-vf .ix-cap { display: flex; justify-content: space-between; margin: 12px 0 0; font: 400 10px/1 var(--ix-mono); letter-spacing: .16em; text-transform: uppercase; color: #6f6f76; }
+  #ix-ab.ix-vf .ix-fmain { display: grid; gap: 32px; }
+  #ix-ab.ix-vf .ix-fmain .ix-abh { font-size: clamp(40px, 4.4vw, 72px) !important; }
+  #ix-ab.ix-vf .ix-tx2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  #ix-ab.ix-vf .ix-fspec .ix-row2 { grid-template-columns: 92px 1fr; }
+  @media (prefers-reduced-motion: reduce) { #ix-ab.ix-vf .ix-mqt { animation: none; } }
+
+  @media (max-width: 760px) {
+    #ix-ab.ix-vd .ix-dmid, #ix-ab.ix-vd .ix-dtx, #ix-ab.ix-ve .ix-cols3, #ix-ab.ix-vf .ix-fgrid, #ix-ab.ix-vf .ix-tx2 { grid-template-columns: 1fr; gap: 28px; }
+    #ix-ab.ix-vd .ix-dph { width: 140px; height: 140px; }
+    #ix-ab.ix-vd .ix-rows li { grid-template-columns: 40px 1fr; } #ix-ab.ix-vd .ix-rk { display: none; }
+    #ix-ab .ix-srow { grid-template-columns: 1fr 1fr; } #ix-ab .ix-srow div:nth-child(odd) { border-left: 0; } #ix-ab .ix-srow div:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.08); }
+    #ix-ab.ix-ve .ix-band { height: 70vh; } #ix-ab.ix-ve .ix-bandtx { left: 20px; right: 20px; bottom: 24px; }
+    #ix-ab.ix-ve .ix-time { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+  }
+</style>
+<style id="ix-ab-g">
+  /* G · profile like the reference's About page: no big photo; statement + text columns, capability cells, list columns */
+  #ix-ab.ix-vg .ix-top { margin-bottom: clamp(34px, 5vw, 70px); }
+  #ix-ab.ix-vg .ix-gsec { margin-top: clamp(74px, 9vw, 138px); }
+  #ix-ab.ix-vg .ix-gpro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  #ix-ab.ix-vg .ix-gk { margin: 0 0 18px; font: 400 10px/1 var(--ix-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--ix-pink); }
+  #ix-ab.ix-vg .ix-gl .ix-abh { font-size: clamp(52px, 6vw, 104px) !important; line-height: .94; }
+  #ix-ab.ix-vg .ix-gr { display: grid; gap: 0; }
+  #ix-ab.ix-vg .ix-gid { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 16px; padding: 0 0 20px; border-bottom: 1px solid rgba(255,255,255,.12); }
+  #ix-ab.ix-vg .ix-gav { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; border: 1px solid rgba(255,255,255,.18); }
+  #ix-ab.ix-vg .ix-gav .ix-ph { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 26%; }
+  #ix-ab.ix-vg .ix-gid strong { display: block; font: 300 20px/1.1 var(--ix-thin); }
+  #ix-ab.ix-vg .ix-gid small { display: block; margin-top: 6px; font: 400 10px/1 var(--ix-mono); letter-spacing: .16em; text-transform: uppercase; color: #6f6f76; }
+  #ix-ab.ix-vg .ix-gst { display: flex; align-items: center; gap: 8px; font: 400 10px/1 var(--ix-mono); letter-spacing: .16em; text-transform: uppercase; color: #8a8a91; }
+  #ix-ab.ix-vg .ix-gst i { width: 6px; height: 6px; border-radius: 50%; background: #F2F2F2; box-shadow: 0 0 8px rgba(255,255,255,.7); animation: ixled 1.6s ease-in-out infinite; }
+  #ix-ab.ix-vg .ix-gtx { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  #ix-ab.ix-vg .ix-gtx .ix-tx { padding: 22px 0 24px; border-bottom: 1px solid rgba(255,255,255,.12); }
+  #ix-ab.ix-vg .ix-gtx .ix-tx p:not(.ix-lab) { font-size: 15px; line-height: 1.85; color: #a9a9b0; }
+  #ix-ab.ix-vg .ix-gcap { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.12); }
+  #ix-ab.ix-vg .ix-gcap li { display: grid; align-content: start; gap: 16px; padding: 22px 20px 26px; min-height: 180px; transition: background .3s ease; }
+  #ix-ab.ix-vg .ix-gcap li + li { border-left: 1px solid rgba(255,255,255,.12); }
+  #ix-ab.ix-vg .ix-gcap li:hover { background: rgba(255,255,255,.025); }
+  #ix-ab.ix-vg .ix-gcap strong { font: 100 clamp(30px, 2.8vw, 44px)/1 var(--ix-thin); text-transform: uppercase; letter-spacing: -.02em; }
+  #ix-ab.ix-vg .ix-gcap small { align-self: end; font: 400 10px/1 var(--ix-mono); letter-spacing: .16em; color: #6f6f76; }
+  #ix-ab.ix-vg .ix-glist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 56px; border-top: 1px solid rgba(255,255,255,.12); }
+  #ix-ab.ix-vg .ix-glist > div { padding: 22px 20px 6px; }
+  #ix-ab.ix-vg .ix-glist > div + div { border-left: 1px solid rgba(255,255,255,.12); }
+  #ix-ab.ix-vg .ix-glist .ix-lab { color: var(--ix-pink); }
+  #ix-ab.ix-vg .ix-glist ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  #ix-ab.ix-vg .ix-glist li { display: flex; justify-content: space-between; gap: 12px; font: 400 13px/1.3 var(--ix-mono); letter-spacing: .06em; text-transform: uppercase; color: #d6d6da; }
+  #ix-ab.ix-vg .ix-glist li small { color: #6f6f76; font-size: 10px; letter-spacing: .14em; }
+  #ix-ab.ix-vg .ix-gend { margin-top: 40px; }
+  @media (max-width: 760px) {
+    #ix-ab.ix-vg .ix-gpro, #ix-ab.ix-vg .ix-gtx, #ix-ab.ix-vg .ix-glist { grid-template-columns: 1fr; gap: 0; }
+    #ix-ab.ix-vg .ix-gpro { gap: 36px; }
+    #ix-ab.ix-vg .ix-gcap { grid-template-columns: repeat(2, minmax(0, 1fr)); } #ix-ab.ix-vg .ix-gcap strong { font-size: 22px; } #ix-ab.ix-vg .ix-gcap li { padding: 18px 14px 20px; } #ix-ab.ix-vg .ix-gcap li:nth-child(3) { border-left: 0; } #ix-ab.ix-vg .ix-gcap li:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.12); }
+    #ix-ab.ix-vg .ix-gcap li { min-height: 130px; }
+    #ix-ab.ix-vg .ix-glist > div + div { border-left: 0; border-top: 1px solid rgba(255,255,255,.12); }
+    #ix-ab.ix-vg .ix-gid { grid-template-columns: 48px 1fr; } #ix-ab.ix-vg .ix-gst { grid-column: 1 / -1; }
+  }
+</style>
+<style id="ix-ab-g2">
+  /* G · a medium portrait beside the name instead of the tiny avatar */
+  #ix-ab.ix-vg .ix-gid { grid-template-columns: 200px 1fr !important; align-items: end !important; gap: 28px !important; padding-bottom: 24px !important; }
+  #ix-ab.ix-vg .ix-gav { width: 200px !important; height: 250px !important; border-radius: 2px !important; border: 1px solid rgba(255,255,255,.14) !important; }
+  #ix-ab.ix-vg .ix-gav .ix-ph { object-position: 50% 30% !important; filter: saturate(.9); }
+  #ix-ab.ix-vg .ix-gid > span:nth-child(2) { align-self: end; }
+  #ix-ab.ix-vg .ix-gid strong { font-size: clamp(26px, 2.4vw, 36px) !important; font-weight: 200 !important; }
+  #ix-ab.ix-vg .ix-gst { grid-column: 2; margin-top: -10px; }
+  @media (max-width: 760px) {
+    #ix-ab.ix-vg .ix-gid { grid-template-columns: 140px 1fr !important; gap: 18px !important; }
+    #ix-ab.ix-vg .ix-gav { width: 140px !important; height: 175px !important; }
+    #ix-ab.ix-vg .ix-gst { grid-column: 2 !important; margin-top: 0; }
+  }
+</style>
 </head>
 <body>
 <div id="root"></div>
@@ -702,7 +820,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
     }
     var abo = document.getElementById('about');
     if (abo && !document.getElementById('ix-ab')) {
-      var V = (new URLSearchParams(location.search).get('ab') || 'c').toLowerCase();
+      var V = (new URLSearchParams(location.search).get('ab') || 'g').toLowerCase();
       var HEAD = 'I find where people <em>get stuck.</em>';
       var WHO = '어릴 때부터 디자인 한 길을 걸어왔어요. 스타트업에서 기획자와 화면을 그리며, 사용자가 막힘 없이 지나가는 길을 만드는 일에 보람을 느껴 UX로 방향을 잡았어요. 롯데이노베이트 운영팀에서는 2년 7개월 동안 실제 방문자가 매일 보는 웹사이트를 맡았어요.';
       var HOW = '지금은 사용자가 <b>멈춘 순간</b>을 찾아 다시 잇는 UI/UX 디자이너예요. 먼저 듣고, 잘게 나누고, 여러 시안으로 비교한 뒤 직접 코드로 구현해 개발자와 같은 화면을 보며 이야기해요.';
@@ -716,7 +834,41 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
       var more = '<a class="ix-more" href="https://iseonve.github.io/about.html">More about me <span>↗</span></a>';
       var top = '<div class="ix-top ix-mono"><span><b>//02</b>&nbsp; About me</span><span>Who / How / Spec</span></div>';
       var html;
-      if (V === 'b') {
+      var photo = '<img class="ix-ph" src="img/about/badge.webp?2" alt="Iseo Kim" loading="lazy">';
+      var specRow = '<dl class="ix-srow">' + SPEC.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>';
+      if (V === 'g') {
+        // the reference's About page: a profile block (big statement left, text columns right), four capability cells, three list columns
+        html = '<div class="ix-top ix-mono"><span><b>//02</b>&nbsp; About me</span><span>Profile / Process / Spec</span></div>' +
+          '<div class="ix-gpro"><div class="ix-gl"><p class="ix-gk">Show me where it hurts.</p><h2 class="ix-abh">I find where<br>people<br><em>get stuck.</em></h2></div>' +
+          '<div class="ix-gr"><div class="ix-gid"><span class="ix-gav">' + photo + '</span><span><strong>Iseo Kim</strong><small>UI/UX Designer · Seoul, KR</small></span><span class="ix-gst"><i></i>Open to work</span></div>' +
+          '<div class="ix-gtx">' + who + how + '</div></div></div>' +
+          '<div class="ix-top ix-mono ix-gsec"><span><b>\u2014</b>&nbsp; How I work</span><span>Question → Screen</span></div>' +
+          '<ol class="ix-gcap">' + STEPS.map(function (r, i) { return '<li><span class="ix-sn">0' + (i + 1) + '</span><strong>' + r[0] + '</strong><small>' + r[1] + '</small></li>'; }).join('') + '</ol>' +
+          '<div class="ix-glist">' +
+          '<div><p class="ix-lab">Experience</p><ul><li>Lotte Innovate · Web ops<small>2y 7m</small></li><li>Startup · Planning &amp; UI</li><li>UX research projects<small>2026</small></li></ul></div>' +
+          '<div><p class="ix-lab">Focus</p><ul><li>UX research</li><li>UI design</li><li>Live web service</li></ul></div>' +
+          '<div><p class="ix-lab">Tools</p><ul><li>Figma</li><li>HTML / CSS</li><li>JavaScript</li></ul></div></div>' +
+          '<div class="ix-gend">' + more + '</div>';
+      } else if (V === 'd') {
+        // manifesto: a centred statement, a small round portrait, steps as big rows, spec in one line
+        html = '<p class="ix-kick">About me <i></i> 02</p><h2 class="ix-abh ix-mega">I find where<br>people <em>get stuck.</em></h2>' +
+          '<div class="ix-dmid"><span class="ix-dph">' + photo + '</span><div class="ix-dtx">' + who + how + '</div></div>' +
+          '<ol class="ix-rows">' + STEPS.map(function (r, i) { return '<li><span class="ix-sn">0' + (i + 1) + '</span><strong>' + r[0] + '</strong><span class="ix-rk">' + r[1] + '</span></li>'; }).join('') + '</ol>' +
+          specRow + '<div class="ix-endrow">' + more + '</div>';
+      } else if (V === 'e') {
+        // photo band: a wide photo with the statement over it, then three columns and a step timeline
+        html = '<div class="ix-band">' + photo + '<div class="ix-bandtx"><p class="ix-kick">02 <i></i> About me</p><h2 class="ix-abh">I find where people<br><em>get stuck.</em></h2></div></div>' +
+          '<div class="ix-cols3">' + who + how + '<div class="ix-tx"><p class="ix-lab">Spec</p>' + spec + '</div></div>' +
+          '<ol class="ix-time">' + STEPS.map(function (r, i) { return '<li><i></i><span class="ix-sn">0' + (i + 1) + '</span><strong>' + r[0] + '</strong><span>' + r[1] + '</span></li>'; }).join('') + '</ol>' +
+          '<div class="ix-endrow">' + more + '</div>';
+      } else if (V === 'f') {
+        // marquee: the four steps run across the screen in big type, then portrait + statement + spec in one band
+        var mq = STEPS.map(function (r) { return '<span>' + r[0] + '</span><b>✳</b>'; }).join('');
+        html = '<div class="ix-mq" aria-hidden="true"><div class="ix-mqt">' + mq + mq + mq + '</div></div>' +
+          '<div class="ix-fgrid"><div class="ix-fph">' + photo + '<p class="ix-cap"><span>Iseo Kim</span><span>Seoul, KR</span></p></div>' +
+          '<div class="ix-fmain"><p class="ix-kick">About me <i></i> 02</p><h2 class="ix-abh">I find where people <em>get stuck.</em></h2><div class="ix-tx2">' + who + how + '</div></div>' +
+          '<div class="ix-fspec"><p class="ix-lab">Spec</p>' + spec + more + '</div></div>';
+      } else if (V === 'b') {
         html = top + '<h2 class="ix-abh">' + HEAD + '</h2><div class="ix-bento">' +
           '<div class="ix-cell ix-cp">' + portrait + '</div><div class="ix-cell">' + who + '</div><div class="ix-cell">' + how + '</div>' +
           '<div class="ix-cell ix-cs"><p class="ix-lab">Process</p>' + steps + '</div>' +
@@ -892,7 +1044,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   // ---- motion: things come up as they scroll into view, section lines draw in, hero numbers count up ----
   (function reveal() {
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var SEL = '#ix-works .ix-top, #ix-works .ix-title, #ix-works .ix-side, #ix-works .ix-card, #ix-ab .ix-top, #ix-ab .ix-abh, #ix-ab .ix-tx, #ix-ab .ix-steps, #ix-ab .ix-spec, #ix-foot .ix-fh, #ix-foot .ix-mail, #ix-foot .ix-links';
+    var SEL = '#ix-works .ix-top, #ix-works .ix-title, #ix-works .ix-side, #ix-works .ix-card, #ix-ab .ix-top, #ix-ab .ix-abh, #ix-ab .ix-tx, #ix-ab .ix-steps, #ix-ab .ix-spec, #ix-ab .ix-rows li, #ix-ab .ix-srow, #ix-ab .ix-gl, #ix-ab .ix-gr, #ix-ab .ix-gcap, #ix-ab .ix-glist, #ix-ab .ix-band, #ix-ab .ix-time, #ix-ab .ix-mq, #ix-ab .ix-fph, #ix-ab .ix-dph, #ix-foot .ix-fh, #ix-foot .ix-mail, #ix-foot .ix-links';
     var io = reduce || !('IntersectionObserver' in window) ? null : new IntersectionObserver(function (en) {
       en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ix-shown'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -12% 0px' });
