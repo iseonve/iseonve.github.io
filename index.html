@@ -477,6 +477,16 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   html body #stage header.hd, html body #stage header.hd.scrolled { padding-bottom: 22px !important; border-bottom: 1px solid rgba(255,255,255,.12) !important; transition: border-color .4s ease !important; }
   html body.ix-scrolled:not(.ix-menu) #stage header.hd { border-bottom-color: transparent !important; }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500&display=swap" rel="stylesheet">
+<style id="ix-inter">
+  /* Inter like the reference: the biggest headlines at weight 100, smaller lines stay at 200-300 so they read on any screen */
+  :root { --ix-thin: 'Inter', 'Inter Display', 'Pretendard Variable', sans-serif !important; }
+  html body #ix-h { font-weight: 100 !important; }
+  html body #ix-h .ix-w.ix-k { font-weight: 200 !important; }
+  #ix-works .ix-title, #ix-ab .ix-abh, #ix-foot .ix-big, #ix-menu .ix-mlist a { font-weight: 100 !important; }
+  html body #ix-ab .ix-abh em { font-weight: 100; }
+  #ix-works .ix-ct, #ix-ab .ix-steps strong, #ix-works .ix-side p, #ix-works .ix-stats strong { font-weight: 200 !important; }
+</style>
 </head>
 <body>
 <div id="root"></div>
