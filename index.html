@@ -832,6 +832,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
     #ix-ab.ix-vj .ix-jn { grid-template-columns: 1fr 1fr; row-gap: 28px; }
   }
 </style>
+<style id="ix-hero-scroll">html body #ix-cta { opacity: 1 !important; } html body #ix-hero { transition: opacity 700ms ease !important; }</style>
 </head>
 <body>
 <div id="root"></div>
@@ -1287,7 +1288,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
       if (idEl && wrap) {
         // fades out within the first ~260px of scroll, well before the About lanyard comes up
         var y = window.scrollY;
-        if (y > 0) { var k = Math.min(1, y / 260); wrap.style.opacity = String(1 - k); wrap.style.transform = 'translateY(' + (-0.35 * y).toFixed(1) + 'px) scale(' + (1 - 0.12 * k).toFixed(3) + ')'; }
+        if (y > 0) { wrap.style.opacity = ''; wrap.style.transform = 'translateY(' + (-y).toFixed(1) + 'px)'; }
         else { wrap.style.opacity = ''; wrap.style.transform = ''; }
       }
       requestAnimationFrame(follow);
