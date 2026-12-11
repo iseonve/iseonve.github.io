@@ -44,8 +44,6 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   /* hero: the name is replaced by the rolling headline; the old ?/! glyph is replaced by the intro overlay below */
   #stage .id { visibility: hidden !important; }
   #bang, #flash, #stage .lbl { display: none !important; }
-  /* the old intro draws its own ? and ! into the dot field; keep the field hidden until that intro is over */
-  #stage:not(.typed) > canvas.dotfield { opacity: 0 !important; }
   #ix-hero { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; pointer-events: none; opacity: 0; transition: opacity 700ms ease; }
   #ix-hero.on { opacity: 1; }
   #ix-h { margin: 0; font-family: 'Doto', 'JetBrains Mono', monospace; font-weight: 900; font-size: clamp(30px, 5.3vw, 70px); line-height: 1.12; letter-spacing: .01em; text-transform: uppercase; text-align: center; color: #F2F2F2; display: flex; flex-direction: column; align-items: center; gap: 10px; }
@@ -57,8 +55,8 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   @keyframes ixblink { 50% { opacity: 0; } }
   #ix-ko { margin: 0; font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: clamp(14px, 1.3vw, 17px); letter-spacing: -.01em; color: #D6D6DA; transition: opacity 220ms ease; }
   #ix-ko b { font-weight: 500; color: #f0699f; }
-  /* intro overlay: covers the page until the ! has landed in the logo */
-  #ix-intro { position: fixed; inset: 0; z-index: 9999; pointer-events: none; background-color: #171717; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.3px); background-size: 14px 14px; transition: opacity 450ms ease; }
+  /* intro overlay: draws the ? and ! above the hero until the ! has landed in the logo */
+  #ix-intro { position: fixed; inset: 0; z-index: 9999; pointer-events: none; transition: opacity 450ms ease; }  /* no background of its own: the hero's dot field shows through */
   #ix-intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   html.ix-done #stage .chrome { opacity: 1 !important; visibility: visible !important; }
   #stage header.hd .logo b.ix-land { display: inline-block; animation: ixland 900ms ease-out; }
@@ -75,6 +73,15 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   var root = document.documentElement;
   var skip = !!location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches;
   var PINK = '#f0699f', HOLD = 2600;
+
+  // the hero's dot field has its own ?/! intro (phases q, bang, flip). Skip those phases so its
+  // dots don't draw a second ? and ! under ours; the field itself stays as it is.
+  (function guard() {
+    var st = document.getElementById('stage');
+    if (!st) { requestAnimationFrame(guard); return; }
+    function fix() { var p = st.dataset.phase; if (p === 'q' || p === 'bang' || p === 'flip' || p === 'reset') st.dataset.phase = 'objects'; }
+    fix(); new MutationObserver(fix).observe(st, { attributes: true, attributeFilter: ['data-phase'] });
+  })();
 
   // ---- headline, placed in the hero where the name used to be ----
   function mountHero(cb) {
