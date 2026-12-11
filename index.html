@@ -50,6 +50,11 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   #about .g-k { visibility: hidden !important; }
   /* footer row "PJ.01 AI Privacy · PJ.02 SENSE · PJ.03 Lotte Web · ! Your turn" removed */
   #gather .glab { display: none !important; }
+  /* section heights: the About section starts below the first screen, so its lanyard never runs into the headline */
+  #about { margin-top: calc(100vh - 350px) !important; }
+  /* closing: less space between "THANKS FOR YOUR VISIT!" and the footer line (the emptied link row is taken out) */
+  html body #gather { display: none !important; }
+  html body .fbar { margin-top: 72px !important; }
   #ix-hero { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; pointer-events: none; opacity: 0; transition: opacity 700ms ease; }
   #ix-hero.on { opacity: 1; }
   #ix-h { margin: 0; font-family: 'Doto', 'JetBrains Mono', monospace; font-weight: 900; font-size: clamp(30px, 5.3vw, 70px); line-height: 1.12; letter-spacing: .01em; text-transform: uppercase; text-align: center; color: #F2F2F2; display: flex; flex-direction: column; align-items: center; gap: 10px; }
@@ -158,13 +163,15 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
     }
     set({ x1: '?', x2: '!', line: 2, busy: false });
     startHero = function () { var w = document.getElementById('ix-hero'); if (w) w.classList.add('on'); later(function () { pair(0); }, 1600); follow(); };
-    // on scroll, the headline leaves the same way the old name did: copy its fade and lift
+    // on scroll, the headline fades and lifts away
     var idEl = null;
     function follow() {
       idEl = idEl || document.querySelector('#stage .id');
       var wrap = document.getElementById('ix-hero');
       if (idEl && wrap) {
-        if (window.scrollY > 0) { wrap.style.opacity = idEl.style.opacity === '' ? '' : idEl.style.opacity; wrap.style.transform = idEl.style.transform; }
+        // fades out within the first ~260px of scroll, well before the About lanyard comes up
+        var y = window.scrollY;
+        if (y > 0) { var k = Math.min(1, y / 260); wrap.style.opacity = String(1 - k); wrap.style.transform = 'translateY(' + (-0.35 * y).toFixed(1) + 'px) scale(' + (1 - 0.12 * k).toFixed(3) + ')'; }
         else { wrap.style.opacity = ''; wrap.style.transform = ''; }
       }
       requestAnimationFrame(follow);
