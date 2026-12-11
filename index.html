@@ -59,7 +59,51 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   /* footer row "PJ.01 AI Privacy · PJ.02 SENSE · PJ.03 Lotte Web · ! Your turn" removed */
   #gather .glab { display: none !important; }
   /* section heights: the About section starts below the first screen, so its lanyard never runs into the headline */
-  #about { margin-top: calc(100vh - 350px) !important; }
+  /* section heights: the works row starts just below the first screen (the headline is gone by then), About follows */
+  #about { margin-top: 200px !important; }
+  /* header: the old "Project 03 · Lotte" section label no longer matches anything on the page */
+  #stage header.hd .hnow { display: none !important; }
+
+  /* ---- selected works: one light row of three cards ---- */
+  #ix-works { position: relative; z-index: 2; width: min(1180px, 92vw); margin: calc(100vh - 444px) auto 0; }
+  #ix-works .ix-whead { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,.1); font: 500 11px/1 'JetBrains Mono', monospace; letter-spacing: .3em; color: #8A8A8E; text-transform: uppercase; }
+  #ix-works .ix-whead b { color: #f0699f; font-weight: 500; }
+  #ix-works .ix-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  #ix-works .ix-card { position: relative; display: flex; flex-direction: column; gap: 14px; min-height: 320px; padding: 28px 26px 24px; border-radius: 16px; background: rgba(18,18,20,.92); border: 1px solid rgba(255,255,255,.08); color: #F2F2F2; text-decoration: none; transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s ease, box-shadow .35s ease; }
+  #ix-works .ix-card:hover, #ix-works .ix-card:focus-visible { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 0 0 1px var(--c), 0 18px 50px rgba(var(--cg), .16); outline: none; }
+  #ix-works .ix-no { font: 500 11px/1 'JetBrains Mono', monospace; letter-spacing: .18em; color: var(--c); text-transform: uppercase; }
+  #ix-works .ix-ct { margin: 6px 0 0; font: 900 clamp(24px, 2.3vw, 32px)/1.08 'Doto', 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .01em; }
+  #ix-works .ix-cd { margin: 0; font: 500 15px/1.55 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif; letter-spacing: -.01em; color: #CFCFD3; }
+  #ix-works .ix-tags { font: 400 11px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; color: #8A8A8E; text-transform: uppercase; }
+  #ix-works .ix-go { margin-top: auto; font: 500 11px/1 'JetBrains Mono', monospace; letter-spacing: .18em; color: var(--c); }
+
+  /* ---- contact line under THANKS FOR YOUR VISIT ---- */
+  #ix-contact { grid-row: 3; justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 28px; position: relative; z-index: 2; }
+  #ix-contact span { font: 500 10px/1 'JetBrains Mono', monospace; letter-spacing: .3em; color: #8A8A8E; text-transform: uppercase; }
+  #ix-contact a { font: 500 clamp(16px, 1.6vw, 22px)/1 'JetBrains Mono', monospace; color: #F2F2F2; text-decoration: none; border-bottom: 1px solid #f0699f; padding-bottom: 6px; }
+  #ix-contact a:hover { color: #f0699f; }
+
+  /* ---- phones ---- */
+  @media (max-width: 760px) {
+    /* the old header and bottom bar were wider than a phone, which made the whole page wider than the screen */
+    html body #stage header.hd { left: 14px !important; right: 14px !important; }
+    html body #stage header.hd .brand small { display: none !important; }
+    html body #stage header.hd nav { gap: 2px !important; }
+    html body #stage header.hd .logo { font-size: 16px !important; }
+    html body #stage header.hd nav, html body #stage header.hd nav .seg { font-size: 10px !important; }
+    html body #stage header.hd nav .seg { letter-spacing: .06em !important; padding-left: 6px !important; padding-right: 6px !important; }
+    html body #stage .fb { left: 14px !important; right: 14px !important; }
+    /* About on a phone: one column (the right-hand text sat off-screen and widened the page) */
+    html body #about .ab0 { grid-template-columns: minmax(0, 1fr) !important; row-gap: 40px !important; }
+    html body #about .g-l, html body #about .g-mid, html body #about .g-r { grid-column: 1 !important; grid-row: auto !important; width: auto !important; max-width: 100% !important; }
+    html body #about .g-k { display: none !important; }
+    html body #about .badge { max-width: 100% !important; }
+    #ix-h { font-size: clamp(24px, 7.4vw, 34px); }
+    #ix-h .ix-row { flex-wrap: wrap; row-gap: 0; }
+    #ix-hero { gap: 28px; padding: 0 20px; }
+    #ix-works .ix-cards { grid-template-columns: 1fr; }
+    #ix-works .ix-card { min-height: 0; }
+  }
   /* closing: less space between "THANKS FOR YOUR VISIT!" and the footer line (the emptied link row is taken out) */
   html body #gather { display: none !important; }
   html body .fbar { margin-top: 72px !important; }
@@ -96,7 +140,37 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
 <script>
 (function () {
   var root = document.documentElement;
-  var skip = !!location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // the intro plays once per visit: coming back to the main page from a project skips it
+  var seen = false;
+  try { seen = sessionStorage.getItem('ix-intro') === '1'; sessionStorage.setItem('ix-intro', '1'); } catch (e) {}
+  var skip = seen || !!location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- selected works (between the headline and About) and a contact line under THANKS ----
+  var WORKS = [
+    { no: 'PJ.01 · AI Privacy', t: 'Your data,<br>your call', d: 'AI 속 내 개인정보, 내가 컨트롤합니다.', tags: '기능 제안 · 콘셉트 · 2026', href: 'work-01.html', c: '#2bff7e', cg: '43,255,126' },
+    { no: 'PJ.02 · SENSE', t: 'When you<br>can\u2019t leave', d: '피할 수 없는 순간에도, 할 수 있는 대응을 찾습니다.', tags: '이동 지원 서비스 · UX 리서치 · 2026', href: 'work-02.html', c: '#b07cff', cg: '154,75,255' },
+    { no: 'PJ.03 · Lotte Web', t: 'Live pages<br>for Lotte', d: '방문자가 매일 보는 롯데 웹사이트를 직접 운영했어요.', tags: '웹 디자인 · PC / MO · 2023–2026', href: 'work-03.html', c: '#ff5a4a', cg: '255,77,61' }
+  ];
+  (function addSections() {
+    var about = document.getElementById('about');
+    if (about && !document.getElementById('ix-works')) {
+      var w = document.createElement('div'); w.id = 'ix-works';
+      w.innerHTML = '<div class="ix-whead"><span><b>!</b> Selected works</span><span>03</span></div><div class="ix-cards">' +
+        WORKS.map(function (p) {
+          return '<a class="ix-card" href="' + p.href + '" style="--c:' + p.c + ';--cg:' + p.cg + '">' +
+            '<span class="ix-no">' + p.no + '</span><h3 class="ix-ct">' + p.t + '</h3><p class="ix-cd">' + p.d + '</p>' +
+            '<span class="ix-tags">' + p.tags + '</span><span class="ix-go">VIEW PROJECT \u2197</span></a>';
+        }).join('') + '</div>';
+      about.parentNode.insertBefore(w, about);
+    }
+    var thanks = document.querySelector('footer.foot > h2.dm');
+    if (thanks && !document.getElementById('ix-contact')) {
+      var c = document.createElement('div'); c.id = 'ix-contact';
+      c.innerHTML = '<span>Say hello</span><a href="mailto:iseonve@gmail.com">iseonve@gmail.com</a>';
+      thanks.parentNode.insertBefore(c, thanks.nextSibling);
+    }
+    setTimeout(addSections, (about && thanks) ? 1000 : 100);
+  })();
   var PINK = '#f0699f', HOLD = 2600;
 
   // the hero's dot field has its own ?/! intro (phases q, bang, flip). Skip those phases so its
