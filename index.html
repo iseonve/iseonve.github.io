@@ -47,7 +47,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   /* the old intro draws its own ? and ! into the dot field; keep the field hidden until that intro is over */
   #stage:not(.typed) > canvas.dotfield { opacity: 0 !important; }
   #ix-hero { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; pointer-events: none; opacity: 0; transition: opacity 700ms ease; }
-  html.ix-on #ix-hero { opacity: 1; }
+  #ix-hero.on { opacity: 1; }
   #ix-h { margin: 0; font-family: 'Doto', 'JetBrains Mono', monospace; font-weight: 900; font-size: clamp(30px, 5.3vw, 70px); line-height: 1.12; letter-spacing: .01em; text-transform: uppercase; text-align: center; color: #F2F2F2; display: flex; flex-direction: column; align-items: center; gap: 10px; }
   #ix-h .row { display: flex; align-items: center; justify-content: center; gap: .32em; min-height: 1.12em; }
   #ix-h .w { display: inline-flex; align-items: center; gap: 10px; transition: color 600ms ease; }
@@ -60,8 +60,6 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   /* intro overlay: covers the page until the ! has landed in the logo */
   #ix-intro { position: fixed; inset: 0; z-index: 9999; pointer-events: none; background-color: #171717; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.3px); background-size: 14px 14px; transition: opacity 450ms ease; }
   #ix-intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  html.ix-done #ix-intro { opacity: 0; }
-  html.ix-gone #ix-intro { display: none; }
   html.ix-done #stage .chrome { opacity: 1 !important; visibility: visible !important; }
   #stage header.hd .logo b.ix-land { display: inline-block; animation: ixland 900ms ease-out; }
   @keyframes ixland { 0% { text-shadow: 0 0 2px #fff, 0 0 28px rgba(240,105,159,1), 0 0 60px rgba(240,105,159,.9); transform: scale(1.35); } 100% { text-shadow: none; transform: scale(1); } }
@@ -138,7 +136,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
       later(function () { pair(0); }, t + 1800);
     }
     set({ x1: '?', x2: '!', line: 0 });
-    startHero = function () { root.classList.add('ix-on'); later(function () { pair(0); }, 1600); follow(); };
+    startHero = function () { var w = document.getElementById('ix-hero'); if (w) w.classList.add('on'); later(function () { pair(0); }, 1600); follow(); };
     // on scroll, the headline leaves the same way the old name did: copy its fade and lift
     var idEl = null;
     function follow() {
@@ -158,10 +156,10 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   function finish() {
     root.classList.add('ix-done'); root.classList.remove('lock');
     var b = logoI(); if (b) b.classList.add('ix-land');
-    setTimeout(function () { root.classList.add('ix-gone'); }, 500);
+    var ov = document.getElementById('ix-intro'); if (ov) { ov.style.opacity = '0'; setTimeout(function () { ov.remove(); }, 500); }
     startHero();
   }
-  if (skip) { root.classList.add('ix-gone'); return; }
+  if (skip) { var ov0 = document.getElementById('ix-intro'); if (ov0) ov0.remove(); return; }
   var cv = document.getElementById('ix-cv'), ctx = cv.getContext('2d');
   var Q = ['.###.', '#...#', '....#', '...#.', '..#..', '.....', '..#..'];
   var E = ['..#..', '..#..', '..#..', '..#..', '..#..', '.....', '..#..'];
