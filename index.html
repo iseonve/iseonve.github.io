@@ -601,6 +601,19 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   html body #ix-ko { text-align: center !important; }
   html body #ix-cta { justify-content: center !important; }
 </style>
+<style id="ix-sec01">
+  /* section 01 spacing taken from the reference's project grid: padding clamp(74px, 9vw, 138px) top and bottom,
+     heading gap clamp(34px, 5vw, 70px), a line under the section; on phones 70px and 38px */
+  html body #ix-works { margin-top: max(0px, calc(100vh - 612px)) !important; padding: clamp(74px, 9vw, 138px) 0 !important; border-bottom: 1px solid rgba(255,255,255,.1); -webkit-mask-image: none !important; mask-image: none !important; }
+  html body #ix-works .ix-intro { margin: clamp(34px, 5vw, 70px) 0 !important; }
+  @media (max-width: 700px) {
+    html body #ix-works { padding: 70px 0 !important; margin-top: max(0px, calc(100vh - 574px)) !important; }
+    html body #ix-works .ix-intro { margin: 38px 0 !important; }
+  }
+  /* first screen: only the "Explore the work" button, pinned to the bottom of the screen */
+  html body #ix-cta .ix-link { display: none !important; }
+  html body #ix-cta { position: absolute !important; left: 0; right: 0; bottom: 0; margin: 0 !important; justify-content: center !important; }
+</style>
 </head>
 <body>
 <div id="root"></div>
