@@ -47,11 +47,14 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   #ix-hero { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; pointer-events: none; opacity: 0; transition: opacity 700ms ease; }
   #ix-hero.on { opacity: 1; }
   #ix-h { margin: 0; font-family: 'Doto', 'JetBrains Mono', monospace; font-weight: 900; font-size: clamp(30px, 5.3vw, 70px); line-height: 1.12; letter-spacing: .01em; text-transform: uppercase; text-align: center; color: #F2F2F2; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  #ix-h .row { display: flex; align-items: center; justify-content: center; gap: .32em; min-height: 1.12em; }
-  #ix-h .w { display: inline-flex; align-items: center; gap: 10px; transition: color 600ms ease; }
-  #ix-h .w.k { text-shadow: 0 0 18px rgba(240,105,159,.45); }
-  #ix-h .dot { width: .2em; height: .2em; background: #f0699f; box-shadow: 0 0 10px rgba(240,105,159,.8); display: none; }
-  #ix-h .w.cur .dot { display: inline-block; animation: ixblink 1s steps(1) infinite; }
+  #ix-h .ix-row { display: flex; align-items: center; justify-content: center; gap: .32em; min-height: 1.12em; }
+  #ix-h .ix-w { display: inline-flex; align-items: center; gap: 10px; transition: color 600ms ease; }
+  #ix-h .ix-w.ix-k { text-shadow: 0 0 18px rgba(240,105,159,.45); }
+  /* typing cursor "_": sits after the word being typed or erased, blinks while it waits */
+  #ix-h .ix-w { gap: 0; }
+  #ix-h .ix-cur { position: static; width: .56em; height: .1em; margin-left: .08em; align-self: flex-end; margin-bottom: .14em; background: #f0699f; box-shadow: 0 0 10px rgba(240,105,159,.8); display: none; }
+  #ix-h .ix-w.ix-act .ix-cur { display: inline-block; animation: ixblink 1s steps(1) infinite; }
+  #ix-h .ix-w.ix-act.ix-typ .ix-cur { animation: none; }
   @keyframes ixblink { 50% { opacity: 0; } }
   #ix-ko { margin: 0; font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif; font-weight: 500; font-size: clamp(14px, 1.3vw, 17px); letter-spacing: -.01em; color: #D6D6DA; transition: opacity 220ms ease; }
   #ix-ko b { font-weight: 500; color: #f0699f; }
@@ -109,10 +112,10 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
     var A = ['Questions', 'Pain points', 'Data'], B = ['Insights', 'Solutions', 'Functions'];
     var W = [['The', 0], ['designer', 0], ['who', 1], ['turns', 1], ['#1', 1], ['into', 2], ['#2', 2]];
     var s = { x1: '?', x2: '!', line: 0 }, h = document.getElementById('ix-h');
-    var rows = [0, 1, 2].map(function () { var r = document.createElement('span'); r.className = 'row'; h.appendChild(r); return r; });
+    var rows = [0, 1, 2].map(function () { var r = document.createElement('span'); r.className = 'ix-row'; h.appendChild(r); return r; });
     var els = W.map(function (w) {
-      var el = document.createElement('span'); el.className = 'w' + (w[0][0] === '#' ? ' k' : ''); el.setAttribute('aria-hidden', 'true');
-      var t = document.createElement('span'), d = document.createElement('span'); d.className = 'dot';
+      var el = document.createElement('span'); el.className = 'ix-w' + (w[0][0] === '#' ? ' ix-k' : ''); el.setAttribute('aria-hidden', 'true');
+      var t = document.createElement('span'), d = document.createElement('span'); d.className = 'ix-cur';
       el.appendChild(t); el.appendChild(d); rows[w[1]].appendChild(el);
       return { el: el, t: t, key: w[0] };
     });
@@ -121,15 +124,17 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
         var k = o.key;
         o.t.textContent = k === '#1' ? s.x1 : k === '#2' ? s.x2 : k;
         o.el.style.color = (k === '#1' || k === '#2') ? PINK : '#F2F2F2';
-        o.el.classList.toggle('cur', (k === '#1' && s.line === 1) || (k === '#2' && s.line === 2));
+        o.el.classList.toggle('ix-act', (k === '#1' && s.line === 1) || (k === '#2' && s.line === 2));
+        o.el.classList.toggle('ix-typ', !!s.busy);
       });
     }
     function set(p) { for (var k in p) s[k] = p[k]; render(); }
     function later(fn, ms) { setTimeout(fn, ms); }
     function type(key, from, to, t) {
       var line = key === 'x1' ? 1 : 2, n;
-      for (n = from.length - 1; n >= 0; n--) (function (v) { later(function () { var p = { line: line }; p[key] = v; set(p); }, t += 45); })(from.slice(0, n));
-      for (n = 1; n <= to.length; n++) (function (v) { later(function () { var p = { line: line }; p[key] = v; set(p); }, t += 70); })(to.slice(0, n));
+      for (n = from.length - 1; n >= 0; n--) (function (v) { later(function () { var p = { line: line, busy: true }; p[key] = v; set(p); }, t += 55); })(from.slice(0, n));
+      for (n = 1; n <= to.length; n++) (function (v) { later(function () { var p = { line: line, busy: true }; p[key] = v; set(p); }, t += 85); })(to.slice(0, n));
+      later(function () { set({ busy: false }); }, t + 20);
       return t;
     }
     function pair(k) {
@@ -142,10 +147,10 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
       if (k < 2) { later(function () { pair(k + 1); }, t + 300); return; }
       t = type('x1', '', '?', t + 200);
       t = type('x2', '', '!', t + 150);
-      later(function () { set({ line: 0 }); onPair(-1); }, t + 120);
+      later(function () { set({ line: 2, busy: false }); onPair(-1); }, t + 120);
       later(function () { pair(0); }, t + 1800);
     }
-    set({ x1: '?', x2: '!', line: 0 });
+    set({ x1: '?', x2: '!', line: 2, busy: false });
     startHero = function () { var w = document.getElementById('ix-hero'); if (w) w.classList.add('on'); later(function () { pair(0); }, 1600); follow(); };
     // on scroll, the headline leaves the same way the old name did: copy its fade and lift
     var idEl = null;
