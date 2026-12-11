@@ -44,6 +44,8 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   /* hero: the name is replaced by the rolling headline; the old ?/! glyph is replaced by the intro overlay below */
   #stage .id { visibility: hidden !important; }
   #bang, #flash, #stage .lbl { display: none !important; }
+  /* the project sections (PJ.01 privacy, PJ.02 SENSE, PJ.03 Lotte) are taken off the main page; their own pages stay */
+  #page > section.head, #page > section.state, #page > section.cardsec { display: none !important; }
   #ix-hero { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; pointer-events: none; opacity: 0; transition: opacity 700ms ease; }
   #ix-hero.on { opacity: 1; }
   #ix-h { margin: 0; font-family: 'Doto', 'JetBrains Mono', monospace; font-weight: 900; font-size: clamp(30px, 5.3vw, 70px); line-height: 1.12; letter-spacing: .01em; text-transform: uppercase; text-align: center; color: #F2F2F2; display: flex; flex-direction: column; align-items: center; gap: 10px; }
