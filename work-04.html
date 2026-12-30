@@ -41,7 +41,7 @@ a{color:inherit;text-decoration:none}
 .end a:hover .endimg{border-color:var(--iseo)}
 .end a .endimg em{font:500 15px/1.4 "Pretendard",sans-serif;font-style:normal;color:#9a9a9a}
 .end a .endimg small{grid-column:auto;font:400 12px/1 var(--mono);text-transform:none;color:#666}
-.end a img.endimg{display:block;object-fit:cover;object-position:0 0;border:1px solid rgba(255,255,255,.14);background:none}
+.end a img.endimg{display:block;box-sizing:border-box;height:auto;object-fit:cover;object-position:0 0;border:1px solid rgba(255,255,255,.14);background:none}
 .toc{position:fixed;z-index:30;left:max(28px,env(safe-area-inset-left,0px));top:50%;transform:translate(-8px,-50%);display:flex;flex-direction:column;gap:6px;padding-left:20px;mix-blend-mode:difference;opacity:0;pointer-events:none;transition:opacity .5s,transform .7s cubic-bezier(.22,.7,.2,1)}
 .toc.show{opacity:1;pointer-events:auto;transform:translate(0,-50%)}
 .toc .rail{position:absolute;left:3px;top:11px;bottom:11px;width:1px;background:rgba(255,255,255,.13)}
