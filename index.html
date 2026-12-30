@@ -1225,7 +1225,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
       hd.appendChild(hr);
       var menu = document.createElement('div'); menu.id = 'ix-menu'; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-label', 'Menu');
       menu.innerHTML = '<div class="ix-mgrid"><ul class="ix-mlist">' +
-        [['ix-works', '01', 'Work'], ['about', '02', 'About'], ['foot', '03', 'Contact']].map(function (m) { return '<li><a href="#" data-t="' + m[0] + '"><span>' + m[1] + '</span>' + m[2] + '</a></li>'; }).join('') +
+        [['ix-works', '01', 'Work'], ['about', '02', 'About'], ['foot', '03', 'Contact']].map(function (m) { return '<li><a ' + (m[0] === 'about' ? 'href="about.html"' : 'href="#" data-t="' + m[0] + '"') + '><span>' + m[1] + '</span>' + m[2] + '</a></li>'; }).join('') +
         '</ul><div class="ix-mside"><div><p class="ix-mlab">Projects</p>' +
         [['work-01.html', 'AI Privacy', 'Concept'], ['work-02.html', 'SENSE', 'UX research'], ['work-03.html', 'Lotte Web', 'Web'], ['work-04.html', 'Land-it', 'Web']].map(function (m) { return '<a href="' + m[0] + '">' + m[1] + '<small>' + m[2] + ' ↗</small></a>'; }).join('') +
         '</div><div><p class="ix-mlab">Say hello</p><a href="mailto:iseonve@gmail.com">iseonve@gmail.com<small>↗</small></a><a href="https://iseonve.github.io/about.html">More about me<small>↗</small></a></div></div></div>';
