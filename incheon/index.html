@@ -3,16 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>인천국제공항 · 내 항공편, 바로 찾으세요 (메인 v4 반응형)</title>
+<title>인천국제공항 · 내 항공편, 바로 찾으세요</title>
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#0d3b39">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="인천국제공항">
+<meta property="og:title" content="인천국제공항 · 내 항공편, 바로 찾으세요">
+<meta property="og:description" content="편명 · 항공사 · 도시 하나만 넣으면 터미널과 지금 출국장 대기, 주차까지 알려 드려요.">
+<meta property="og:image" content="https://iseonve.github.io/incheon/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="인천공항 입국장에서 다시 만나 포옹하는 커플 (AI 생성 이미지)과 인천국제공항 로고">
+<meta property="og:url" content="https://iseonve.github.io/incheon/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="편명 · 항공사 · 도시 하나만 넣으면 터미널과 지금 출국장 대기, 주차까지 알려 드려요.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* ===== 디자인 토큰 (피그마 스타일 가이드 · 청자 모드) ===== */
 :root{
-  --gray-900:#111111; --gray-700:#333333; --gray-500:#666666; --gray-400:#6b6b6b; --gray-200:#e3e5e8; --gray-100:#f4f5f7; --white:#ffffff;
-  --main:#16726c; --main-dark:#0b5753; --teal-50:#e6f4f1; --teal-dark:#16726c;
-  --deep:#0d3b39; --on-dark:#7ed0c3; --on-dark-hover:#a6e0d6;
-  --ok:#3176d0; --ok-50:#eaf1fa; --ok-text:#245ba6; --busy:#c5790e;
+  --gray-900:#111111; --gray-700:#333333; --gray-500:#505050; --gray-400:#505050; --gray-200:#e3e5e8; --gray-100:#f4f5f7; --white:#ffffff;
+  --main:#115a55; --main-dark:#0b4a46; --teal-50:#e6f4f1; --teal-dark:#115a55;
+  --deep:#0d3b39; --on-dark:#86d4c7; --on-dark-hover:#a6e0d6;
+  --ok:#3176d0; --ok-50:#eaf1fa; --ok-text:#1f4f90; --busy:#c5790e;
   --r8:8px; --r12:12px; --r16:16px; --full:999px;
   --s4:4px; --s8:8px; --s12:12px; --s16:16px; --s24:24px; --s32:32px; --s40:40px; --s48:48px; --s64:64px; --s120:120px;
   --container:1200px; --pad:24px;
@@ -366,9 +379,9 @@ body.no-bar .ask-panel{bottom:96px}
         <p class="search-msg t-m" id="parkMsg" role="status" hidden style="color:var(--teal-dark)"></p>
       </div>
       <ul class="grid3">
-        <li><a class="task" href="#"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#16726C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.67 3.36v4.22a4.33 4.33 0 0 0 8.66 0V3.36M9.75 16.25l-1.08-1.08M16.25 16.25l1.08-1.08M9.75 20.58c-3.03 0-5.42-2.38-5.42-5.41v-4.34a8.67 8.67 0 0 1 17.34 0v4.34c0 3.03-2.39 5.41-5.42 5.41h-6.5ZM8.67 20.58 6.5 23.83M17.33 20.58l2.17 3.25"/></svg></span><span class="tx"><b>공항철도</b><span>서울역 · 홍대입구역에서 바로</span></span><svg class="ar" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.17 10h11.66M10.83 15l5-5-5-5" stroke="#16726C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li><a class="task" href="#"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#16726C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.67 6.5V13M16.25 6.5V13M2.17 13H23.4M19.5 19.5h3.25s.54-1.84.87-3.03c.1-.44.21-.87.21-1.3 0-.44-.11-.87-.21-1.3L22.1 8.45c-.33-1.08-1.41-1.95-2.6-1.95H4.33A2.17 2.17 0 0 0 2.17 8.67V19.5h3.25M9.75 19.5a2.17 2.17 0 1 1-4.33 0 2.17 2.17 0 0 1 4.33 0ZM9.75 19.5h5.42M19.5 19.5a2.17 2.17 0 1 1-4.33 0 2.17 2.17 0 0 1 4.33 0Z"/></svg></span><span class="tx"><b>공항버스</b><span>지역별 노선과 타는 곳</span></span><svg class="ar" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.17 10h11.66M10.83 15l5-5-5-5" stroke="#16726C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li><a class="task" href="#"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#16726C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.42 18.42h15.16M6.5 18.42v2.16M19.5 18.42v2.16M4.33 18.42V13L6.5 7.58h13L21.67 13v5.42H4.33ZM9.75 14.63a1.08 1.08 0 1 1-2.17 0 1.08 1.08 0 0 1 2.17 0ZM18.42 14.63a1.08 1.08 0 1 1-2.17 0 1.08 1.08 0 0 1 2.17 0Z"/></svg></span><span class="tx"><b>택시 · 자가용</b><span>타는 곳 · 내리는 곳 · 길 안내</span></span><svg class="ar" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.17 10h11.66M10.83 15l5-5-5-5" stroke="#16726C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a class="task" href="#"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#115A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.67 3.36v4.22a4.33 4.33 0 0 0 8.66 0V3.36M9.75 16.25l-1.08-1.08M16.25 16.25l1.08-1.08M9.75 20.58c-3.03 0-5.42-2.38-5.42-5.41v-4.34a8.67 8.67 0 0 1 17.34 0v4.34c0 3.03-2.39 5.41-5.42 5.41h-6.5ZM8.67 20.58 6.5 23.83M17.33 20.58l2.17 3.25"/></svg></span><span class="tx"><b>공항철도</b><span>서울역 · 홍대입구역에서 바로</span></span><svg class="ar" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.17 10h11.66M10.83 15l5-5-5-5" stroke="#115A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a class="task" href="#"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#115A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.67 6.5V13M16.25 6.5V13M2.17 13H23.4M19.5 19.5h3.25s.54-1.84.87-3.03c.1-.44.21-.87.21-1.3 0-.44-.11-.87-.21-1.3L22.1 8.45c-.33-1.08-1.41-1.95-2.6-1.95H4.33A2.17 2.17 0 0 0 2.17 8.67V19.5h3.25M9.75 19.5a2.17 2.17 0 1 1-4.33 0 2.17 2.17 0 0 1 4.33 0ZM9.75 19.5h5.42M19.5 19.5a2.17 2.17 0 1 1-4.33 0 2.17 2.17 0 0 1 4.33 0Z"/></svg></span><span class="tx"><b>공항버스</b><span>지역별 노선과 타는 곳</span></span><svg class="ar" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.17 10h11.66M10.83 15l5-5-5-5" stroke="#115A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a class="task" href="#"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#115A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.42 18.42h15.16M6.5 18.42v2.16M19.5 18.42v2.16M4.33 18.42V13L6.5 7.58h13L21.67 13v5.42H4.33ZM9.75 14.63a1.08 1.08 0 1 1-2.17 0 1.08 1.08 0 0 1 2.17 0ZM18.42 14.63a1.08 1.08 0 1 1-2.17 0 1.08 1.08 0 0 1 2.17 0Z"/></svg></span><span class="tx"><b>택시 · 자가용</b><span>타는 곳 · 내리는 곳 · 길 안내</span></span><svg class="ar" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.17 10h11.66M10.83 15l5-5-5-5" stroke="#115A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       </ul>
     </div>
   </section>
@@ -381,7 +394,7 @@ body.no-bar .ask-panel{bottom:96px}
           <h2 id="h-quick" class="t-h2">공항 이용 안내</h2>
           <p class="lead t-l">출국 · 입국 · 환승 · 방문에 맞춰 바로 찾아요</p>
         </div>
-        <a class="text-link" href="#">안내 전체 보기 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.33 8h9.34M8.67 12l4-4-4-4" stroke="#16726C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="text-link" href="#">안내 전체 보기 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.33 8h9.34M8.67 12l4-4-4-4" stroke="#115A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       <div class="quick">
         <div class="quick-top">
@@ -408,13 +421,13 @@ body.no-bar .ask-panel{bottom:96px}
           <h2 id="h-tips" class="t-h2">공항 이용 팁</h2>
           <p class="lead t-l">기다리는 동안 알아 두면 좋은 것들입니다.</p>
         </div>
-        <a class="text-link" href="#">자주하는 질문 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.33 8h9.34M8.67 12l4-4-4-4" stroke="#16726C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="text-link" href="#">자주하는 질문 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.33 8h9.34M8.67 12l4-4-4-4" stroke="#115A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       <ul class="grid4">
-        <li class="tip"><div class="ph"><img src="img/tip-food.jpg" alt="바다가 보이는 야외 테라스 식당의 테이블과 의자" loading="lazy" width="450" height="786"></div><h3 class="t-h3">식당</h3><p class="t-m">터미널별 식당 · 카페 찾기</p><a class="text-link" href="#" aria-label="식당 자세히 보기">자세히 보기 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.33 8h9.34M8.67 12l4-4-4-4" stroke="#16726C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li class="tip"><div class="ph"><img src="img/tip-lounge.jpg" alt="큰 샹들리에 아래 소파와 테이블이 놓인 라운지" loading="lazy" width="450" height="786"></div><h3 class="t-h3">공항 라운지</h3><p class="t-m">터미널별 라운지 위치와 이용 방법</p><a class="text-link" href="#" aria-label="공항 라운지 자세히 보기">자세히 보기 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.33 8h9.34M8.67 12l4-4-4-4" stroke="#16726C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li class="tip"><div class="ph"><img src="img/tip-show.jpg" alt="전시장에서 큰 그림을 바라보는 사람" loading="lazy" width="976" height="650"></div><h3 class="t-h3">전시 · 공연 · 체험</h3><p class="t-m">기다리는 동안 볼거리</p><a class="text-link" href="#" aria-label="전시 · 공연 · 체험 자세히 보기">자세히 보기 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.33 8h9.34M8.67 12l4-4-4-4" stroke="#16726C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li class="tip"><div class="ph"><img src="img/tip-pet.jpg" alt="여행 가방 위 이동장에 앉은 하얀 강아지" loading="lazy" width="525" height="786"></div><h3 class="t-h3">반려동물</h3><p class="t-m">반려동물 동반 출국 서류 · 절차</p><a class="text-link" href="#" aria-label="반려동물 자세히 보기">자세히 보기 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.33 8h9.34M8.67 12l4-4-4-4" stroke="#16726C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li class="tip"><div class="ph"><img src="img/tip-food.jpg" alt="바다가 보이는 야외 테라스 식당의 테이블과 의자" loading="lazy" width="450" height="786"></div><h3 class="t-h3">식당</h3><p class="t-m">터미널별 식당 · 카페 찾기</p><a class="text-link" href="#" aria-label="식당 자세히 보기">자세히 보기 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.33 8h9.34M8.67 12l4-4-4-4" stroke="#115A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li class="tip"><div class="ph"><img src="img/tip-lounge.jpg" alt="큰 샹들리에 아래 소파와 테이블이 놓인 라운지" loading="lazy" width="450" height="786"></div><h3 class="t-h3">공항 라운지</h3><p class="t-m">터미널별 라운지 위치와 이용 방법</p><a class="text-link" href="#" aria-label="공항 라운지 자세히 보기">자세히 보기 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.33 8h9.34M8.67 12l4-4-4-4" stroke="#115A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li class="tip"><div class="ph"><img src="img/tip-show.jpg" alt="전시장에서 큰 그림을 바라보는 사람" loading="lazy" width="976" height="650"></div><h3 class="t-h3">전시 · 공연 · 체험</h3><p class="t-m">기다리는 동안 볼거리</p><a class="text-link" href="#" aria-label="전시 · 공연 · 체험 자세히 보기">자세히 보기 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.33 8h9.34M8.67 12l4-4-4-4" stroke="#115A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li class="tip"><div class="ph"><img src="img/tip-pet.jpg" alt="여행 가방 위 이동장에 앉은 하얀 강아지" loading="lazy" width="525" height="786"></div><h3 class="t-h3">반려동물</h3><p class="t-m">반려동물 동반 출국 서류 · 절차</p><a class="text-link" href="#" aria-label="반려동물 자세히 보기">자세히 보기 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.33 8h9.34M8.67 12l4-4-4-4" stroke="#115A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       </ul>
     </div>
   </section>
@@ -428,7 +441,7 @@ body.no-bar .ask-panel{bottom:96px}
             <h2 id="h-news" class="t-h2">새 소식</h2>
             <p class="lead t-l">인천공항 공지사항 (2026.12.30 확인)</p>
           </div>
-          <a class="text-link" href="#">공지 전체 보기 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.33 8h9.34M8.67 12l4-4-4-4" stroke="#16726C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="text-link" href="#">공지 전체 보기 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.33 8h9.34M8.67 12l4-4-4-4" stroke="#115A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <ul class="grid3">
           <li><a class="news" href="#"><time datetime="2026-05-18" class="t-s">2026.05.18</time><b class="t-lb">보조배터리 기내반입 기준 안내 (26. 4. 20.~)</b></a></li>
@@ -469,7 +482,7 @@ body.no-bar .ask-panel{bottom:96px}
     <span class="wb-sep" aria-hidden="true"></span>
     <p class="wb-t"><b>T2</b><span>6~28분</span></p>
     <span class="wb-sp"></span>
-    <a class="text-link wb-link" href="#" aria-label="출국장별 대기 시간 전체 보기"><span class="wb-long">출국장별 </span>전체 보기 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.33 8h9.34M8.67 12l4-4-4-4" stroke="#16726C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="text-link wb-link" href="#" aria-label="출국장별 대기 시간 전체 보기"><span class="wb-long">출국장별 </span>전체 보기 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.33 8h9.34M8.67 12l4-4-4-4" stroke="#115A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <button class="icon-btn wb-close" type="button" id="barClose" aria-label="대기 시간 막대 닫기">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" stroke="#333" stroke-width="1.8" stroke-linecap="round"/></svg>
     </button>
@@ -516,9 +529,9 @@ const IC={
  ban:'<path d="M22.75 13a9.75 9.75 0 1 1-19.5 0 9.75 9.75 0 0 1 19.5 0ZM6.07 6.07l13.86 13.86"/>',
  map:'<path d="M9.75 4.33 3.25 6.5v15.17l6.5-2.17 6.5 2.17 6.5-2.17V4.33l-6.5 2.17-6.5-2.17Z"/><path d="M9.75 4.33V19.5M16.25 6.5v15.17"/>'
 };
-const AR='<svg class="ar" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.17 10h11.66M10.83 15l5-5-5-5" stroke="#16726C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const AR='<svg class="ar" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.17 10h11.66M10.83 15l5-5-5-5" stroke="#115A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 document.querySelectorAll('[data-set]').forEach(ul=>{
-  ul.innerHTML=SETS[ul.dataset.set].map(([t,d,i])=>`<li><a class="task" href="#"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#16726C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[i]}</svg></span><span class="tx"><b>${t}</b><span>${d}</span></span>${AR}</a></li>`).join('');
+  ul.innerHTML=SETS[ul.dataset.set].map(([t,d,i])=>`<li><a class="task" href="#"><span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#115A55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[i]}</svg></span><span class="tx"><b>${t}</b><span>${d}</span></span>${AR}</a></li>`).join('');
 });
 const tabs=[...document.querySelectorAll('[role=tab]')];
 function sel(t,focus){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(focus)t.focus();}
