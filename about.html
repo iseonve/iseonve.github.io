@@ -315,6 +315,12 @@ html body .pz-bgs::after{background:linear-gradient(#171717,rgba(23,23,23,.35) 1
   html body #lcur { display: none !important; }
   html:root.lc, html:root.lc * { cursor: revert !important; }
   html:root.lc a, html:root.lc button, html:root.lc [role=button], html:root.lc summary, html:root.lc label { cursor: pointer !important; }
+  /* 제목은 영어(메인과 같은 Inter), 한글은 작은 서브로 */
+  html:root body h1#hd-en.hd, html:root body h1#hd-en.hd .w > span { font-family: "Inter", "Pretendard", sans-serif !important; font-weight: 200 !important; letter-spacing: 0 !important; }
+  html body .ko-sub { margin: 18px 0 0; font: 400 17px/1.5 "Pretendard", sans-serif; color: #bdbdc3; opacity: 0; animation: koSub .8s ease 3.2s forwards; }
+  @keyframes koSub { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { html body .ko-sub { animation: none; opacity: 1; } }
+  @media (max-width: 900px) { html body .ko-sub { font-size: 15px; margin-top: 12px; } }
 </style>
 </head>
 <body>
@@ -352,10 +358,11 @@ html body .pz-bgs::after{background:linear-gradient(#171717,rgba(23,23,23,.35) 1
    </svg>
 
    <div class="hero" style="left:1.25%;top:15.976%">
-   <h1 class="hd">
-    <span class="ln" id="ln1"><span class="w" style="--d:14px"><span class="g">사용자의</span><span class="h t" aria-hidden="true">사용자의</span><span class="h b" aria-hidden="true">사용자의</span><i class="s"></i></span> <span class="w k r" style="--d:-20px"><span class="g">멈춘</span><span class="h t" aria-hidden="true">멈춘</span><span class="h b" aria-hidden="true">멈춘</span><i class="s"></i></span> <span class="w k" style="--d:17px"><span class="g">순간을</span><span class="h t" aria-hidden="true">순간을</span><span class="h b" aria-hidden="true">순간을</span><i class="s"></i></span></span>
-    <span class="ln" id="ln2"><span class="w r" style="--d:-12px"><span class="g">다시</span><span class="h t" aria-hidden="true">다시</span><span class="h b" aria-hidden="true">다시</span><i class="s"></i></span> <span class="w" style="--d:18px"><span class="g">잇는</span><span class="h t" aria-hidden="true">잇는</span><span class="h b" aria-hidden="true">잇는</span><i class="s"></i></span> <span class="w r" style="--d:-15px"><span class="g">김이서.</span><span class="h t" aria-hidden="true">김이서.</span><span class="h b" aria-hidden="true">김이서.</span><i class="s"></i></span></span>
+   <h1 class="hd" id="hd-en" lang="en">
+    <span class="ln" id="ln1"><span class="w" style="--d:14px"><span class="g">I</span><span class="h t" aria-hidden="true">I</span><span class="h b" aria-hidden="true">I</span><i class="s"></i></span> <span class="w r" style="--d:-20px"><span class="g">find</span><span class="h t" aria-hidden="true">find</span><span class="h b" aria-hidden="true">find</span><i class="s"></i></span> <span class="w" style="--d:17px"><span class="g">where</span><span class="h t" aria-hidden="true">where</span><span class="h b" aria-hidden="true">where</span><i class="s"></i></span></span>
+    <span class="ln" id="ln2"><span class="w r" style="--d:-12px"><span class="g">people</span><span class="h t" aria-hidden="true">people</span><span class="h b" aria-hidden="true">people</span><i class="s"></i></span> <span class="w k" style="--d:18px"><span class="g">get</span><span class="h t" aria-hidden="true">get</span><span class="h b" aria-hidden="true">get</span><i class="s"></i></span> <span class="w k r" style="--d:-15px"><span class="g">stuck.</span><span class="h t" aria-hidden="true">stuck.</span><span class="h b" aria-hidden="true">stuck.</span><i class="s"></i></span></span>
    </h1>
+   <p class="ko-sub" lang="ko">사용자의 멈춘 순간을 다시 잇는 김이서.</p>
    <p class="bd fd" id="p1">화면을 그리기 전에 먼저 사람들의 이야기를 듣고, 사용자가 어디서 멈추는지 찾는 UI/UX 디자이너예요.</p>
    </div>
    <p class="bd fd" id="p2" style="left:29.69%;bottom:74.82%;width:18%">그렇게 찾은 멈춘 순간을 다시 지나갈 수 있는 화면으로 이어요. 사용자가 끝까지 갈 수 있도록요.</p>
