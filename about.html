@@ -501,8 +501,8 @@ $$(".io").forEach(e=>io.observe(e));
 
 /* keep the interview photo just right of the paragraph's text, on any screen size */
 (()=>{const ph=document.querySelectorAll('.s1p')[1],p1=document.getElementById('p1'),tr=document.getElementById('trk');if(!ph||!p1)return;
-function place(){if(matchMedia('(max-width:760px)').matches){ph.style.left=ph.style.top=ph.style.width=ph.style.height='';return;}const rg=document.createRange();rg.selectNodeContents(p1);const rs=[...rg.getClientRects()];if(!rs.length)return;
- const t=tr.getBoundingClientRect(),right=Math.max(...rs.map(r=>r.right));let top=Math.min(...rs.map(r=>r.top));
+function place(){if(matchMedia('(max-width:760px)').matches){ph.style.left=ph.style.top=ph.style.width=ph.style.height='';return;}const hd=document.getElementById('hd-en'),ks=document.querySelector('.ko-sub');const rg=document.createRange();rg.selectNodeContents(hd||p1);const rs=[...rg.getClientRects()];if(!rs.length)return;
+ const t=tr.getBoundingClientRect(),right=Math.max(...rs.map(r=>r.right));let top=ks?ks.getBoundingClientRect().bottom+24:Math.min(...rs.map(r=>r.top));
  const x0=right+80;let h=Math.max(160,Math.min(t.height*.1414,innerHeight-(top-t.top)-28));
  /* keep the photo clear of the line: start it below the curve wherever the photo sits */
  const xl=document.getElementById('xl'),m=xl.getScreenCTM();if(m){const L=xl.getTotalLength();let ly=-1e9;
