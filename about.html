@@ -321,6 +321,15 @@ html body .pz-bgs::after{background:linear-gradient(#171717,rgba(23,23,23,.35) 1
   @keyframes koSub { to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { html body .ko-sub { animation: none; opacity: 1; } }
   @media (max-width: 900px) { html body .ko-sub { font-size: 15px; margin-top: 12px; } }
+  /* 첫 화면은 제목까지만, 소개 문장은 UT 사진 아래로 */
+  html body .s1t { position: absolute; left: 29.69%; top: 21.2%; width: 18%; z-index: 2; }
+  html body .s1t .bd { position: static !important; width: auto !important; margin: 0 !important; line-height: 1.5 !important; }
+  /* "그렇게 찾은…" 문장은 선이 이어지는 별 아래로 (사진 아래 자리를 첫 문장에 내줌) */
+  html body #p2 { top: 29.6% !important; bottom: auto !important; line-height: 1.5 !important; }
+  @media (max-width: 900px) {
+    html body .s1t { position: static; width: auto; order: 4; margin-top: 18px; }
+    html body #s1a { order: 3 !important; } html body #p2 { order: 5 !important; top: auto !important; }
+  }
 </style>
 </head>
 <body>
@@ -363,9 +372,8 @@ html body .pz-bgs::after{background:linear-gradient(#171717,rgba(23,23,23,.35) 1
     <span class="ln" id="ln2"><span class="w r" style="--d:-12px"><span class="g">people</span><span class="h t" aria-hidden="true">people</span><span class="h b" aria-hidden="true">people</span><i class="s"></i></span> <span class="w k" style="--d:18px"><span class="g">get</span><span class="h t" aria-hidden="true">get</span><span class="h b" aria-hidden="true">get</span><i class="s"></i></span> <span class="w k r" style="--d:-15px"><span class="g">stuck.</span><span class="h t" aria-hidden="true">stuck.</span><span class="h b" aria-hidden="true">stuck.</span><i class="s"></i></span></span>
    </h1>
    <p class="ko-sub" lang="ko">사용자의 멈춘 순간을 다시 잇는 김이서.</p>
-   <p class="bd fd" id="p1">화면을 그리기 전에 먼저 사람들의 이야기를 듣고, 사용자가 어디서 멈추는지 찾는 UI/UX 디자이너예요.</p>
    </div>
-   <p class="bd fd" id="p2" style="left:29.69%;bottom:74.82%;width:18%">그렇게 찾은 멈춘 순간을 다시 지나갈 수 있는 화면으로 이어요. 사용자가 끝까지 갈 수 있도록요.</p>
+   <div class="s1t"><p class="bd fd" id="p1">화면을 그리기 전에 먼저 사람들의 이야기를 듣고, 사용자가 어디서 멈추는지 찾는 UI/UX 디자이너예요.</p></div><p class="bd fd" id="p2" style="left:29.69%;bottom:74.82%;width:18%">그렇게 찾은 멈춘 순간을 다시 지나갈 수 있는 화면으로 이어요. 사용자가 끝까지 갈 수 있도록요.</p>
    <div class="ph fd s1p" id="s1a" style="left:29.69%;top:10.6%;width:10.6%;height:9.65%"><img src="img/about/s1a.webp" alt="사용성 테스트를 기록하는 김이서"></div>
    <div class="ph fd s1p" id="s1b" style="left:13.28%;top:24.39%;width:7.54%;height:17.68%"><img src="img/about/s1b.webp" alt="인터뷰하는 김이서"></div>
 
