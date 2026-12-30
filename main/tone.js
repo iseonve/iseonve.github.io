@@ -20,7 +20,7 @@
     '<div class="ab0 abg">' +
       '<p class="g-k">ME.00 — About</p>' +
       '<div class="g-l"><h2 aria-label="I find where people">' + line([['I', ''], ['find', '']]) + line([['where', 'mu']]) + line([['people', 'mu']]) + '</h2>' +
-        '<p class="g-lab"><i>?</i>Who</p><p class="g-tx">어릴 때부터 디자인 한 길을 걸어왔어요. 스타트업에서 기획자와 화면을 그리며, 사용자가 막힘 없이 지나가는 길을 만드는 일에 보람을 느껴 UX로 방향을 잡았어요. 롯데이노베이트 운영팀에서는 2년 7개월 동안 실제 방문자가 매일 보는 웹사이트를 맡았어요.</p></div>' +
+        '<p class="g-lab"><i>?</i>Who</p><p class="g-tx">어릴 때부터 디자인 한 길을 걸어왔어요. 스타트업에서 기획자와 화면을 그리며, 사용자가 막힘 없이 지나가는 길을 만드는 일에 보람을 느껴 UX로 방향을 잡았어요. 이트라이브 운영팀에서는 2년 7개월 동안 실제 방문자가 매일 보는 웹사이트를 맡았어요.</p></div>' +
       '<div class="g-mid"><span class="strap" aria-hidden="true"><b>ISEO KIM · UI/UX · ISEO KIM · UI/UX · ISEO KIM · UI/UX · ISEO KIM · UI/UX ·</b></span>' +
         '<div class="badge"><span class="clip" aria-hidden="true"></span>' +
           '<div class="b-top"><span>ME.00</span><span>Access · All areas</span></div>' +
