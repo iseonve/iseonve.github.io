@@ -869,6 +869,21 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   html body #ix-hero .ix-ko, html body #ix-hero .ix-ko * { letter-spacing: 0 !important; }
   @media (max-width: 700px) { html body #ix-ab.ix-vj .ix-jp { font-size: 16px !important; } html body .ix-eye { letter-spacing: .12em !important; } }
 </style>
+
+<style id="ix-inter-only">
+  /* 영문은 Inter 하나로 (Inter Tight 제거) */
+  :root { --ix-thin: 'Inter', 'Pretendard Variable', sans-serif !important; }
+  html body #ix-works .ix-title, html body #ix-works .ix-side p, html body #ix-works .ix-stats strong, html body #ix-works .ix-ct { font-family: 'Inter', 'Pretendard Variable', sans-serif !important; }
+  html body #ix-works .ix-title { font-weight: 100 !important; }
+  /* 큰 글자 자간: Aaron 실측값을 크기가 가장 가까운 제목에서 그대로 */
+  html body #ix-h, html body #ix-h * { letter-spacing: -0.032em !important; }          /* 72px  ← Aaron 61px "Spirit Realm" */
+  html body #ix-works .ix-title { letter-spacing: -0.055em !important; }               /* 121px ← Aaron 122px "HOME" */
+  html body #ix-ab.ix-vj .ix-jt, html body #ix-ab.ix-vj .ix-jt * { letter-spacing: -0.047em !important; } /* 101px ← Aaron 99px 이름 */
+  html body #ix-foot .ix-big, html body #ix-foot .ix-big * { letter-spacing: -0.055em !important; }       /* 89px  ← Aaron 85px */
+  html body #ix-works .ix-ct { letter-spacing: -0.018em !important; }                  /* 34px  ← Aaron 35px */
+  html body #ix-ab b[class], html body #ix-ab .ix-jn b, html body #ix-ab .ix-jn strong { letter-spacing: -0.035em !important; } /* 49px ← Aaron 58px 숫자 */
+  html body #stage header.hd .logo, html body #stage header.hd .logo * { letter-spacing: 0 !important; } /* 로고: 따라 할 값이 없어서 0 */
+</style>
 </head>
 <body>
 <div id="root"></div>
