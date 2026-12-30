@@ -313,8 +313,8 @@ html body .pz-bgs::after{background:linear-gradient(#171717,rgba(23,23,23,.35) 1
   @media (max-width: 900px) { html body .hero > h1.hd::before, html body .hero > h1.hd::after { margin-bottom: 12px; } html body .hero > h1.hd::after { left: 40px; } }
   /* 마우스: 메인처럼 보통 화살표 (빛나는 동그라미 제거) */
   html body #lcur { display: none !important; }
-  html.lc, html.lc * { cursor: revert !important; }
-  html.lc a, html.lc button, html.lc [role=button], html.lc summary, html.lc label { cursor: pointer !important; }
+  html:root.lc, html:root.lc * { cursor: revert !important; }
+  html:root.lc a, html:root.lc button, html:root.lc [role=button], html:root.lc summary, html:root.lc label { cursor: pointer !important; }
 </style>
 </head>
 <body>
