@@ -27,7 +27,7 @@
   --deep:#0d3b39; --on-dark:#86d4c7; --on-dark-hover:#a6e0d6;
   --ok:#3176d0; --ok-50:#eaf1fa; --ok-text:#1f4f90; --busy:#c5790e;
   --r8:8px; --r12:12px; --r16:16px; --full:999px;
-  --s4:4px; --s8:8px; --s12:12px; --s16:16px; --s24:24px; --s32:32px; --s40:40px; --s48:48px; --s64:64px; --s120:120px;
+  --s4:4px; --s8:8px; --s12:12px; --s16:16px; --s24:24px; --s32:32px; --s40:40px; --s48:48px; --s64:64px; --s80:80px; --s120:120px;
   --container:1200px; --pad:24px;
   --shadow:0 12px 32px rgba(13,59,56,.06);
   --focus:3px solid var(--main);
@@ -176,6 +176,9 @@ ul{padding:0;list-style:none}
 .footer .logo-w{height:32px;width:auto;filter:brightness(0) invert(1)}
 .f-cols{display:grid;grid-template-columns:1.1fr 1.6fr 1fr 1.2fr;gap:var(--s32);margin-top:var(--s40)}
 .f-cols h2{font-size:16px;font-weight:600;color:var(--white);margin-bottom:var(--s12)}
+.f-acc summary{list-style:none;pointer-events:none}
+.f-acc summary::-webkit-details-marker{display:none}
+.f-chev{display:none}
 .f-cols li+li{margin-top:var(--s8)}
 .f-cols a{display:inline-flex;align-items:center;min-height:24px}
 .f-cols a:hover{color:var(--white);text-decoration:underline}
@@ -230,8 +233,10 @@ body.no-bar .ask-panel{bottom:96px}
   .waitbar .wrap{gap:var(--s16)}
   .t-h1{font-size:40px}
   .t-h2{font-size:28px}
-  .sec,.news-band .sec{padding-top:var(--s64)}
-  .news-band{margin-top:var(--s64);padding-bottom:var(--s64)}
+  .sec,.news-band .sec{padding-top:var(--s80)}
+  .news-band{margin-top:var(--s80);padding-bottom:var(--s80)}
+  .sec-head{margin-bottom:var(--s32)}
+  .footer .wrap{padding-top:var(--s48);padding-bottom:var(--s48)}
   .gnb,.util .u-lang,.util .u-login{display:none}
   .util .menu-btn{display:inline-flex}
   .header .wrap{justify-content:space-between}
@@ -239,12 +244,12 @@ body.no-bar .ask-panel{bottom:96px}
   .gnb.open ul{flex-direction:column;gap:0;padding:var(--s8) var(--pad) var(--s16)}
   .gnb.open a{width:100%;min-height:52px;border-bottom:1px solid var(--gray-100)}
   /* 첫 화면: 글자는 단색 위, 사진은 글자 아래에 따로 (이미지 위 글자 ✕) */
-  .hero .wrap{padding-top:var(--s64);padding-bottom:var(--s48)}
+  .hero .wrap{padding-top:var(--s80);padding-bottom:var(--s48)}
   .hero-photo{position:relative;left:auto;right:auto;height:280px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 64px);mask-image:linear-gradient(to bottom,transparent 0,#000 64px)}
   .hero-photo img{position:absolute;inset:0;width:100%;height:100%;min-width:0;object-fit:cover;object-position:68% 30%}
   .grid3{grid-template-columns:1fr}
   .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .quick{padding:var(--s24)}
+  .quick{padding:var(--s32)}
   .quick-top{flex-wrap:wrap}
   .f-cols{grid-template-columns:1fr 1fr}
   .ask{right:16px}
@@ -252,6 +257,12 @@ body.no-bar .ask-panel{bottom:96px}
 }
 @media (max-width:767px){
   :root{--pad:20px;--bar-h:120px}
+  .sec,.news-band .sec{padding-top:var(--s48)}
+  .news-band{margin-top:var(--s48);padding-bottom:var(--s48)}
+  .hero .wrap{padding-top:var(--s40)}
+  .quick{padding:var(--s16)}
+  .park{padding:var(--s16)}
+  .news{padding:var(--s16)}
   .t-h1{font-size:32px}
   .t-h2{font-size:24px}
   .t-h3{font-size:20px}
@@ -276,6 +287,20 @@ body.no-bar .ask-panel{bottom:96px}
   .task:hover{padding:15px}
   .grid4{grid-template-columns:1fr 1fr;gap:var(--s16)}
   .f-cols{grid-template-columns:1fr}
+  .footer .wrap{padding-top:var(--s40);padding-bottom:var(--s40)}
+  .f-cols{gap:0;margin-top:var(--s24)}
+  .f-cols>div{padding-bottom:var(--s16)}
+  .f-acc{border-top:1px solid var(--gray-700)}
+  .f-acc summary{pointer-events:auto;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:48px}
+  .f-acc summary h2{margin:0}
+  .f-acc summary:focus-visible{outline:2px solid var(--on-dark);outline-offset:2px}
+  .f-chev{display:block;color:var(--white);transition:transform .2s}
+  .f-acc[open] .f-chev{transform:rotate(180deg)}
+  .f-acc ul{padding-bottom:var(--s16)}
+  .f-bottom{margin-top:0;padding-top:var(--s16)}
+  .f-legal{gap:0 var(--s16)}
+  .f-legal li:not(:has(.strong)):not(:first-child){display:none}
+  .f-copy .fc-addr{display:none}
   .waitbar .wrap{flex-wrap:wrap;gap:var(--s8) var(--s16);padding-top:var(--s12);padding-bottom:var(--s12);min-height:0}
   .wb-title{width:100%;padding-right:48px}
   .wb-sep.s1{display:none}
@@ -465,9 +490,9 @@ body.no-bar .ask-panel{bottom:96px}
     <img class="logo-w" src="img/logo.png" alt="인천국제공항 Incheon Airport" width="230" height="32">
     <div class="f-cols">
       <div><h2>고객센터</h2><p class="f-tel"><a href="tel:1577-2600">1577-2600</a></p><p>운영시간 07:00~22:00 · 연중무휴</p></div>
-      <div><h2>오시는 길</h2><ul><li>제1여객터미널 · 인천광역시 영종구 공항로 272</li><li>제2여객터미널 · 인천광역시 영종구 제2터미널대로 446</li></ul></div>
-      <div><h2>맞춤형 서비스</h2><ul><li><a href="#">임신부 · 유아 · 어린이 동반</a></li><li><a href="#">교통약자 동반</a></li><li><a href="#">반려동물 동반</a></li><li><a href="#">유실물 찾기</a></li><li><a href="#">고객의 소리</a></li></ul></div>
-      <div><h2>인천공항 앱 · SNS</h2><ul><li><a href="#">앱 다운로드 (안드로이드 · 아이폰)</a></li><li><a href="#">페이스북 · 인스타그램 · 유튜브 · 블로그</a></li></ul></div>
+      <details class="f-acc" open><summary><h2>오시는 길</h2><svg class="f-chev" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li>제1여객터미널 · 인천광역시 영종구 공항로 272</li><li>제2여객터미널 · 인천광역시 영종구 제2터미널대로 446</li></ul></details>
+      <details class="f-acc" open><summary><h2>맞춤형 서비스</h2><svg class="f-chev" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="#">임신부 · 유아 · 어린이 동반</a></li><li><a href="#">교통약자 동반</a></li><li><a href="#">반려동물 동반</a></li><li><a href="#">유실물 찾기</a></li><li><a href="#">고객의 소리</a></li></ul></details>
+      <details class="f-acc" open><summary><h2>인천공항 앱 · SNS</h2><svg class="f-chev" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ul><li><a href="#">앱 다운로드 (안드로이드 · 아이폰)</a></li><li><a href="#">페이스북 · 인스타그램 · 유튜브 · 블로그</a></li></ul></details>
     </div>
     <div class="f-bottom">
       <ul class="f-legal">
@@ -475,7 +500,7 @@ body.no-bar .ask-panel{bottom:96px}
       </ul>
       <button type="button" class="f-sites" aria-haspopup="true">인천공항 관련 사이트 <span aria-hidden="true">▾</span></button>
     </div>
-    <p class="f-copy t-xs">인천국제공항공사 · 인천광역시 영종구 공항로 424번길 47 &nbsp; © Incheon International Airport Corporation. All rights reserved.</p>
+    <p class="f-copy t-xs"><span class="fc-addr">인천국제공항공사 · 인천광역시 영종구 공항로 424번길 47 &nbsp; </span>© Incheon International Airport Corporation. All rights reserved.</p>
   </div>
 </footer>
 
@@ -514,6 +539,7 @@ body.no-bar .ask-panel{bottom:96px}
 </div>
 
 <script>
+(function(){var mq=matchMedia('(max-width:767px)'),d=document.querySelectorAll('.f-acc');function f(){d.forEach(function(x){x.open=!mq.matches})}f();mq.addEventListener('change',f)})();
 (function(){var q=document.getElementById('q'),mq=matchMedia('(max-width:767px)'),L=q.placeholder,S='편명 · 항공사 · 도시';function f(){q.placeholder=mq.matches?S:L}f();mq.addEventListener('change',f)})();
 // 대기 막대 실제 높이를 --bar-h로 (질문하기 버튼 · 푸터 여백이 막대에 안 가리게)
 const wbar=document.getElementById('waitbar');
