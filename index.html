@@ -855,6 +855,20 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   html:root body footer.foot.foot.foot.foot { min-height: 100vh !important; box-sizing: border-box !important; padding: clamp(74px, 9vw, 138px) 0 0 !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; }
   @media (max-width: 900px) { html:root body footer.foot.foot.foot.foot { min-height: 0 !important; padding-top: 70px !important; } }
 </style>
+
+<style id="ix-type-rules">
+  /* 쌤 기준: 본문 18px · 행간 150% · 자간 0 · 본문 폭 600 이내 */
+  html body #ix-ab.ix-vj .ix-jp { font-size: 18px !important; line-height: 1.5 !important; letter-spacing: 0 !important; max-width: 600px !important; }
+  html body #ix-works .ix-cd { font-size: 16px !important; line-height: 1.5 !important; letter-spacing: 0 !important; }
+  html body #ix-works .ix-side p { letter-spacing: 0 !important; }
+  /* 작은 모노 라벨 자간: 레퍼런스(Aaron) 실측 0.10~0.13em → 0.12em */
+  html body .ix-eye, html body .ix-role, html body #ix-mb, html body #ix-mb *, html body .ix-mono, html body .ix-top, html body .ix-top *,
+  html body #ix-ab .ix-more, html body #ix-ab .ix-jn span, html body #ix-ab span, html body #ix-ab figcaption, html body #ix-ab figcaption *,
+  html body #ix-foot .ix-mono, html body #ix-foot p, html body #ix-foot span, html body #ix-foot small, html body #ix-foot a:not(.ix-big),
+  html body #ix-cta, html body #ix-cta *, html body .ix-hr .ix-place { letter-spacing: .12em !important; }
+  html body #ix-hero .ix-ko, html body #ix-hero .ix-ko * { letter-spacing: 0 !important; }
+  @media (max-width: 700px) { html body #ix-ab.ix-vj .ix-jp { font-size: 16px !important; } html body .ix-eye { letter-spacing: .12em !important; } }
+</style>
 </head>
 <body>
 <div id="root"></div>
@@ -963,7 +977,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
         // like the reference home page's profile block: label line, one big statement, a two-sentence pitch, proof numbers, one link; plus a photo
         html = '<div class="ix-top ix-mono"><span><b>//02</b>&nbsp; About me</span><span>Research / Interface / Live service</span></div>' +
           '<div class="ix-jg"><div class="ix-jl"><h2 class="ix-jt">I find where<br>people <em>get stuck.</em></h2>' +
-          '<p class="ix-jp">막힌 지점을 찾아 다시 잇는 UI/UX 디자이너입니다.<br>먼저 듣고, 잘게 나누고, 여러 시안으로 비교한 뒤 <b>직접 코드로 구현해</b> 개발자와 같은 화면을 보며 이야기해요.</p>' +
+          '<p class="ix-jp">막힌 지점을 찾아 다시 잇는 UI/UX 디자이너입니다.<br>사용자 이야기에서 막힌 지점을 찾고, 여러 시안으로 비교한 뒤, <b>직접 코드로 만들어</b> 실제 화면으로 내보내요.</p>' +
           '<div class="ix-jn"><div><strong>2y 7m</strong><span>Live web ops<br>롯데이노베이트</span></div><div><strong>03</strong><span>Case studies<br>리서치 → 프로토타입</span></div><div><strong>Figma<i>+</i>Code</strong><span>Design to build<br>HTML · CSS · JS</span></div></div>' +
           more + '</div><figure class="ix-jf">' + photo + '<figcaption><span>Iseo Kim</span><span>Seoul, KR</span></figcaption></figure></div>';
       } else if (V === 'i') {
