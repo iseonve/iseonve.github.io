@@ -302,8 +302,8 @@ html body .pz-bgs::after{background:linear-gradient(#171717,rgba(23,23,23,.35) 1
     .mh-menu { padding: 96px 22px 32px; justify-content: flex-start; } .mh-grid { grid-template-columns: 1fr; gap: 40px; }
     .mh-list a { font-size: 44px; gap: 16px; }
   }
-  /* When I pause: 전자(LED 점) 배경 없애기 — 사진만 */
-  html body .pz-bgs { display: none !important; }
+  /* When I pause: 배경 사진은 그대로, 점(구멍) 무늬만 없애고 블러로 */
+  html:root body .pz-bgs img { -webkit-mask: none !important; mask: none !important; filter: blur(40px) brightness(.45) saturate(1.2) !important; }
   /* 굵은 한글 제목 얇게 (메인의 얇은 제목에 맞춤) */
   html:root body :is(h1.hd, h1.hd .w > *, h1.hd .w.k > *, .brg-h, #contact .h2, #contact .h2 span, .h2, .hd) { font-weight: 300 !important; }
 </style>
