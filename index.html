@@ -884,6 +884,32 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   html body #ix-ab b[class], html body #ix-ab .ix-jn b, html body #ix-ab .ix-jn strong { letter-spacing: -0.035em !important; } /* 49px ← Aaron 58px 숫자 */
   html body #stage header.hd .logo, html body #stage header.hd .logo * { letter-spacing: 0 !important; } /* 로고: 따라 할 값이 없어서 0 */
 </style>
+
+<style id="ix-leading">
+  /* 쌤 기준 행간: 제목 120%, 본문 140~150% */
+  html body #ix-h, html body #ix-h * { line-height: 1.2 !important; }
+  html body #ix-works .ix-title { line-height: 1.2 !important; }
+  html body #ix-ab.ix-vj .ix-jt, html body #ix-ab.ix-vj .ix-jt * { line-height: 1.2 !important; }
+  html body #ix-foot .ix-big { line-height: 1.2 !important; }
+  html body #ix-works .ix-ct, html body #ix-ab strong { line-height: 1.2 !important; }
+  html body #ix-works .ix-side p { line-height: 1.4 !important; }
+  html body #ix-ko { line-height: 1.5 !important; }
+  /* 쌤 기준: 본문 18 레귤러 */
+  html body #ix-ab.ix-vj .ix-jp { font-weight: 400 !important; }
+  /* 모노 라벨 안의 한글은 프리텐다드로 (시스템 폰트로 바뀌지 않게) */
+  html body .ix-mono, html body .ix-tags, html body #ix-ab .ix-jl span, html body #ix-ab span { font-family: 'JetBrains Mono', 'Pretendard Variable', Pretendard, sans-serif !important; }
+</style>
+
+<style id="ix-tracking-zero">
+  /* 쌤 기준: 자간은 건드리지 않는다 → 영문 큰 글자 전부 0 */
+  html body #ix-h, html body #ix-h *,
+  html body #ix-works .ix-title, html body #ix-works .ix-ct, html body #ix-works .ix-side p,
+  html body #ix-ab.ix-vj .ix-jt, html body #ix-ab.ix-vj .ix-jt *, html body #ix-ab strong, html body #ix-ab strong *,
+  html body #ix-foot .ix-big, html body #ix-foot .ix-big *,
+  html body #stage header.hd .logo, html body #stage header.hd .logo * { letter-spacing: 0 !important; }
+  html:root body #stage header.hd .logo b.ix-land, html:root body #ix-ko, html:root body #ix-ko *,
+  html:root body #ix-ab.ix-vj strong, html:root body #ix-ab.ix-vj strong * { letter-spacing: 0 !important; }
+</style>
 </head>
 <body>
 <div id="root"></div>
