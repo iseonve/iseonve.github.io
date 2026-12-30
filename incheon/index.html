@@ -21,7 +21,8 @@
   --bar-h:81px;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-bottom:calc(var(--bar-h) + 96px);scroll-padding-top:16px}
+body.no-bar{}
 body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--gray-900);background:var(--white);font-size:16px;line-height:1.5;letter-spacing:0;word-break:keep-all}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
@@ -498,6 +499,8 @@ body.no-bar .ask-panel{bottom:96px}
 const wbar=document.getElementById('waitbar');
 const syncBar=()=>{if(!wbar.hidden)document.documentElement.style.setProperty('--bar-h',wbar.getBoundingClientRect().height+'px');};
 if('ResizeObserver' in window)new ResizeObserver(syncBar).observe(wbar); window.addEventListener('resize',syncBar); syncBar();
+// 키보드 포커스가 대기 막대 · 질문하기 버튼 뒤로 숨지 않게 (WCAG 2.4.11)
+document.addEventListener('focusin',e=>{const t=e.target; if(t.closest('#waitbar,.ask,#askPanel'))return; const r=t.getBoundingClientRect(); const limit=innerHeight-(wbar.hidden?0:wbar.getBoundingClientRect().height)-80; if(r.bottom>limit) window.scrollBy({top:r.bottom-limit+8,behavior:'instant'}); else if(r.top<0) window.scrollBy({top:r.top-16,behavior:'instant'});});
 // 탭 (키보드: ← → Home End)
 const SETS={
   dep:[['면세 쇼핑','면세점 · 매장 찾기','bag'],['출국 절차','체크인부터 탑승까지 순서','plane'],['스마트패스','얼굴 등록으로 빠르게 출국','id'],['터미널 찾기','항공사별 1 · 2터미널 안내','bld'],['제한물품','보조배터리 · 액체류 기준','ban'],['공항지도','터미널 안에서 위치 찾기','map']],
