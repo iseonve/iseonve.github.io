@@ -916,6 +916,13 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   html:root body #ix-works .ix-title { letter-spacing: -0.055em !important; }
   html:root body #ix-ab.ix-vj .ix-jt, html:root body #ix-ab.ix-vj .ix-jt * { letter-spacing: -0.05em !important; }
 </style>
+
+<style id="ix-native-cursor">
+  /* 레퍼런스(Aaron)처럼 보통 마우스 사용: 그려서 따라다니던 점·동그라미 제거 */
+  html body #ix-cursor { display: none !important; }
+  html.cc, html.cc * { cursor: revert !important; }
+  html.cc a, html.cc button, html.cc [role=button], html.cc summary, html.cc label, html.cc .ix-card, html.cc .ix-card * { cursor: pointer !important; }
+</style>
 </head>
 <body>
 <div id="root"></div>
