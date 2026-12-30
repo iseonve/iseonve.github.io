@@ -306,6 +306,15 @@ html body .pz-bgs::after{background:linear-gradient(#171717,rgba(23,23,23,.35) 1
   html:root body .pz-bgs img { -webkit-mask: none !important; mask: none !important; filter: blur(40px) brightness(.45) saturate(1.2) !important; }
   /* 굵은 한글 제목 얇게 (메인의 얇은 제목에 맞춤) */
   html:root body :is(h1.hd, h1.hd .w > *, h1.hd .w.k > *, .brg-h, #contact .h2, #contact .h2 span, .h2, .hd) { font-weight: 300 !important; }
+  /* 한글 제목 위 작은 영어 한 줄 (메인의 //00 DESIGN · CODE · SHIP 같은 자리) — 제목 위치는 그대로 */
+  html body .hero > h1.hd { position: relative !important; }
+  html body .hero > h1.hd::before { content: "//02"; position: absolute; left: 0; bottom: 100%; margin-bottom: 22px; font: 400 11px/1 "JetBrains Mono", monospace; letter-spacing: .12em; color: #f0699f; white-space: nowrap; }
+  html body .hero > h1.hd::after { content: "About · Iseo Kim"; position: absolute; left: 44px; bottom: 100%; margin-bottom: 22px; font: 400 11px/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: #8a8a91; white-space: nowrap; }
+  @media (max-width: 900px) { html body .hero > h1.hd::before, html body .hero > h1.hd::after { margin-bottom: 12px; } html body .hero > h1.hd::after { left: 40px; } }
+  /* 마우스: 메인처럼 보통 화살표 (빛나는 동그라미 제거) */
+  html body #lcur { display: none !important; }
+  html.lc, html.lc * { cursor: revert !important; }
+  html.lc a, html.lc button, html.lc [role=button], html.lc summary, html.lc label { cursor: pointer !important; }
 </style>
 </head>
 <body>
