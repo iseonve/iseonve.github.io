@@ -172,6 +172,13 @@
 /* 포인트 색: 여기 값만 바꾸면 페이지 전체가 같이 바뀜 */
 :root{--ac:#B7ABDC;--ac-2:#CBC2E6;--ac-fill:#695A9C;--ac-mid:#7C6DAF;--ac-rgb:166,152,210;--wm:#D1A67E;--wm-fill:#8F6238;--wm-rgb:209,166,126;--bl:#97A9D6;--bl-fill:#5669A0;--rd:#DA98A5;--rd-fill:#A2566A;--rd-rgb:200,120,138;--pi-y:#EADFA8;--pi-v:#CDC4E4}
 </style>
+<style id="dark-fix">
+/* readable text on the softened fills, and light leftovers on dark */
+.vsvg .bn,#develop .dcb .t1,#develop .dch .core .nl{fill:#fff!important}
+.uf2 .dk~text.w{fill:#1A1A1D!important}.uf2 .dk~text.w.s{fill:rgba(26,26,29,.78)!important}
+.wfr{background:#1A1A1D!important}
+.sbm .sbg figure{background:#fff!important}
+</style>
 </head>
 <body>
 <div class="me-cursor" id="mc"><span class="mc-dot"></span><span class="mc-word" id="mcw"></span></div>
@@ -564,7 +571,7 @@
 <ul class="fcs">
 <li><span class="tg">경로 · SCR 2-5 · 2-6</span><h4>구간별 감각 정보</h4><p>시간만이 아니라 구간마다 소음 · 혼잡을 보여주고, 감각 수준에서 저장해 다음 추천으로 잇습니다.</p><ol><li>구간 바 — 소음 높은 구간을 색으로</li><li>감각 막대 — 정류장별 부담 비교</li><li>감각 저장 — 이 경로를 다음 추천의 근거로</li></ol><img src="img/sense/p11-sense.webp" alt="" loading="lazy"></li>
 <li><span class="tg">모드 · SCR 3-1</span><h4>보지 않아도 되는 모드 화면</h4><p>버튼은 일시정지 하나, 강도는 바 하나. 색 구슬로 지금 켜진 모드를 알 수 있어요.</p><ol><li>색 구슬 — 모드마다 다른 색</li><li>일시정지 — 화면 가운데 하나만</li><li>조절 바 — 0~5단계, 워치 진동과 같은 단계</li></ol><img src="img/sense/p12-hear.webp" alt="" loading="lazy"></li>
-<li><span class="tg">워치 · SCR W-1 ~ W-4</span><h4>폰 없이 실행 → 저장</h4><p>혼잡해서 폰을 꺼내기 어려울 때, 워치만으로 실행부터 저장까지 끝나요.</p><ol><li>실행 — 탭 한 번</li><li>조절 — 크라운으로 강도</li><li>저장 — 끝날 때 한 번만 묻기</li></ol><img class="wimg" src="img/sense/w3.webp" alt="" loading="lazy"></li>
+<li><span class="tg">워치 · SCR W-1 ~ W-4</span><h4>폰 없이 실행 → 저장</h4><p>혼잡해서 폰을 꺼내기 어려울 때, 워치만으로 실행부터 저장까지 끝나요.</p><ol><li>실행 — 탭 한 번</li><li>조절 — 크라운으로 강도</li><li>저장 — 끝날 때 한 번만 묻기</li></ol><img class="wimg" src="img/sense/w3t.webp" alt="" loading="lazy"></li>
 </ul>
 </div></div>
 <div class="bnd b-g"></div>
@@ -1349,7 +1356,7 @@ new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?start():stop()),{thr
 cards.forEach((c,j)=>c.addEventListener("mouseenter",()=>{stop();st.classList.add("run");three.classList.add("run");show(j);}));
 three&&three.addEventListener("mouseleave",()=>start());})();</script>
 <style id="ov-match">
-#overview .three li+li::before{content:"";display:block;position:absolute;z-index:1;left:-24px;top:50%;width:44px;height:44px;translate:-50% -50%;transform:none;border-radius:0;box-shadow:none;color:transparent;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239D72FF' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat}
+#overview .three li+li::before{content:"";display:block;position:absolute;z-index:1;left:-24px;top:50%;width:44px;height:44px;translate:-50% -50%;transform:none;border-radius:0;box-shadow:none;color:transparent;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B7ABDC' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat}
 @media (max-width:860px){#overview .three li+li::before{left:50%;top:-10px;translate:-50% -50%;rotate:90deg;width:28px;height:28px;background-size:18px}}
 #overview .sst .side i{transition:transform .5s cubic-bezier(.2,1.4,.3,1),box-shadow .3s}
 #overview .sst .side span{white-space:nowrap}
@@ -1436,7 +1443,7 @@ three&&three.addEventListener("mouseleave",()=>start());})();</script>
 .sfn .fb i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--w)*1%);border-radius:10px;background:#33284D}
 .sfn .fb b{position:relative;display:flex;align-items:center;height:100%;padding:0 14px;font-size:14px}
 .sfn li span{display:block;margin:5px 0 0 14px;font-size:12.5px;color:var(--t2)}
-.sfn li.on .fb{box-shadow:0 0 0 2px var(--ac)}.sfn li.on .fb i{background:#B794FF}.sfn li.on .fb b{color:var(--k)}.sfn li.on span{color:var(--gd);font-weight:600}
+.sfn li.on .fb{box-shadow:0 0 0 2px var(--ac)}.sfn li.on .fb i{background:var(--ac)}.sfn li.on .fb b{color:var(--k)}.sfn li.on span{color:var(--gd);font-weight:600}
 .sfn .tg2{position:absolute;right:38px;bottom:52px;margin:0;z-index:2;padding:5px 12px;border-radius:999px;background:var(--gl);color:var(--gd);font-size:12px;font-weight:700}
 @media (prefers-reduced-motion:no-preference){
 .sfa.vpre .sxc .ov{stroke-dasharray:1400;stroke-dashoffset:1400}
@@ -2976,7 +2983,7 @@ html body #test .ba .bal{grid-column:3;grid-row:3;margin:0!important;padding:16p
 html body #test .ba .bal li{font-size:14.5px;line-height:1.6;color:#CDCDD2}
 @media (max-width:900px){html body #test .ba{grid-template-columns:1fr!important}html body #test .ba .bap figure:first-child,html body #test .ba .bap figure:last-child,html body #test .ba .bal{grid-column:1;grid-row:auto}html body #test .ba::after{display:none}}
 html body .nx3 li+li::before{background:none!important;box-shadow:none!important;color:var(--ac)!important;font-size:26px!important;font-weight:700}
-html body #test .ba::after{content:""!important;width:48px!important;height:48px!important;border-radius:0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238752F0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 5.5l6.5 6.5-6.5 6.5'/%3E%3C/svg%3E") center/100% 100% no-repeat!important;box-shadow:none!important}
+html body #test .ba::after{content:""!important;width:48px!important;height:48px!important;border-radius:0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B7ABDC' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 5.5l6.5 6.5-6.5 6.5'/%3E%3C/svg%3E") center/100% 100% no-repeat!important;box-shadow:none!important}
 
 #review .rv2{margin-top:40px;padding:28px 32px;border-radius:28px;background:#1A1A1D}
 #review .rvs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
