@@ -1193,6 +1193,24 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
     var el = t === 'foot' ? document.querySelector('footer.foot') : document.getElementById(t);
     window.scrollTo({ top: !el ? 0 : el.getBoundingClientRect().top + scrollY - 40, behavior: 'smooth' });
   }
+  // ---- arriving from another page with #works / #about / #contact: go to that section once the page has settled ----
+  (function arrive() {
+    var id = { '#works': 'ix-works', '#about': 'about', '#contact': 'foot' }[location.hash]; if (!id) return;
+    var find = function () { return id === 'foot' ? document.querySelector('footer.foot') : document.getElementById(id); };
+    var stop = false, last = -1, same = 0, t0 = Date.now(), done = 0;
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (n) { addEventListener(n, function () { stop = true; }, { passive: true, once: true }); });
+    (function step() {
+      if (stop || Date.now() - t0 > 12000 || (done && Date.now() - done > 2500)) return;
+      var el = find(), y = el && el.getBoundingClientRect().height ? Math.round(el.getBoundingClientRect().top + scrollY) : -1;
+      same = y > 0 && y === last ? same + 1 : 0; last = y;
+      if (document.documentElement.classList.contains('mp-ready') && same >= 2) {
+        var top = Math.min(y - 40, document.documentElement.scrollHeight - innerHeight);
+        if (Math.abs(scrollY - top) > 4) window.scrollTo(0, top);
+        done = done || Date.now();
+      }
+      setTimeout(step, 120);
+    })();
+  })();
   (function chrome() {
     var hd = document.querySelector('#stage header.hd'), brand = hd && hd.querySelector('.brand'), st = document.getElementById('stage');
     if (!hd || !brand) { setTimeout(chrome, 100); return; }
@@ -1207,7 +1225,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
       menu.innerHTML = '<div class="ix-mgrid"><ul class="ix-mlist">' +
         [['ix-works', '01', 'Work'], ['about', '02', 'About'], ['foot', '03', 'Contact']].map(function (m) { return '<li><a href="#" data-t="' + m[0] + '"><span>' + m[1] + '</span>' + m[2] + '</a></li>'; }).join('') +
         '</ul><div class="ix-mside"><div><p class="ix-mlab">Projects</p>' +
-        [['work-01.html', 'AI Privacy', 'Concept'], ['work-02.html', 'SENSE', 'UX research'], ['work-03.html', 'Lotte Web', 'Web']].map(function (m) { return '<a href="' + m[0] + '">' + m[1] + '<small>' + m[2] + ' ↗</small></a>'; }).join('') +
+        [['work-01.html', 'AI Privacy', 'Concept'], ['work-02.html', 'SENSE', 'UX research'], ['work-03.html', 'Lotte Web', 'Web'], ['work-04.html', 'Land-it', 'Web']].map(function (m) { return '<a href="' + m[0] + '">' + m[1] + '<small>' + m[2] + ' ↗</small></a>'; }).join('') +
         '</div><div><p class="ix-mlab">Say hello</p><a href="mailto:iseonve@gmail.com">iseonve@gmail.com<small>↗</small></a><a href="https://iseonve.github.io/about.html">More about me<small>↗</small></a></div></div></div>';
       document.body.appendChild(menu);
       var mb = hr.querySelector('#ix-mb');
