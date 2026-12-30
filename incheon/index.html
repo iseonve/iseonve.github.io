@@ -93,6 +93,7 @@ ul{padding:0;list-style:none}
 .hero .kicker{font-weight:500}
 .hero h1{margin-top:var(--s12)}
 .hero .desc{margin-top:var(--s12)}
+.ms{display:none}
 .search{margin-top:var(--s40);display:flex;gap:var(--s8);max-width:545px}
 .field{flex:1;min-width:0;height:56px;padding:0 var(--s16);border:1px solid var(--gray-200);border-radius:var(--r8);background:var(--white);color:var(--gray-900)}
 .field::placeholder{color:var(--gray-400);opacity:1}
@@ -260,6 +261,8 @@ body.no-bar .ask-panel{bottom:96px}
   .logo img{height:26px}
   .util .u-search span{display:none}
   .search{max-width:none}
+  .ml{display:none}
+  .ms{display:inline}
   .search .btn{width:56px;padding:0;flex:none}
   .search-btn .s-tx{display:none}
   .search-btn .s-ic{display:block}
@@ -343,7 +346,7 @@ body.no-bar .ask-panel{bottom:96px}
       <div class="hero-text">
         <p class="kicker t-s">인천국제공항</p>
         <h1 id="h1" class="t-h1">내 항공편, 바로 찾으세요</h1>
-        <p class="desc t-l" id="qDesc">편명 · 항공사 · 도시 하나만 넣으면 터미널과 지금 대기 · 주차까지 알려 드려요.</p>
+        <p class="desc t-l" id="qDesc"><span class="ml">편명 · 항공사 · 도시 하나만 넣으면 터미널과 지금 대기 · 주차까지 알려 드려요.</span><span class="ms">편명 하나로 터미널 · 대기 · 주차까지 확인</span></p>
         <form class="search" id="searchForm" role="search" novalidate>
           <label for="q" class="sr-only">항공편 찾기: 편명, 항공사 또는 도시</label>
           <input class="field t-m" id="q" name="q" type="search" autocomplete="off" placeholder="편명 · 항공사 · 도시 (예: KE5745, 대한항공, 오사카)" aria-describedby="qDesc qMsg">
@@ -367,13 +370,13 @@ body.no-bar .ask-panel{bottom:96px}
       <div class="sec-head">
         <div>
           <h2 id="h-go" class="t-h2">공항 오가기</h2>
-          <p class="lead t-l">날짜를 고르고 바로 주차 예약 · 공항철도 · 공항버스 · 택시</p>
+          <p class="lead t-l"><span class="ml">날짜를 고르고 바로 주차 예약 · 공항철도 · 공항버스 · 택시</span><span class="ms">주차 예약 · 공항철도 · 버스 · 택시</span></p>
         </div>
       </div>
       <div class="park">
         <h3 class="t-h3">주차 예약</h3>
         <p class="lead t-l">입차 · 출차 날짜만 고르면 바로 예약돼요</p>
-        <p class="live t-mb">지금 빈자리 · T1 단기 186대 · T2 단기 194대 <span class="t-m">(17:12 기준)</span></p>
+        <p class="live t-mb"><span class="ml">지금 빈자리 · T1 단기 186대 · T2 단기 194대 <span class="t-m">(17:12 기준)</span></span><span class="ms">빈자리 T1 186대 · T2 194대 <span class="t-m">(17:12)</span></span></p>
         <form id="parkForm">
           <div><label for="inDate" class="t-s">입차</label><input id="inDate" type="date" value="2026-12-30" required></div>
           <div><label for="outDate" class="t-s">출차</label><input id="outDate" type="date" value="2026-12-31" required></div>
@@ -511,6 +514,7 @@ body.no-bar .ask-panel{bottom:96px}
 </div>
 
 <script>
+(function(){var q=document.getElementById('q'),mq=matchMedia('(max-width:767px)'),L=q.placeholder,S='편명 · 항공사 · 도시';function f(){q.placeholder=mq.matches?S:L}f();mq.addEventListener('change',f)})();
 // 대기 막대 실제 높이를 --bar-h로 (질문하기 버튼 · 푸터 여백이 막대에 안 가리게)
 const wbar=document.getElementById('waitbar');
 const syncBar=()=>{if(!wbar.hidden)document.documentElement.style.setProperty('--bar-h',wbar.getBoundingClientRect().height+'px');};
