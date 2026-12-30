@@ -246,10 +246,82 @@ html body .pz-bgs img{filter:blur(6px) saturate(1.6) brightness(.62)!important;
 html body .pz-bgs::after{background:linear-gradient(#171717,rgba(23,23,23,.35) 16%,rgba(23,23,23,.15) 50%,rgba(23,23,23,.35) 84%,#171717)!important}
 </style>
 <style>/* ko-weight */html body .bd,html body p{font-weight:500}html body .brg-h.brg-h{font-size:clamp(22px,2.5vw,38px)!important;line-height:1.3!important}</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500&display=swap">
+<style id="about-main-look">
+  /* 메인과 같은 배경 · 헤더 · 폰트 (레이아웃은 그대로) */
+  :root { --bg: #030304 !important; --mono: "JetBrains Mono", "Pretendard", monospace !important; --serif: "Inter", "Pretendard", sans-serif !important; }
+  html, html body { background: #030304 !important; }
+  html body .grain { display: none !important; }
+  html body .us, html body .lo, html body main > .us, html body main > .lo { background: #030304 !important; }
+  html body .pz-bgs::after { background: linear-gradient(#030304, rgba(3,3,4,.35) 16%, rgba(3,3,4,.15) 50%, rgba(3,3,4,.35) 84%, #030304) !important; }
+
+  /* 폰트: 영문 Inter · 한글 Pretendard · 작은 라벨 JetBrains Mono, 자간 0 (쌤 기준) */
+  html body, html body p, html body .bd, html body .sub { font-family: "Pretendard", sans-serif !important; font-weight: 400 !important; letter-spacing: 0 !important; }
+  html:root body :is(h2.hd.s2, h2.hd.s3, .pz-t) { font-family: "Inter", "Pretendard", sans-serif !important; font-weight: 200 !important; letter-spacing: 0 !important; word-spacing: 0 !important; }
+  html body :is(h1.hd, h1.hd .w > *, .brg-h, #contact .h2, .h2, .hd) { letter-spacing: 0 !important; }
+  html body .stats .n { font-family: "Inter", sans-serif !important; font-weight: 100 !important; letter-spacing: 0 !important; }
+  html body :is(.mono, .xp figcaption, .offr figcaption, .pz-nav, .pz-cap, .fn, .tlb div, .dl li small, .lk small, .ft .mono, .stats sup, .stp b) { font-family: "JetBrains Mono", "Pretendard", monospace !important; letter-spacing: .12em !important; }
+  html body .lk span { letter-spacing: 0 !important; }
+
+  /* 헤더: 메인과 같은 모양 */
+  .mh { position: fixed; z-index: 120; left: 56px; right: 56px; top: 34px; display: flex; justify-content: space-between; align-items: center; padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,.12); transition: border-color .4s ease; }
+  .mh.mh-s:not(.op) { border-bottom-color: transparent; }
+  .mh-l { display: flex; align-items: center; gap: 22px; transition: opacity .4s ease, transform .4s ease; }
+  .mh.mh-s:not(.op) .mh-l, .mh.mh-s:not(.op) .mh-place { opacity: 0; pointer-events: none; }
+  .mh.mh-s:not(.op) .mh-l { transform: translateY(-6px); }
+  .mh-logo { font: 400 32px/1 "Inter", sans-serif; letter-spacing: 0; color: #F2F2F2; }
+  .mh-logo b { font-weight: 400; color: #f0699f; }
+  .mh-role, .mh-place, .mh-mb { font: 400 10px/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: #8a8a91; white-space: nowrap; }
+  .mh-role i { font-style: normal; color: #4f4f55; margin: 0 8px; }
+  .mh-r { display: flex; align-items: center; gap: 18px; }
+  .mh-place { transition: opacity .4s ease; }
+  .mh-mb { display: flex; align-items: center; gap: 12px; background: none; border: 0; padding: 0; cursor: pointer; color: #bdbdc3; }
+  .mh-mc { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); display: grid; place-items: center; background: rgba(10,10,12,.5); transition: border-color .3s ease; }
+  .mh-mc::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #F2F2F2; transition: transform .35s ease, background .3s ease; }
+  .mh-mb:hover .mh-mc, .mh.op .mh-mc { border-color: #f0699f; }
+  .mh-mb:hover .mh-mc::before, .mh.op .mh-mc::before { background: #f0699f; transform: scale(1.4); }
+  .mh-menu { position: fixed; inset: 0; z-index: 110; background: rgba(9,9,11,.97); display: flex; flex-direction: column; justify-content: center; padding: 120px max(4vw, 56px) 56px; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
+  .mh-menu.op { opacity: 1; visibility: visible; transition: opacity .45s ease; }
+  .mh-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 6vw; align-items: end; width: min(1240px, 100%); margin: 0 auto; }
+  .mh-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.1); }
+  .mh-list li { border-bottom: 1px solid rgba(255,255,255,.1); }
+  .mh-list a { display: flex; align-items: baseline; gap: 28px; padding: 16px 0; color: #F2F2F2; font: 100 clamp(44px, 6vw, 88px)/1.2 "Inter", sans-serif; letter-spacing: 0; text-transform: uppercase; }
+  .mh-list a span { font: 400 11px/1 "JetBrains Mono", monospace; letter-spacing: .12em; color: #f0699f; transform: translateY(-1.6em); }
+  .mh-list a:hover, .mh-side a:hover { color: #f0699f; }
+  .mh-side { display: grid; gap: 28px; }
+  .mh-lab { margin: 0 0 12px; font: 400 10px/1.5 "JetBrains Mono", monospace !important; letter-spacing: .12em !important; text-transform: uppercase; color: #6f6f76; }
+  .mh-side a { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.08); color: #d6d6da; font: 300 17px/1.3 "Inter", sans-serif; }
+  .mh-side a small { font: 400 10px/1.7 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: #6f6f76; }
+  body.mh-lock { overflow: hidden; }
+  @media (max-width: 900px) {
+    .mh { left: 18px; right: 18px; top: 18px; padding-bottom: 14px; }
+    .mh-logo { font-size: 16px; }
+    .mh-role, .mh-place, .mh-mt { display: none; }
+    .mh-mc { width: 40px; height: 40px; }
+    .mh-menu { padding: 96px 22px 32px; justify-content: flex-start; } .mh-grid { grid-template-columns: 1fr; gap: 40px; }
+    .mh-list a { font-size: 44px; gap: 16px; }
+  }
+</style>
 </head>
 <body>
-<nav class="hdr" aria-label="Main"><a class="hlogo" href="index.html" aria-label="iseo Kim, home"><i>i</i>seo Kim</a>
-<span class="hnv"><span class="hmid"><span class="hdd"><a href="index.html#works">Project<span class="car" aria-hidden="true">&#9662;</span></a><span class="hddm"><a href="work-01.html"><b>PJ.01</b><span>AI Privacy Protection</span></a><a href="work-02.html"><b>PJ.02</b><span>SENSE</span></a><a href="work-03.html"><b>PJ.03</b><span>Lotte Web Design</span></a></span></span><a href="about.html" class="on">About</a></span><a href="#contact" class="hct">Contact</a></span></nav>
+<header class="mh" id="mh">
+  <div class="mh-l"><a class="mh-logo" href="index.html" aria-label="iseo Kim, home"><b>i</b>seo Kim</a><span class="mh-role">UI/UX Designer<i>/</i>Portfolio 2027</span></div>
+  <div class="mh-r"><span class="mh-place">Seoul / KR</span><button class="mh-mb" id="mh-mb" type="button" aria-expanded="false" aria-controls="mh-menu"><span class="mh-mt">Menu</span><span class="mh-mc" aria-hidden="true"></span></button></div>
+</header>
+<div class="mh-menu" id="mh-menu" aria-hidden="true">
+  <div class="mh-grid">
+    <ol class="mh-list">
+      <li><a href="index.html"><span>01</span>Work</a></li>
+      <li><a href="about.html" aria-current="page"><span>02</span>About</a></li>
+      <li><a href="#contact"><span>03</span>Contact</a></li>
+    </ol>
+    <div class="mh-side">
+      <div><p class="mh-lab">Projects</p><a href="work-01.html">AI Privacy<small>Concept ↗</small></a><a href="work-02.html">SENSE<small>UX Research ↗</small></a><a href="work-03.html">Lotte Web<small>Web ↗</small></a></div>
+      <div><p class="mh-lab">Say hello</p><a href="mailto:iseonve@gmail.com">iseonve@gmail.com<small>↗</small></a></div>
+    </div>
+  </div>
+</div>
 <div class="grain" aria-hidden="true"></div>
 <main>
 <div class="us" id="us">
@@ -514,4 +586,13 @@ html body .hdr.hs :is(.hnv,.hmid)>a,html body .hdr.hs .hdd>a,html body .hdr.hs.l
 html body .hdr.hs :is(.hnv,.hmid)>a:hover,html body .hdr.hs :is(.hnv,.hmid)>a.on,html body .hdr.hs .hdd>a.on,html body .hdr.hs .hdd:hover>a,html body .hdr.hs.lt :is(.hnv,.hmid)>a:hover,html body .hdr.hs.lt :is(.hnv,.hmid)>a.on,html body .hdr.hs.lt .hdd>a.on,html body .hdr.hs.lt .hdd:hover>a{color:#141414!important}
 html body .hdr.hs .hnow,html body .hdr.hs.lt .hnow{color:#6E6E73!important}html body .hdr.hs .hnow b,html body .hdr.hs.lt .hnow b{color:#141414!important}
 </style>
+
+<script id="about-main-header">
+(function(){var h=document.getElementById('mh'),m=document.getElementById('mh-menu'),b=document.getElementById('mh-mb');if(!h)return;
+function sc(){h.classList.toggle('mh-s',scrollY>120)}sc();addEventListener('scroll',sc,{passive:true});
+function set(o){h.classList.toggle('op',o);m.classList.toggle('op',o);document.body.classList.toggle('mh-lock',o);b.setAttribute('aria-expanded',o);m.setAttribute('aria-hidden',!o)}
+b.addEventListener('click',function(){set(!m.classList.contains('op'))});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
+</script>
 </body></html>
