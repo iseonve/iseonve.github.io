@@ -104,6 +104,7 @@ ul{padding:0;list-style:none}
 .btn-on-dark{background:var(--on-dark);color:var(--deep)}
 .btn-on-dark:hover{background:var(--on-dark-hover)}
 .btn-on-dark:focus-visible{outline:3px solid var(--white)}
+.search-btn .s-ic{display:none}
 .search-msg{margin-top:var(--s12);display:flex;gap:var(--s8);align-items:flex-start;font-weight:600;max-width:545px}
 .search-msg[hidden]{display:none}
 .search-msg svg{flex:none;margin-top:2px}
@@ -258,11 +259,12 @@ body.no-bar .ask-panel{bottom:96px}
   .header .wrap{height:64px}
   .logo img{height:26px}
   .util .u-search span{display:none}
-  .search{flex-direction:column}
-  .search .field{flex:none;width:100%}
-  .search .btn{width:100%}
-  .hero-photo{height:140px}
-  .hero-photo img{inset:auto;top:-14px;left:calc(50% - 760px);width:1056px;height:auto;min-width:0;object-fit:fill}
+  .search{max-width:none}
+  .search .btn{width:56px;padding:0;flex:none}
+  .search-btn .s-tx{display:none}
+  .search-btn .s-ic{display:block}
+  .hero-photo{height:max(160px,25vw);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 40px);mask-image:linear-gradient(to bottom,transparent 0,#000 40px)}
+  .hero-photo img{inset:auto;width:max(1133px,175vw);height:auto;min-width:0;object-fit:fill;left:calc(50% - 0.711 * max(1133px,175vw));top:calc(-0.06 * max(1133px,175vw) / 4.06)}
   .sec-head{flex-direction:column;align-items:flex-start;gap:var(--s8);margin-bottom:var(--s24)}
   .park form{grid-template-columns:1fr}
   .tabs{display:flex;width:100%}
@@ -345,7 +347,7 @@ body.no-bar .ask-panel{bottom:96px}
         <form class="search" id="searchForm" role="search" novalidate>
           <label for="q" class="sr-only">항공편 찾기: 편명, 항공사 또는 도시</label>
           <input class="field t-m" id="q" name="q" type="search" autocomplete="off" placeholder="편명 · 항공사 · 도시 (예: KE5745, 대한항공, 오사카)" aria-describedby="qDesc qMsg">
-          <button class="btn btn-on-dark" type="submit">항공편 검색</button>
+          <button class="btn btn-on-dark search-btn" type="submit" aria-label="항공편 검색"><svg class="s-ic" width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M14.17 8.75a5.42 5.42 0 1 1-10.84 0 5.42 5.42 0 0 1 10.84 0Z" stroke="#0d3b39" stroke-width="2"/><path d="M12.92 12.92l3.75 3.75" stroke="#0d3b39" stroke-width="2" stroke-linecap="round"/></svg><span class="s-tx">항공편 검색</span></button>
         </form>
         <p class="search-msg" id="qMsg" role="alert" hidden>
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#c5790e"/><path d="M10 5.5V11" stroke="#0d3b39" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="14.2" r="1.2" fill="#0d3b39"/></svg>
