@@ -304,6 +304,8 @@ html body .pz-bgs::after{background:linear-gradient(#171717,rgba(23,23,23,.35) 1
   }
   /* When I pause: 전자(LED 점) 배경 없애기 — 사진만 */
   html body .pz-bgs { display: none !important; }
+  /* 굵은 한글 제목 얇게 (메인의 얇은 제목에 맞춤) */
+  html:root body :is(h1.hd, h1.hd .w > *, h1.hd .w.k > *, .brg-h, #contact .h2, #contact .h2 span, .h2, .hd) { font-weight: 300 !important; }
 </style>
 </head>
 <body>
