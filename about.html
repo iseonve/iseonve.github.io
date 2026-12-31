@@ -93,87 +93,80 @@ body.lock{overflow:hidden}main,.ft{transition:opacity .35s}body.lock :is(main,.f
 .tx{grid-column:1/5;display:flex;flex-direction:column;justify-content:space-between;gap:36px}
 .md{grid-column:6/9;align-self:end}.bd{font:var(--s4);color:var(--txt)}
 .cp{display:flex;justify-content:space-between;padding-top:14px;font:var(--f6);letter-spacing:.08em;text-transform:uppercase;color:var(--lab)}.cp b{font-weight:400;color:var(--pk)}
-/* //02 가운데는 한 편의 이야기. 화면은 멈춰 있고, 스크롤은 핑크 네모(멈춘 사용자)를 움직인다.
-   멈춤 → 네 단계를 내려감 → 사진의 빈칸에 맞아 이어짐 → 옆으로 이동 → WHY 뒤의 마침표 → 마침표가 창이 되어 사진 띠 → 메일의 i
-   글자 크기는 모두 사이트에 이미 있는 값(--s2 --s3 --s5 --f1 --f4 --f6) */
+/* //02 가운데: 이서님이 매직패턴에서 만든 어바웃의 구성. 선 하나가 옆으로, 다시 아래로 이어지며 사진과 글을 잇는다.
+   무대(.trk)는 화면 두 장 너비. 스크롤은 화면을 오른쪽으로, 그다음 아래로 옮긴다. 핑크 네모가 선 끝을 끌고 간다. 글자 크기는 모두 사이트에 있는 값 */
 #fly.gone{opacity:0}
 .story{position:relative;overflow-x:clip}.mk{position:absolute;left:0;top:0;width:1px;height:1px}
 .stage{position:sticky;top:0;height:100vh;height:100svh}
-.wa,.wb,.wc{position:absolute;inset:0}.wb,.wc{visibility:hidden}
-.dt{display:inline-block;width:.17em;height:.17em;margin-left:.1em}
-#sq{position:fixed;left:0;top:0;width:20px;height:20px;z-index:60;background:var(--pk);overflow:hidden;pointer-events:none;visibility:hidden;will-change:transform,width,height}
-#sq img{position:absolute;max-width:none;opacity:0}
+.trk{position:absolute;left:0;top:0;width:200%;height:320svh;will-change:transform}
+.trk>div{position:absolute;top:0;width:50%;height:100%;left:50%}.trk>.sa{left:0}
+.trk>div>*{position:absolute}
+.lsv{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#xl{fill:none;stroke:var(--ink);stroke-width:1;opacity:.72}
+#sq{position:fixed;left:0;top:0;width:20px;height:20px;z-index:60;background:var(--pk);pointer-events:none;visibility:hidden;will-change:transform,width,height}
+.fd{opacity:0;transform:translateY(12px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}.fd.on{opacity:1;transform:none}
+.say{font:var(--f4);color:var(--ink);margin:0;word-break:keep-all}.say b{font-weight:inherit;color:var(--pk)}
+.trk .bd{word-break:keep-all}.trk .eye{margin:0}
 
-/* 첫 장면: 왼쪽 위 제목, 오른쪽 큰 사진, 왼쪽 아래 멈춘 사람. 목록이 시작되면 셋 다 사라지고, 끝에 사진이 가운데로 돌아온다 */
-.stage{--mx:1200px;--px:620px;--mw:min(calc((100vw - 2*var(--gut))*.58),84svh,var(--mx));--mh:calc(var(--mw)*2/3);--mt:calc((100svh - var(--mh))/2 + 14px)}
-@media (min-resolution:1.5dppx){.stage{--mx:900px;--px:420px}}
-.wa>.eye{position:absolute;left:var(--gut);top:var(--mt)}
-#hw{position:absolute;left:var(--gut);top:calc(var(--mt) + 34px);margin:0 0 0 -.05em;white-space:nowrap;letter-spacing:-.032em}
-.st{position:absolute;left:50%;translate:-50% 0;top:calc(47svh + var(--mh)/2 + 30px);font:var(--f6);letter-spacing:.08em;text-transform:uppercase;color:var(--lab);white-space:nowrap}
-.st i{font-style:normal;margin:0 12px;color:#4f4f55}.st b{font-weight:400;color:#4f4f55}
-.mz{position:absolute;right:var(--gut);top:var(--mt);width:var(--mw);height:var(--mh)}
+/* 1 왼쪽 글, 선 위에 큰 사진, 선 아래에 작은 사진 */
+.stage{--mw:min(32vw,54svh);--mh:calc(var(--mw)*2/3)}
+.a1{left:var(--gut);top:22svh}.a1 .say{margin-top:22px}
+.mz{right:var(--gut);top:12svh;width:var(--mw);height:var(--mh)}
+.a2{left:calc(100% - var(--gut) - var(--mw));top:calc(12svh + var(--mh) + 26px)}
+.pr1{left:39%;top:71svh;width:min(18vw,32svh);height:22svh;--y:32%}
 .mz i{position:absolute;left:calc(var(--c)*100%/6);top:calc(var(--r)*25%);width:calc(100%/6 + 1px);height:calc(25% + 1px);transform-origin:0 0;background:var(--img) calc(var(--c)*var(--mw)/-6) calc(var(--r)*var(--mh)/-4)/var(--mw) var(--mh) no-repeat;will-change:transform}
 .mz i::before{content:"";position:absolute;inset:0 1px 1px 0;background:var(--g);opacity:var(--v,1)}
-/* 맞춰진 사진. 첫 장면의 것은 .mz 안에, 끝에 돌아오는 것은 가운데에 */
-.mz .tb{position:absolute;inset:0;visibility:hidden}.mz2{left:50%;top:47svh;width:var(--mw);height:var(--mh);translate:-50% -50%}
+.mz .tb{position:absolute;inset:0;visibility:hidden}
 
-/* 선 사이의 네 줄. 네모가 온 줄만 열린다 */
-.rows{--rc:max(48px,7.2svh);--ph:min(calc((100vw - 2*var(--gut))*.2148),40svh,var(--px));--ro:calc(var(--ph) + 40px - var(--rc));position:absolute;left:var(--gut);right:var(--gut);top:calc((100svh - 4*var(--rc) - var(--ro))/2 + 14px)}
-.rows li{--o:0;--l:0;position:relative;height:calc(var(--rc) + var(--o)*var(--ro));display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;overflow:clip}
-.rows li::before,.rows li:last-child::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--hair);transform:scaleX(var(--l));transform-origin:left}.rows li:last-child::after{top:auto;bottom:0}
-.rows li>*{grid-row:1}
-.rows .n,.rows .w{font:var(--f6);letter-spacing:.08em;text-transform:uppercase;color:var(--lab)}
-.rows .n{grid-column:1}.rows .w{grid-column:12;justify-self:end}
-.rows h3{grid-column:1/6;margin:0;padding-left:64px;font:var(--s3);letter-spacing:-.018em;white-space:nowrap;color:var(--ink);opacity:calc(.42 + .58*var(--o));transform:translateX(calc(10px*var(--o)))}
-.rows p{grid-column:5/8;white-space:nowrap;font:var(--s4);color:var(--ink);opacity:calc(var(--o)*1.6 - .6)}
-.rows .tb{grid-column:8/12;height:var(--ph);aspect-ratio:3/2;margin-block:-50vh}
+/* 2 Who I am: 왼쪽 글, 오른쪽 사진, 아래에 쉬는 사진 다섯 */
+.b1{left:var(--gut);top:14svh}.ws{margin:24px 0 0 -.05em;font:var(--f1);letter-spacing:-.055em;text-transform:uppercase;color:rgba(243,240,232,.42)}.ws .r{display:block;white-space:nowrap}.ws .k{color:var(--ink)}.b1 .bd{margin-top:22px}
+.pr2{right:var(--gut);top:14svh;width:34vw;height:46svh;--y:19%}
+.b2{left:var(--gut);top:67svh}.b2 .say{margin-top:8px}
+.fv{left:var(--gut);right:var(--gut);top:81svh;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}.fv .tb{aspect-ratio:3/4;max-height:42svh;width:100%;--y:62%}
 
-/* 사진은 네모 칸이 하나씩 켜지며 맞춰진다. 칸은 처음부터 제 크기라 틀이 생기지 않고, 켜지기 시작하면 스크롤이 멈춰도 끝까지 채워진다 */
-.tb{position:relative}.tb.mz2{position:absolute}
+/* 3 How I work: 선 위의 점 넷 */
+.c1{left:var(--gut);top:152svh}#hw{margin:12px 0 0 -.05em;letter-spacing:-.032em;white-space:nowrap}
+.pr3{left:calc(var(--gut) + (100% - 2*var(--gut))*.75);top:146svh;width:min(18vw,34svh);height:26svh;--y:24%}
+.stp{list-style:none;margin:0;padding:0;left:var(--gut);right:var(--gut);top:181svh;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stp li{position:relative;padding-top:34px;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}.stp li.on{opacity:1;transform:none}
+.stp i{position:absolute;left:0;top:-4px;width:9px;height:9px;background:var(--ink)}.stp li:last-child :is(i){background:var(--pk)}.stp li:last-child .n{color:var(--pk)}
+.stp .n{font:var(--f6);letter-spacing:.08em;color:var(--lab)}.stp h3{margin:8px 0 0;font:var(--s3);letter-spacing:-.018em;color:var(--ink);white-space:nowrap}.stp p{margin:10px 0 0;font:var(--s4);color:var(--txt);word-break:keep-all}
+
+/* 4 넓어지는 사진 넷. 저절로 넘어가고, 누르면 그 사진이 넓어진다 */
+.d1{left:var(--gut);top:243svh}.d2{right:var(--gut);top:243svh}
+.tim{left:var(--gut);right:var(--gut);top:259svh;display:flex;gap:12px}
+.tim button{all:unset;flex:1 1 0;min-width:0;cursor:inherit;transition:flex-grow .8s cubic-bezier(.65,0,.35,1);-webkit-tap-highlight-color:transparent;touch-action:manipulation}.tim .on{flex-grow:2}
+.tim .im{display:block;height:42svh;background:var(--i) var(--x,50%) var(--y,50%)/cover;filter:grayscale(.7) brightness(.5);transition:filter .6s}.tim .on .im{filter:none}.tim button:focus-visible .im{outline:2px solid var(--pk);outline-offset:4px}
+.tim em{display:block;margin-top:14px;font:var(--f6);letter-spacing:.08em;text-transform:uppercase;color:#77777E;transition:color .4s;white-space:nowrap}.tim em b{font-weight:400;margin-right:12px}.tim .on em{color:var(--ink)}
+
+/* 사진은 네모 칸이 하나씩 켜지며 맞춰지고, 켜지기 시작하면 스크롤이 멈춰도 끝까지 채워진다 */
 .tb i{position:absolute;left:calc(var(--c)*100%/var(--cs));top:calc(var(--r)*100%/var(--rs));width:calc(100%/var(--cs) + .6px);height:calc(100%/var(--rs) + .6px);overflow:hidden;opacity:0;transition:opacity .18s linear calc(var(--d)*.16s)}
+.trk .tb{overflow:hidden}.fv .tb{position:relative}
 .tb i b{position:absolute;left:calc(var(--c)*-100%);top:calc(var(--r)*-100%);width:calc(var(--cs)*100%);height:calc(var(--rs)*100%);background:var(--img) 50% var(--y,50%)/cover}
 .tb i::after{content:"";position:absolute;inset:0;background:#4e4e54;transition:opacity .2s linear calc(var(--d)*.16s)}
 .tb::after{content:"";position:absolute;inset:0;background:var(--img) 50% var(--y,50%)/cover;opacity:0}
 .tb.on i{opacity:1;transition:opacity .12s linear calc(var(--d)*.26s)}.tb.on i::after{opacity:0;transition:opacity .26s ease-out calc(var(--d)*.26s + .06s)}
 .tb.on::after{opacity:1;transition:opacity .1s linear .52s}
 
-.ln{position:absolute;left:var(--gut);top:calc(var(--mt) + var(--mh));translate:0 -100%;display:flex;align-items:center;gap:22px;font:var(--f4);white-space:nowrap}.ln .dt{display:none;width:24px;height:24px;margin:0}
-
-.ct{position:absolute;left:0;right:0;top:50%;translate:0 -50%;text-align:center}.ct .bd{margin-top:22px;color:var(--txt)}
-.ws{margin:26px 0 0;font:var(--f1);letter-spacing:-.055em;text-transform:uppercase;color:rgba(243,240,232,.42)}.ws .r{display:block;white-space:nowrap}.ws .k{color:var(--ink)}
-.fl{position:absolute}.fl .tb{aspect-ratio:3/4}
-.f1{left:9%;top:14svh;width:min(15vw,24svh)}.fl.f2{right:8%;top:38svh;width:min(17vw,28svh);margin:0}.f3{left:17%;bottom:9svh;width:min(11vw,18svh)}
-.f2 .tb{--y:20%}
-
-.bn figure{position:absolute;left:50%;top:46%;width:calc((100% - 48px)/5);aspect-ratio:3/4;translate:-50% -50%}
-.bc{position:absolute;left:var(--gut);right:var(--gut);top:calc(46% + (100vw - 48px)*.13334 + clamp(56px,7svh,84px));line-height:1}.bc p{font:var(--f4);color:var(--ink)}.bc .dt{width:.32em;height:.32em;margin-left:.16em}.bc p{text-align:center;margin-top:-1.35em}
-
-@media (max-width:1180px){.rows .w{display:none}.rows .tb{grid-column:8/13}}
+@media (max-width:1180px) and (min-width:861px){.stp h3{font-size:24px}.stp p{font:var(--s5)}}
 @media (max-width:860px){
-  .stage{--mw:min(calc(100vw - 2*var(--gut)),60svh)}.wa>.eye{top:calc(var(--mt) - 104px)}#hw{top:calc(var(--mt) - 74px);letter-spacing:-.018em}.ws{letter-spacing:-.05em}.mz{right:auto;left:var(--gut)}
-  .st{top:calc(47svh + var(--mh)/2 + 24px)}
-  .rows{--rc:max(46px,7.2svh);--ph:min(calc((100vw - 2*var(--gut) - 34px)*2/3),30svh);--ro:calc(var(--ph) + 52px);top:calc((100svh - 4*var(--rc) - var(--ro))/2 + 16px)}
-  .rows li{display:block}.rows .w{display:none}
-  .rows li>*{position:absolute}.rows .n{left:0;top:calc(var(--rc)/2);translate:0 -50%;opacity:calc(1 - var(--o))}
-  .rows h3{left:34px;top:calc(var(--rc)/2);translate:0 -50%;padding:0;transform:none}.rows p{left:34px;top:calc(var(--rc) - 4px)}
-  .rows .tb{left:34px;top:calc(var(--rc) + 34px);height:var(--ph);margin:0}
-  .ln{top:calc(var(--mt) + var(--mh) + 36px);translate:none;gap:14px}.ln .dt{width:18px;height:18px}
-  .ct{top:56%}
-  .f1{left:var(--gut);top:9svh;width:min(30vw,17svh)}.fl.f2{right:var(--gut);top:13svh;width:min(35vw,17svh)}.f3{left:32%;bottom:4svh;width:min(32vw,17svh)}
-  .bn figure{width:min(62%,40svh);top:43%}
-  .bc{display:block;top:calc(43% + min(41.4vw,26.7svh) + 44px)}.bc p{margin-top:12px;text-align:left}
+  .stage{--mw:min(78vw,40svh);--in:14px}.ws{letter-spacing:-.05em}#hw{letter-spacing:-.018em}
+  .a1{top:12svh}.a1 .say{margin-top:14px}.mz{top:31svh}.a2{left:var(--gut);top:72svh;width:52vw}.a2 br{display:none}.pr1{left:auto;right:var(--gut);top:69svh;width:32vw;height:20svh}
+  .b1{left:calc(var(--gut) + var(--in));top:12svh}.ws{margin-top:16px}.b1 .bd{margin-top:14px}
+  .pr2{left:calc(var(--gut) + var(--in));width:auto;top:37svh;height:33svh}
+  .b2{left:calc(var(--gut) + var(--in));top:75svh}.fv{left:calc(var(--gut) + var(--in));top:86svh;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fv .tb{max-height:19svh}
+  .c1{left:calc(var(--gut) + var(--in));top:143svh}.pr3{left:auto;right:var(--gut);top:138svh;width:24vw;height:17svh}
+  .stp{left:calc(var(--gut) + var(--in));top:160svh;display:block}.stp li{height:11svh;padding:0}.stp i{left:calc(var(--gut)*-.5 - var(--in) - 4.5px);top:16px}.stp .n{position:absolute;right:0;top:12px}.stp h3{margin:0;font-size:24px}.stp p{margin-top:4px}
+  .d1{top:221svh;right:var(--gut)}.d2{left:var(--gut);width:auto;top:232svh;bottom:auto}
+  .tim{top:247svh;gap:6px}.tim .on{flex-grow:4.2}.tim .im{height:34svh}.tim em b{margin-right:8px}.tim button:not(.on) em span{display:none}
 }
 
-/* 움직임을 줄인 설정이거나 화면이 아주 낮으면: 멈추는 화면 없이 위에서 아래로 읽는 페이지 */
-.flat #sq{display:none}.flat .story{height:auto!important}.flat .mk{position:relative;display:none}
-.flat .stage{position:static;height:auto;padding:var(--sec) 0;display:flex;flex-direction:column}
-.flat :is(.wa,.wb,.wc){position:relative;inset:auto;visibility:visible;padding:0 var(--gut);margin-bottom:var(--sec)}.flat .wc{margin:0}
-.flat :is(.wa>.eye,#hw,.st,.rows,.ln,.ct,.fl,.bn figure,.bc){position:static;translate:none}
-.flat #hw{margin:22px 0}.flat .mz{position:relative;left:auto;right:auto;top:auto;width:min(900px,100%);height:auto;aspect-ratio:3/2;margin:28px 0}.flat .mz>i,.flat .mz2{display:none}.flat .mz .tb{visibility:visible}
-.flat .rows li{--o:1!important;--l:1!important}.flat .ln{order:-1;align-self:center;margin-bottom:var(--sec);opacity:1!important}.flat .tb::after{opacity:1}.flat .dt{display:inline-block;background:var(--pk)}
-.flat .wb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.flat .wb .fl{width:min(100%,240px);margin:0 auto}.flat :is(.wa,.wb,.wc){scroll-margin-top:84px}.flat .ct{grid-column:1/-1;order:-1;margin-bottom:24px}
-.flat .bn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.flat .bn figure{width:auto}.flat .bc{margin-top:56px}
-@media (max-width:860px){.flat .bn{grid-template-columns:1fr 1fr}}
+/* 움직임을 줄인 설정이거나 화면이 아주 낮으면: 위에서 아래로 읽는 페이지 */
+.flat #sq,.flat .lsv,.flat .mz>i,.flat .stp i{display:none}.flat .story{height:auto!important}.flat .mk{display:none}
+.flat .stage{position:static;height:auto;padding:var(--sec) 0}.flat .trk{position:static;width:auto;height:auto;display:grid;gap:var(--sec)}
+.flat .trk>div{position:static;width:auto;height:auto;padding:0 var(--gut);display:grid;gap:34px;scroll-margin-top:84px}.flat .trk>div>*{position:relative;left:auto;right:auto;top:auto;bottom:auto}
+.flat :is(.fd,.stp li,.tb::after){opacity:1;transform:none}.flat .tb::after{opacity:1}.flat .mz .tb{visibility:visible;position:absolute}
+.flat .mz{width:min(900px,100%);height:auto;aspect-ratio:3/2}.flat :is(.pr1,.pr2,.pr3){width:min(420px,100%);height:auto;aspect-ratio:6/5}.flat .stp li{height:auto}.flat .stp{gap:28px}.flat .d2{width:auto;max-width:560px}
 .i{color:var(--pk);display:inline-block;transition:text-shadow .8s}.i.wait{color:var(--ink)}.i.land{text-shadow:0 0 22px rgba(240,105,159,.9)}
 
 /* 푸터: 메인과 같음 */
@@ -248,39 +241,46 @@ body.lock{overflow:hidden}main,.ft{transition:opacity .35s}body.lock :is(main,.f
 </section>
 
 <section class="story" id="story">
-  <span class="mk" id="process"></span><span class="mk" id="profile"></span><span class="mk" id="pause"></span>
+  <span class="mk" id="look"></span><span class="mk" id="profile"></span><span class="mk" id="process"></span><span class="mk" id="practice"></span>
   <div class="stage" id="stage">
-    <div class="wa" id="wa">
-      <p class="eye"><b>//02.1</b>Process</p>
-      <h2 class="f2 ty" id="hw" aria-label="How I work.">How I work.</h2>
-      <p class="st" id="st"><span>Stuck</span><i>→</i><b>Connected</b></p>
-      <div class="mz" id="mz" role="img" aria-label="포스트잇이 붙은 벽 앞에서 이야기를 나누는 김이서"></div>
-      <div class="tb mz2" id="mz2" data-img="t1" data-g="6x4" aria-hidden="true"></div>
-      <ol class="rows" id="rows">
-        <li><span class="n">01</span><h3>Listen first</h3><p>왜 멈췄는지 먼저 듣고,</p><div class="tb" data-img="k1" data-g="6x4" role="img" aria-label="인터뷰하는 김이서"></div><span class="w">Interview</span></li>
-        <li><span class="n">02</span><h3>Break it down</h3><p>들은 이야기를 잘게 나누고,</p><div class="tb" data-img="k2" data-g="6x4" role="img" aria-label="포스트잇이 붙은 벽 앞에서 웃는 김이서"></div><span class="w">Research</span></li>
-        <li><span class="n">03</span><h3>Compare options</h3><p>갈 수 있는 길을 여러 개 그려 보고,</p><div class="tb" data-img="k3" data-g="6x4" role="img" aria-label="책상에 펼쳐 놓은 여러 시안"></div><span class="w">Sketch</span></li>
-        <li><span class="n">04</span><h3>Connect the path</h3><p>끊긴 곳을 다시 잇습니다.</p><div class="tb" data-img="k4" data-g="6x4" role="img" aria-label="사용성 테스트를 기록하는 김이서"></div><span class="w">Prototype</span></li>
-      </ol>
-    </div>
-    <p class="ln" id="ln"><i class="dt"></i><span>누군가 여기서 멈췄습니다.</span></p>
-    <div class="wb" id="wb">
-      <figure class="fl f1" data-k=".92"><div class="tb" data-img="r1" data-g="4x5" role="img" aria-label="포스트잇을 붙이는 김이서"></div></figure>
-      <figure class="fl f2" data-k="1.28"><div class="tb" data-img="r2" data-g="4x5" role="img" aria-label="시안을 놓고 이야기를 듣는 김이서"></div></figure>
-      <figure class="fl f3" data-k=".86"><div class="tb" data-img="r3" data-g="4x5" role="img" aria-label="책상 위 시안을 내려다보는 김이서"></div></figure>
-      <div class="ct" id="ct">
-        <p class="eye"><b>//02.2</b>Who I am</p>
-        <h2 class="ws" aria-label="I'm done when I can say why."><span class="r">I'm done when</span><span class="r k">I can say why<i class="dt" id="d1"></i></span></h2>
-        <p class="bd" id="wy">왜 이 길인지 답할 수 있어야 끝납니다.</p>
+    <div class="trk" id="trk">
+      <svg class="lsv" aria-hidden="true"><path id="xl"/></svg>
+      <div class="sa">
+        <div class="a1"><p class="eye"><b>//02.1</b>Approach</p><p class="say">화면을 그리기 전에 먼저 <br>사람들의 이야기를 듣고, <br>어디서 멈추는지 찾습니다.</p></div>
+        <div class="mz" id="mz" role="img" aria-label="포스트잇이 붙은 벽 앞에서 이야기를 나누는 김이서"></div>
+        <p class="bd fd a2" data-q=".08">그렇게 찾은 멈춘 순간을 <br>다시 지나갈 수 있는 화면으로 잇습니다.</p>
+        <div class="tb pr1" data-q=".14" data-img="r1" data-g="5x4" role="img" aria-label="포스트잇을 붙이는 김이서"></div>
       </div>
-    </div>
-    <div class="wc" id="wc">
-      <div class="bn" id="bn"></div>
-      <div class="bc" id="bc"><span class="eye"><b>//02.3</b>When I pause</span><p><span id="s1">길이 이어지면, </span><span id="s2">이번엔 제가 멈춥니다<i class="dt" id="d2"></i></span></p></div>
+      <div class="sb">
+        <div class="b1 fd" data-q=".82"><p class="eye"><b>//02.2</b>Who I am</p><h2 class="ws" aria-label="I'm done when I can say why."><span class="r">I'm done when</span><span class="r k">I can say why.</span></h2><p class="bd">왜 이 길인지 답할 수 있어야 끝납니다.</p></div>
+        <div class="tb pr2" data-q=".95" data-img="r2" data-g="5x4" role="img" aria-label="시안을 놓고 이야기를 듣는 김이서"></div>
+        <div class="b2 fd" data-q="1.2"><p class="eye">When I pause</p><p class="say">길이 이어지면, 이번엔 제가 멈춥니다.</p></div>
+        <div class="fv" id="fv"></div>
+      </div>
+      <div class="sc3">
+        <div class="c1 fd" data-q="1.98"><p class="eye"><b>//02.3</b>Process</p><h2 class="f2" id="hw">How I work.</h2></div>
+        <div class="tb pr3" data-q="2.1" data-img="r3" data-g="5x4" role="img" aria-label="책상 위 시안을 내려다보는 김이서"></div>
+        <ol class="stp" id="stp">
+          <li><i></i><span class="n">01</span><h3>Listen first</h3><p>왜 멈췄는지 먼저 듣고,</p></li>
+          <li><i></i><span class="n">02</span><h3>Break it down</h3><p>들은 이야기를 잘게 나누고,</p></li>
+          <li><i></i><span class="n">03</span><h3>Compare options</h3><p>갈 수 있는 길을 여러 개 그려 보고,</p></li>
+          <li><i></i><span class="n">04</span><h3>Connect the path</h3><p>끊긴 곳을 다시 잇습니다.</p></li>
+        </ol>
+      </div>
+      <div class="sd">
+        <p class="say d1 fd" data-q="3.3">멈춘 순간은 기다려 주지 않습니다. <br><b>그래서 지금 잇습니다.</b></p>
+        <p class="bd d2 fd" data-q="3.36">리서치에서 찾은 멈춘 순간을 스케치로 풀고, <br>시안을 여러 개 펼쳐 비교한 다음, <br>프로토타입으로 직접 눌러 보며 확인합니다.</p>
+        <div class="tim" id="tim">
+          <button type="button" class="on"><span class="im" style="--i:url(img/about/k1.webp);--y:30%;--x:78%"></span><em><b>01</b><span>Interview</span></em></button>
+          <button type="button"><span class="im" style="--i:url(img/about/k2.webp);--x:4%"></span><em><b>02</b><span>Research</span></em></button>
+          <button type="button"><span class="im" style="--i:url(img/about/k3.webp);--x:60%"></span><em><b>03</b><span>Sketch</span></em></button>
+          <button type="button"><span class="im" style="--i:url(img/about/k4.webp);--x:22%"></span><em><b>04</b><span>Prototype</span></em></button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
-<div id="sq" aria-hidden="true"><img src="img/about/p-o3.webp" alt=""></div>
+<div id="sq" aria-hidden="true"></div>
 </main>
 
 <footer class="ft" id="contact">
@@ -337,95 +337,76 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
   t.classList.add("on");}),{threshold:.25});
 $$(".io,.h.ty").forEach(e=>io.observe(e));
 
-/* 가운데 이야기. 모든 움직임은 스크롤 위치 하나로 정해진다: 내리면 앞으로, 올리면 그대로 되돌아간다 */
-const wide=matchMedia("(min-width:861px)"),SY=$("story"),ST=$("stage"),SQ=$("sq"),SI=SQ.firstChild,fly=$("fly"),mz=$("mz"),IE=document.querySelector(".big .i");
+/* 가운데: 스크롤 하나로 화면이 옆으로, 아래로 가고, 선이 그려진다. 올리면 그대로 되돌아간다 */
+const wide=matchMedia("(min-width:861px)"),SY=$("story"),ST=$("stage"),SQ=$("sq"),fly=$("fly"),mz=$("mz"),TR=$("trk"),XL=$("xl"),IE=document.querySelector(".big .i");
 const flat=RM||innerHeight<480;document.documentElement.classList.toggle("flat",flat);
 const cl=x=>x<0?0:x>1?1:x,ez=x=>{x=cl(x);return x*x*(3-2*x);},mix=(a,b,t)=>a+(b-a)*t;
-const GRID=[...Array(24)].map((_,i)=>[i%6,i/6|0]),T1="img/about/t1.webp";
-mz.style.setProperty("--img",`url(${T1})`);
+const GRID=[...Array(24)].map((_,i)=>[i%6,i/6|0]);
+mz.style.setProperty("--img","url(img/about/t1.webp)");
 mz.innerHTML=GRID.map((g,i)=>i===K?"":`<i style="--c:${g[0]};--r:${g[1]};--g:${tone(i)}"></i>`).join("")+`<div class="tb" data-img="t1" data-g="6x4"></div>`;
-const MI=GRID.map((_,i)=>i).filter(i=>i!==K),MT=$$("i",mz),PA=mz.lastChild,PB=$("mz2");
-$$(".tb[data-img]").forEach(t=>{const[c,r]=t.dataset.g.split("x").map(Number),n=c*r;t.style.cssText+=`;--img:url(img/about/${t.dataset.img}.webp);--cs:${c};--rs:${r}`;t.innerHTML=[...Array(n)].map((_,i)=>`<i style="--c:${i%c};--r:${i/c|0};--d:${(t===PA||t===PB?Math.hypot(i%c-2,(i/c|0)-2)/3.7:i*7%n/n).toFixed(3)}"><b></b></i>`).join("");});
-const PZ=[["o5","길가에 앉아 쉬는"],["o4","골목에서 위를 올려다보는"],["o3","성 앞에 선"],["o1","창가에 앉은"],["o2","놀이공원에서 웃는"]];
-$("bn").innerHTML=PZ.map(p=>`<figure><img src="img/about/p-${p[0]}.webp" alt="${p[1]} 김이서"></figure>`).join("");
-const WA=$("wa"),WB=$("wb"),WC=$("wc"),LN=$("ln"),CT=$("ct"),RW=$$("#rows li"),FL=$$(".fl"),BF=$$("#bn figure"),HC=$$(".c",$("hw"));
+$("fv").innerHTML=[["o5","길가에 앉아 쉬는"],["o4","골목에서 위를 올려다보는"],["o3","성 앞에 선"],["o1","창가에 앉은"],["o2","놀이공원에서 웃는"]].map((p,i)=>`<div class="tb" data-q="${(1.2+i*.04).toFixed(2)}" data-img="p-${p[0]}" data-g="3x4" role="img" aria-label="${p[1]} 김이서"></div>`).join("");
+const MI=GRID.map((_,i)=>i).filter(i=>i!==K),MT=$$("i",mz),PA=mz.lastChild;
+$$(".tb[data-img]").forEach(t=>{const[c,r]=t.dataset.g.split("x").map(Number),n=c*r;t.style.cssText+=`;--img:url(img/about/${t.dataset.img}.webp);--cs:${c};--rs:${r}`;t.innerHTML=[...Array(n)].map((_,i)=>`<i style="--c:${i%c};--r:${i/c|0};--d:${(i*7%n/n).toFixed(3)}"><b></b></i>`).join("");});
+const QS=$$("[data-q]",TR).map(e=>[e,+e.dataset.q]),SP=$$("#stp li"),TB=$$("#tim button");
 
-/* 장면의 시각표. 1 = 화면 한 장만큼 스크롤 */
-let G=null,L=6;const S0=.36,R0=.52,RS=.48,HIT=R0+RS*4,PAN=HIT+.86,LAND=PAN+1.06,GROW=LAND+.42,OPEN=GROW+.62;let DROP,BAND;
+/* 시각표. 1 = 화면 한 장만큼 스크롤 */
+let G=null;const L=4.45,CX=[.3,1.35],C1=[1.62,2.55],C2=[3.02,3.85];
 function measure(){
-  const z=[WA,LN,WB,CT,WC,...FL,...BF];z.forEach(e=>e.style.transform="");RW.forEach(r=>r.style.setProperty("--o",0));
-  const V=ST.offsetHeight,W=document.documentElement.clientWidth,s=ST.getBoundingClientRect();
-  const r=e=>{const b=e.getBoundingClientRect();return{x:b.left-s.left+b.width/2,y:b.top-s.top+b.height/2,w:b.width,h:b.height};};
-  const rt=RW[0].getBoundingClientRect().top-s.top,rc=RW[0].offsetHeight;RW[0].style.setProperty("--o",1);const ro=RW[0].offsetHeight-rc;RW[0].style.setProperty("--o",0);
-  BAND=wide.matches?.55:1.15;DROP=OPEN+BAND+.1;L=DROP+.42;
-  SY.style.height=(L+1)*V+"px";const top=SY.offsetTop,m=r(mz),cw=m.w/6,ch=m.h/4;
-  $("process").style.top=.16*V+"px";$("profile").style.top=(LAND+.2)*V+"px";$("pause").style.top=(wide.matches?DROP+.24:OPEN+.12)*V+"px";
-  const m2=r(PB);G={V,W,top,rt,rc,ro,m:{l:m.x-m.w/2,t:m.y-m.h/2,cw,ch},c:[m.x-m.w/2+2.5*cw,m.y-m.h/2+2.5*ch],c2:[m2.x-m2.w/2+2.5*cw,m2.y-m2.h/2+2.5*ch],d1:r($("d1")),d2:r($("d2")),b:r(BF[2]),gut:parseFloat(getComputedStyle(WA.querySelector(".eye")).left)||0};
-  SI.style.width=G.b.w+"px";SI.style.height=G.b.h+"px";
+  TR.style.transform="";const V=ST.offsetHeight,W=document.documentElement.clientWidth,w=wide.matches,o=TR.getBoundingClientRect(),gut=parseFloat(getComputedStyle(ST).getPropertyValue("--gut"))||56;
+  const r=e=>{let x=0,y=0,n=e;while(n!==TR){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent;}return{x,y,w:e.offsetWidth,h:e.offsetHeight};};
+  ST.style.removeProperty("--mw");mz.style.margin="";ST.style.setProperty("--mw",(mz.offsetWidth/6|0)*6+"px");const mb=mz.getBoundingClientRect(),fr=v=>Math.round(v)-v;mz.style.margin=`${fr(mb.top-o.top)}px ${-fr(mb.left-o.left)}px 0 0`; /* 사진 가장자리를 픽셀에 맞춰 가는 줄이 생기지 않게 */
+  SY.style.height=(L+1)*V+"px";const top=SY.offsetTop,m=r(mz);
+  [["look",.12],["profile",1.46],["process",2.86],["practice",4.05]].forEach(a=>$(a[0]).style.top=a[1]*V+"px");
+  /* 선. 원본의 길 그대로: 휘어 내려와 옆으로, 꺾여 아래로, 점 넷을 지나 다시 아래로, 끝에서 왼쪽으로 */
+  const R=w?Math.min(40,W*.028):22,vx=W+(w?gut*.36:gut*.5),y1=(w?.625:.635)*V,sx=w?.315*W:gut,sy=(w?.43:.575)*V,ex=(w?.56:.62)*W,d=SP.map(r),yc=w?d[0].y:0,rx=2*W-(w?gut*.36:gut),yd=(w?2.32:2.1)*V;
+  const S=[`M${sx} ${sy} C${mix(sx,ex,.45)} ${sy} ${mix(sx,ex,.55)} ${y1} ${ex} ${y1}`,`L${vx-R} ${y1} Q${vx} ${y1} ${vx} ${y1+R}`,`L${vx} ${V*.8}`];
+  if(w)S.push(`L${vx} ${yc-R} Q${vx} ${yc} ${vx+R} ${yc}`,...d.map(p=>`L${p.x+4.5} ${yc}`),`L${rx-R} ${yc} Q${rx} ${yc} ${rx} ${yc+R}`,`L${rx} ${yd-R} Q${rx} ${yd} ${rx-R} ${yd}`,`L${W+gut} ${yd}`);
+  else S.push(`L${vx} ${d[0].y-8}`,...d.map(p=>`L${vx} ${p.y+20}`),`L${vx} ${d[3].y+70}`,`L${vx} ${yd-R} Q${vx} ${yd} ${vx+R} ${yd}`,`L${rx} ${yd}`);
+  let p="";const len=S.map(s=>{p+=s;XL.setAttribute("d",p);return XL.getTotalLength();}),T=len[len.length-1];XL.style.strokeDasharray=T+" "+T;
+  const t=[.26,1.27,1.62,2.3,2.42,2.56,2.7,2.84,3.02,3.6,4];
+  G={V,W,top,gut,T,len,K:[[-.14,0],...t.map((q,i)=>[q,len[i]])],m:{l:m.x,t:m.y,cw:m.w/6,ch:m.h/4},cy:w?[1.25,2.14]:[1.26,2.02],s:w?16:12,p0:[sx,sy]};
 }
-const seen=(e,o,y=0)=>{e.style.opacity=o.toFixed(3);e.style.translate=y?`0 ${y.toFixed(1)}px`:"";};
 function draw(y){
-  const{V,W,m,b}=G,q=(y-G.top)/V,seg=(a,c)=>cl((q-a)/(c-a)),h=y/G.top,sT=ST.getBoundingClientRect().top;
-  /* 1 첫 화면을 떠나면 회색 조각들이 사진 쪽으로 날아가다가, 가까워지면 한 번에 맞춰진다. 핑크 네모도 제 칸에 같이 앉는다 */
-  const f=fly.getBoundingClientRect(),u=f.width/13,sn=ez(SN);
-  fly.classList.toggle("gone",y>4);
+  const{V,W,m}=G,q=(y-G.top)/V,seg=(a,c)=>cl((q-a)/(c-a)),h=y/G.top,sT=ST.getBoundingClientRect().top;
+  /* 첫 화면의 회색 조각들이 날아와 선 위의 사진으로 맞춰진다 */
+  const f=fly.getBoundingClientRect(),u=f.width/13,sn=ez(SN);fly.classList.toggle("gone",y>4);
   MI.forEach((i,n)=>{const t=MT[n],g=GRID[i],e0=ez(((h-.04)-(i*7%24)/24*.16)/1.08),e=mix(e0,1,sn),k=mix(ez((e0-.35)/.65),1,sn),dx=f.left+FLY[i][0]*u-(m.l+g[0]*m.cw),dy=f.top+FLY[i][1]*u-(sT+m.t+g[1]*m.ch),s0=u*.86/m.cw;
     t.style.transform=e<1?`translate(${(dx*(1-e)).toFixed(1)}px,${(dy*(1-e)).toFixed(1)}px) scale(${mix(s0,1,k).toFixed(3)})`:"";t.style.opacity=y>4&&SN<1?mix(.35+FLY[i][0]/13*.6,1,k).toFixed(2):0;t.style.setProperty("--v",(1-k).toFixed(2));});
-  PA.style.visibility=SN<1?"hidden":"visible";PA.classList.toggle("on",q<S0+.1);PB.classList.toggle("on",q>HIT+.19);
-  const n=Math.round(cl((h-.55)/.4)*HC.length);HC.forEach((c,i)=>{c.classList.toggle("on",i<n);c.classList.toggle("cur",i===n-1&&n<HC.length);});
-  const go1=ez(seg(S0,S0+.14));seen(WA.firstElementChild,ez((h-.5)/.4)*(1-go1),-28*go1);seen($("hw"),1-go1,-28*go1);
-  /* 2 멈춘 사람 → 네 단계 */
-  const lo=ez((h-.55)/.35)*(1-seg(S0,S0+.12));seen(LN.lastChild,lo);
-  const ri=RW.map((_,i)=>ez(seg(R0+RS*i,R0+RS*i+.2))),op=ri.map((v,i)=>v-(ri[i+1]||0)),hs=op.map(o=>G.rc+o*G.ro);
-  let acc=G.rt;const cy=hs.map(v=>{const c=wide.matches?acc+v/2:acc+G.rc/2;acc+=v;return c;});
-  const end=ez(seg(HIT,HIT+.18));RW.forEach((r,i)=>{const s=r.style,l=ez(seg(S0+.09+i*.03,S0+.26+i*.03))*(1-end);s.setProperty("--o",op[i].toFixed(4));s.setProperty("--l",l.toFixed(3));s.opacity=l.toFixed(3);r.children[3].classList.toggle("on",op[i]>.25&&end<.9);});
-  /* 3 네모가 빈칸에 맞는 순간 이어진다 */
-  const hit=seg(HIT+.36,HIT+.46);const sp=$("st").children;seen($("st"),ez(seg(HIT+.16,HIT+.28)));sp[0].style.color=hit?"#4f4f55":"";sp[1].style.color=sp[2].style.color=hit>0?`rgba(242,242,242,${(.35+.65*hit).toFixed(2)})`:"";
-  /* 4 화면이 옆으로 간다. 가까운 사진은 빠르게, 먼 사진은 느리게 */
-  const p=ez(seg(PAN,PAN+1)),pin=q>=0;WA.style.transform=p?`translateX(${(-p*1.08*W).toFixed(1)}px)`:"";WA.style.visibility=p<1?"visible":"hidden";
-  const z=ez(seg(GROW,GROW+.5));WB.style.visibility=p>0&&z<1?"visible":"hidden";
-  FL.forEach(e=>{e.style.transform=`translateX(${((1-p)*e.dataset.k*W).toFixed(1)}px)`;e.firstChild.classList.toggle("on",q>PAN+.3);});
-  CT.style.transform=`translateX(${((1-p)*W).toFixed(1)}px)`;seen($("wy"),ez(seg(LAND-.02,LAND+.16)),(1-ez(seg(LAND-.02,LAND+.16)))*18);
-  WB.style.transformOrigin=`${G.d1.x}px ${G.d1.y}px`;WB.style.transform=z?`scale(${(1+z*2.4).toFixed(4)})`:"";WB.style.opacity=(1-ez(z/.62)).toFixed(3);
-  /* 5 마침표가 창이 되고, 사진이 옆으로 펼쳐진다 */
-  const w1=ez(seg(GROW,OPEN)),sd=ez(seg(OPEN,OPEN+(wide.matches?BAND:.35))),ro=wide.matches?0:ez(seg(OPEN+.25,OPEN+BAND));WC.style.visibility=q>GROW+.2?"visible":"hidden";
-  const st=b.w+12,sh=wide.matches?0:ro*(4*st+b.w-W+(W-b.w)/2+18);
-  BF.forEach((e,i)=>{const o=wide.matches?i-2:(i+3)%5;e.style.transform=`translateX(${(o*st*sd-sh).toFixed(1)}px)`;e.style.zIndex=o?0:1;e.style.visibility=q>=OPEN?"inherit":"hidden";});
-  seen($("bc").firstChild,ez(seg(OPEN-.2,OPEN)));seen($("s1"),ez(seg(OPEN-.22,OPEN)));seen($("s2"),ez(seg(OPEN+.2,OPEN+.45)));
-
-  /* 핑크 네모의 길 */
-  let x,yy,s,rot=0,im=0,vis=y>4,H=0;const[c0,c1]=G.c2,rs=wide.matches?18:11,rx=G.gut+(wide.matches?40:6);
-  if(q<HIT){const e=mix(ez((h-.08)/1.08),1,sn),wob=h<.1?Math.sin(h*250)*5*(1-h/.1):0,e2=ez(seg(S0,R0+.06));let t=cy[0],r=0;for(let i=1;i<4;i++){t=mix(t,cy[i],ri[i]);r+=ri[i];}
-    x=mix(mix(f.left+(FLY[K][0]+.43)*u,G.c[0],e)+wob,rx,e2);yy=mix(mix(f.top+(FLY[K][1]+.43)*u,sT+G.c[1],e),t,e2);s=mix(mix(u*.86,m.cw+1,e),rs,ez(e2*1.5));rot=90*e2+90*r;}
-  else if(q<PAN){const e=ez(seg(HIT+.02,HIT+.3));x=mix(rx,c0,e);yy=mix(cy[3],c1,e)-Math.sin(e*Math.PI)*V*.05;s=mix(rs,m.cw+1,ez((e-.4)/.6));rot=360+180*e;if(!wide.matches)yy=mix(cy[3],c1,e);
-    const o=ez(seg(HIT+.56,PAN));s=mix(s,24,o);}
-  else if(q<GROW){const e=ez(seg(PAN,PAN+.55)),d=seg(PAN+.8,LAND),Y=V*(wide.matches?.2:.36);x=mix(c0,G.d1.x,e)+(1-p)*W*ez(d*3);
-    const B=t=>t<.55?(t/.55)**2:1-(1-((t-.775)/.225)**2)*.16;yy=mix(mix(c1,Y,e)+Math.sin(cl(e*1.5)*Math.PI)*V*(wide.matches?.15:.1),G.d1.y,d<1?B(d):1);s=mix(24,G.d1.w,ez(d/.55));rot=540+360*ez(seg(PAN,LAND-.1));}
-  else if(q<OPEN){const t=w1;x=mix(G.d1.x,b.x,ez(t*1.1));yy=mix(G.d1.y,b.y,t);s=mix(G.d1.w,b.w,t);H=mix(G.d1.w,b.h,t);im=ez(seg(GROW+.22,OPEN-.08));}
-  else if(q<DROP){vis=false;x=yy=s=0;}
-  else{const e=seg(DROP,DROP+.22),bt=b.y+b.h/2;x=mix(b.x,G.d2.x,ez(e));yy=mix(bt-9,G.d2.y,e*e*(3-2*e));s=mix(18,G.d2.w,e)*ez(seg(DROP-.001,DROP+.05));rot=180*ez(e);
+  PA.style.visibility=SN<1?"hidden":"visible";PA.classList.toggle("on",SN>0);
+  /* 화면: 옆으로 한 장, 아래로 두 번 */
+  const cx=ez(seg(...CX))*W,cy=mix(ez(seg(...C1))*G.cy[0],G.cy[1],ez(seg(...C2)))*V;TR.style.transform=`translate3d(${(-cx).toFixed(1)}px,${(-cy).toFixed(1)}px,0)`;
+  /* 선 끝 */
+  let l=0;const A=G.K;if(q>=A[A.length-1][0])l=G.T;else for(let i=1;i<A.length;i++)if(q<A[i][0]){l=q<A[0][0]?0:mix(A[i-1][1],A[i][1],(q-A[i-1][0])/(A[i][0]-A[i-1][0]));break;}
+  XL.style.strokeDashoffset=(G.T-l).toFixed(1);XL.style.visibility=l>0?"visible":"hidden";
+  QS.forEach(([e,a])=>e.classList.toggle("on",q>a));SP.forEach((e,i)=>e.classList.toggle("on",l>G.len[4+i]-6));
+  RUN(q>3.3&&q<L+.7);
+  /* 핑크 네모: 첫 화면에서 와서 선을 끌고 가다가, 끝에서 메일의 i로 */
+  let x,yy,s,rot=0,vis=y>4;
+  if(q<A[0][0]){const e=ez((h-.06)/(1+A[0][0]*V/G.top-.06)),wob=h<.1?Math.sin(h*250)*5*(1-h/.1):0;x=mix(f.left+(FLY[K][0]+.43)*u,G.p0[0],wide.matches?e:e**4)+wob;yy=mix(f.top+(FLY[K][1]+.43)*u,sT+G.p0[1],e);s=mix(u*.86,G.s,e);rot=180*e;}
+  else{const p=XL.getPointAtLength(l);x=p.x-cx;yy=p.y-cy+sT;s=G.s;
     if(q>L){const i=IE.getBoundingClientRect(),fs=parseFloat(getComputedStyle(IE).fontSize),max=document.documentElement.scrollHeight-innerHeight,end=G.top+L*V,g=cl((y-end)/((max-end)*.86)),k=ez(g);
-      x=mix(x,i.left+i.width/2+fs*.02,k);yy=mix(yy+sT,i.top+fs*IY,k);s=mix(s,Math.max(4,fs*.062),ez((g-.45)/.55))+Math.sin(k*Math.PI)*18;rot=180+360*k;vis=g<1;}
+      x=mix(x,i.left+i.width/2+fs*.02,wide.matches?k:ez((g-.55)/.45))-Math.sin(k*Math.PI)*(wide.matches?G.gut*.62:0);yy=mix(yy,i.top+fs*IY,k);s=mix(s,Math.max(4,fs*.062),ez((g-.45)/.55));rot=360*k;vis=g<1;}
   }
   const got=y>=G.top+L*V&&!vis;if(got!==G.got){G.got=got;IE.textContent=got?"i":"\u0131";IE.classList.toggle("wait",!got);IE.classList.toggle("land",got);}
-  SQ.style.visibility=vis?"visible":"hidden";if(!vis)return;H=H||s;
-  SQ.style.width=s.toFixed(2)+"px";SQ.style.height=H.toFixed(2)+"px";SQ.style.transform=`translate(${(x-s/2).toFixed(2)}px,${(yy-H/2).toFixed(2)}px) rotate(${(rot%360).toFixed(2)}deg)`;
-  SQ.style.boxShadow=im?"none":`0 0 ${(Math.min(s*.5,16)+hit*(1-ez(seg(HIT+.54,PAN)))*40).toFixed(1)}px rgba(240,105,159,.5)`;
-  SI.style.opacity=im.toFixed(3);SI.style.left=((s-b.w)/2).toFixed(2)+"px";SI.style.top=((H-b.h)/2).toFixed(2)+"px";
+  SQ.style.visibility=vis?"visible":"hidden";if(!vis)return;
+  SQ.style.width=SQ.style.height=s.toFixed(2)+"px";SQ.style.transform=`translate(${(x-s/2).toFixed(2)}px,${(yy-s/2).toFixed(2)}px) rotate(${(rot%360).toFixed(2)}deg)`;SQ.style.boxShadow=`0 0 ${Math.min(s*.7,16).toFixed(1)}px rgba(240,105,159,.5)`;
 }
+/* 사진 넷: 2.6초마다 다음 사진이 넓어진다. 누르면 그 사진에서 잠시 쉰다 */
+let tab=0,tmr=0,run=false;const TAB=i=>{tab=i;TB.forEach((b,j)=>{b.classList.toggle("on",j===i);b.setAttribute("aria-pressed",j===i);});},NXT=ms=>{clearTimeout(tmr);tmr=setTimeout(()=>{TAB((tab+1)%4);NXT(2600);},ms);};
+const RUN=v=>{if(v===run)return;run=v;if(v)NXT(2600);else clearTimeout(tmr);};TB.forEach((b,i)=>b.addEventListener("click",()=>{TAB(i);if(!flat)NXT(6000);}));
 const IY=.2;
-/* 휠이 툭툭 끊겨도 네모는 부드럽게 따라온다. 스크롤 자체는 건드리지 않는다 */
+/* 휠이 툭툭 끊겨도 부드럽게 따라온다. 스크롤 자체는 건드리지 않는다 */
 let ys=null,on=false,SN=0,tm=0;const SNAP=.74,near=()=>G&&ys>=G.top*SNAP?1:0;
 function go(){if(flat)return;if(!G)measure();if(ys===null||window.INSTANT){ys=scrollY;SN=near();draw(ys);return;}if(!on){on=true;tm=performance.now();requestAnimationFrame(step);}}
-function step(now){const d=scrollY-ys,dt=Math.min(50,Math.max(0,now-tm));tm=now;ys=Math.abs(d)<.4||Math.abs(d)>innerHeight*2.5?scrollY:ys+d*.24;
+function step(now){const d=scrollY-ys,dt=Math.min(50,Math.max(0,now-tm));tm=now;ys=Math.abs(d)<.4||Math.abs(d)>innerHeight*2.5?scrollY:ys+d*.2;
   const t=near();SN=ys>G.top*1.2||ys<4?t:t?Math.min(1,SN+dt/460):Math.max(0,SN-dt/380);draw(ys);if(ys!==scrollY||SN!==t)requestAnimationFrame(step);else on=false;}
 let lw=0,lv=0;const fit=()=>{const w=document.documentElement.clientWidth,v=ST.offsetHeight;if(flat||(w===lw&&v===lv))return;lw=w;lv=v;G=null;ys=null;go();};
 addEventListener("resize",fit);const again=()=>{lw=0;fit();if(location.hash&&!again.d&&!flat){again.d=1;const t=$(location.hash.slice(1));if(t)t.scrollIntoView();}};
 if(document.fonts)document.fonts.ready.then(again);addEventListener("load",again);
-if(flat){const p=$("process");["process","profile","pause"].forEach((k,i)=>{$(k).id=k+"-m";[WA,WB,WC][i].id=k;});$$(".c",$("hw")).forEach(c=>c.classList.add("on"));}
+if(flat){[["look",".sa"],["profile",".sb"],["process",".sc3"],["practice",".sd"]].forEach(a=>{$(a[0]).id=a[0]+"-m";TR.querySelector(a[1]).id=a[0];});$$(".tb",TR).forEach(t=>t.classList.add("on"));}
 
 /* 눈금 */
-const TK=[["intro","Intro"],["process","How I work"],["profile","Who I am"],["pause","Pause"],["contact","Contact"]];
+const TK=[["intro","Intro"],["look","Approach"],["profile","Who I am"],["process","How I work"],["practice","In practice"],["contact","Contact"]];
 $("tk").innerHTML=TK.map(t=>`<a href="#${t[0]}" aria-label="${t[1]}"></a>`).join("");
 
 /* 헤더 · 메뉴 */
@@ -438,7 +419,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");i
 function scr(){
   mh.classList.toggle("s",scrollY>120);const mid=innerHeight/2;
   go();
-  let t=0;TK.forEach((k,i)=>{if($(k[0]).getBoundingClientRect().top<(i&&i<4?mid*.7:mid))t=i;});if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)t=TK.length-1;[...$("tk").children].forEach((e,i)=>e.classList.toggle("on",i===t));
+  let t=0;TK.forEach((k,i)=>{if($(k[0]).getBoundingClientRect().top<(i&&i<5?mid*.7:mid))t=i;});if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)t=TK.length-1;[...$("tk").children].forEach((e,i)=>e.classList.toggle("on",i===t));
 }
 addEventListener("scroll",scr,{passive:true});addEventListener("resize",scr);scr();intro();
 }
