@@ -31,7 +31,7 @@ html body .nv-host .nv-n { transition: color .3s ease; }
 html body .nv-host .nv-s { display: flex; align-items: center; gap: 14px; color: #f0699f; }
 html body .nv-host .nv-s b { font-weight: 400; color: inherit; }
 html body .nv-host .nv-s svg { width: 9px; height: 9px; overflow: visible; fill: none; stroke: #77777e; stroke-width: 1.1; transition: transform .45s var(--e), stroke .3s ease; }
-html body .nv-host .nv-w { display: block; margin-left: -.045em; font: 100 var(--f)/1 "Inter", sans-serif; letter-spacing: -.045em; text-transform: uppercase; white-space: nowrap; transition: transform .45s var(--e); }
+html body .nv-host .nv-w { display: block; margin-left: -.045em; font: 100 var(--f)/.76 "Inter", sans-serif; letter-spacing: -.045em; text-transform: uppercase; white-space: nowrap; transition: transform .45s var(--e); }
 /* 마우스를 올리거나 지금 페이지면: 글자와 화살표가 살짝 움직이고 숫자가 분홍. 박스 줄은 없음 */
 html body .nv-host .nv-row > .nv-a:hover .nv-w, html body .nv-host .nv-row > .nv-a:focus-visible .nv-w, html body .nv-host .nv-cur > .nv-a .nv-w, html body .nv-host .nv-on .nv-work > .nv-a .nv-w { transform: translateX(12px); }
 html body .nv-host .nv-row > .nv-a:hover .nv-n, html body .nv-host .nv-cur > .nv-a .nv-n, html body .nv-host .nv-on .nv-work > .nv-a .nv-n { color: #f0699f; }
