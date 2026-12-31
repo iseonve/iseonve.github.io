@@ -438,12 +438,12 @@ addEventListener("pointerdown",()=>c.classList.add("dn"));addEventListener("poin
 .cs,.hcard,.cs-hero .hcard.hcard{background:#030304}
 .folder{background:#030304}
 .cs-hero.cs-hero{background:#1A1A1D;border-radius:0 0 40px 40px}
-.cs-hero .hcard.hcard{--H:clamp(520px,calc(100svh - 270px),860px);height:var(--H)!important}
+.cs-hero .hcard.hcard{--H:clamp(520px,calc(100svh - 270px),860px);--top:clamp(134px,17svh,160px);height:var(--H)!important}
 .cs-hero .hcard.hcard::before{inset:0;background:radial-gradient(60% 90% at 74% 60%,rgba(46,92,170,.34),rgba(46,92,170,0) 100%)}
-.cs-hero .hcard .hin.hin.hin{padding:104px 0 28px!important}
+.cs-hero .hcard .hin.hin.hin{padding:var(--top) 0 28px!important}
 .cs-hero .hh.hh{font-weight:600;font-size:clamp(38px,min(5.1vw,8.2svh),72px)}
 .cs-hero .hcard .hstatus.hstatus{position:static;translate:none;margin-top:clamp(20px,3.4svh,34px);background:#1A1A1D}
-.cs .hwin{position:absolute;z-index:2;left:calc(50% - 72px);right:56px;top:118px;border-radius:22px 22px 0 0;box-shadow:0 0 0 1px #2B2B2F,0 30px 80px -20px rgba(0,0,0,.7)}
+.cs .hwin{position:absolute;z-index:2;left:calc(50% - 72px);right:max(32px,calc(50% - 600px));top:var(--top);border-radius:22px 22px 0 0;box-shadow:0 0 0 1px #2B2B2F,0 30px 80px -20px rgba(0,0,0,.7)}
 .hwin img{filter:brightness(.95)}
 .cs-hero .facts.facts{padding:40px 0}
 .pin.lp{background:#0D121B}
@@ -476,11 +476,13 @@ addEventListener("pointerdown",()=>c.classList.add("dn"));addEventListener("poin
 .cap{color:#9D9DA4}.rsleg ol b{font-size:16px!important}.rsleg ol span{font-size:15px!important}
 .sbx+.sbx{margin-top:140px}
 @media (max-width:1000px){
- .cs-hero .hcard.hcard{--H:auto;height:auto!important;display:block}
+ .cs-hero .hcard.hcard{--H:auto;height:auto!important;display:flex;flex-direction:column}
  .cs-hero .hcard .hin.hin.hin{width:calc(100% - 48px);padding:118px 0 0!important}
- .cs .hwin{position:relative;left:auto;right:auto;top:auto;margin:44px 24px 0!important;height:52vw}
+ .cs .hwin{order:2;flex:none;position:relative;left:auto;right:auto;top:auto;margin:44px 24px 0!important;height:52vw}
+ .cs-hero .hcard .hin.hin.hin{order:1;margin:0 auto}
 }
 @media (max-width:760px){
+ .cs.prm .dwrap{padding:0}.cs.prm{padding-left:16px;padding-right:16px}
  .cs-hero .hcard.hcard::before{background:radial-gradient(90% 40% at 50% 80%,rgba(46,92,170,.34),rgba(46,92,170,0) 100%)}
  .cs-hero .hcard .hin.hin.hin{width:calc(100% - 32px);padding:108px 0 0!important}
  .cs .hwin{margin:40px 16px 0!important;height:min(96vw,440px)}
