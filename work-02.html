@@ -198,7 +198,7 @@
 <section class="ch cs s2" id="overview" data-step="overview">
 <div class="cs-hero">
 <div class="hcard obj">
-<img class="hbg" src="./img/sense/hero-subway-v4-r.webp" alt="" decoding="async"><span class="hshade" aria-hidden="true"></span>
+<picture><source media="(max-width:860px)" srcset="./img/sense/hero-subway-v4-r.webp"><img class="hbg" src="./img/sense/hero-wide.webp" width="3468" height="1230" alt="" decoding="async"></picture><span class="hshade" aria-hidden="true"></span>
 <div class="hin">
 <span class="hpill">웨어러블 연동 이동 지원 서비스 · UX 리서치 프로젝트</span>
 <h1 class="hh"><span class="ln"><span style="--d:1s">벗어날 수 없다면,</span></span><span class="ln"><span style="--d:1.15s"><em class="p">자극</em>을 낮춥니다.</span></span></h1>
@@ -3509,11 +3509,12 @@ html body .fcs.fcs img.wimg{width:46%!important;padding-top:0!important;margin:a
 @media (max-width:900px){html body .fcs.fcs img.wimg{margin:8px auto 40px!important}}
 </style>
 <style id="hero-fit">
-/* 첫 화면: 사람은 작게, 헤더 선 아래에서 시작, 소매가 제목에서 50px 떨어진 곳에. 오른쪽 끝은 어둠으로 이어진다 */
+/* 첫 화면: 넓게 이어 만든 사진 한 장으로 끝까지 채움(가림막 없음). --ph = 원래 사진 높이 */
 @media (min-width:861px){
-.cs-hero .hcard.hcard{--fs:clamp(40px,min(5.4vw,8.5svh),56px);--ph:calc(var(--H)*.86);--pl:calc(max(32px,50vw - 600px) + var(--fs)*7.35 + 50px - var(--ph)*.798)}
-.cs-hero .hcard .hbg.hbg.hbg{right:auto;left:min(var(--pl) + 30px,max(var(--pl),100vw - var(--ph)*1.7778 - 110px));top:max(104px,var(--H) - var(--ph));
--webkit-mask-image:linear-gradient(90deg,transparent,#000 34%,#000 80%,transparent 99%),linear-gradient(180deg,transparent,#000 16%);mask-image:linear-gradient(90deg,transparent,#000 34%,#000 80%,transparent 99%),linear-gradient(180deg,transparent,#000 16%)}
+.cs-hero .hcard.hcard{--fs:clamp(40px,min(5.4vw,8.5svh),56px);--tr:calc(max(32px,50vw - 600px) + var(--fs)*7.35);--ph:max(var(--H)*.86,(50vw + 108px)/2.26,(50vw - 108px)/1.745)}
+.cs-hero .hcard .hbg.hbg.hbg{inset:auto;right:auto;bottom:auto;width:auto;max-width:none;object-fit:fill;aspect-ratio:3468/1230;height:calc(var(--ph)*1.42361);left:calc(var(--tr) + 80px - var(--ph)*.798 - var(--ph)*0.94676);top:calc(min(118px + var(--ph)*.072,var(--ph)*.291) - var(--ph)*0.29282);-webkit-mask-image:none;mask-image:none}
+.cs-hero .hcard .hshade.hshade.hshade{background:linear-gradient(90deg,rgba(3,3,4,.66) 0%,rgba(3,3,4,.42) 30%,rgba(3,3,4,0) 50%),linear-gradient(180deg,rgba(3,3,4,.6) 0,rgba(3,3,4,.25) 104px,rgba(3,3,4,0) 190px)}
+.cs-hero .hcard .hstatus.hstatus{left:36%}
 }
 @media (max-width:860px){.cs-hero .hcard.hcard{--w:min(142vw,900px);--H:calc(460px + min(70vw,440px))}}
 </style>

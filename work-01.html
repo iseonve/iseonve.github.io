@@ -146,7 +146,7 @@
 <section class="ch cs" id="overview" data-step="overview">
 <div class="cs-hero">
 <div class="hcard">
-<img class="hbg" src="img/cs01/hero-bg.webp?v=b9127920" alt="" decoding="async">
+<picture><source media="(max-width:860px)" srcset="img/cs01/hero-bg.webp?v=b9127920"><img class="hbg" src="img/cs01/hero-wide.webp?v=a68c17f5" width="3800" height="1244" alt="" decoding="async"></picture>
 <div class="hin">
 <span class="hpill">ChatGPT 기능 제안 · UX/UI 콘셉트 프로젝트</span>
 <h1 class="hh"><span class="ln"><span style="--d:1s">AI 속 내 <em>개인정보,</em></span></span><span class="ln"><span style="--d:1.15s"><em>내가</em> 컨트롤합니다.</span></span></h1>
@@ -1246,12 +1246,12 @@ html body #define .afrow2 .bwide{background:#F6F6F4!important}
 #discover .dchips i{background:#26262A;color:#DEDEE2}
 </style>
 <style id="hero-fit">
-/* 첫 화면: 폰 전체가 헤더 선 아래에 오고, 제목 가까이로. 사진 오른쪽 끝은 어둠으로 이어진다 */
+/* 첫 화면: 넓게 이어 만든 사진 한 장으로 끝까지 채움(가림막 없음). --ph = 원래 사진 높이 */
 @media (min-width:861px){
-.cs-hero .hcard.hcard{--fs:clamp(40px,min(5.4vw,8.5svh),56px);--ph:calc(var(--H)*1.12);--pl:calc(max(32px,50vw - 600px) + var(--fs)*7.35 + 50px - var(--ph)*1.0074)}
-.cs-hero .hcard .hbg.hbg.hbg{right:auto;left:min(var(--pl) + 60px,max(var(--pl),100vw - var(--ph)*1.9447 - 110px));top:calc(128px - var(--ph)*.105);
--webkit-mask-image:linear-gradient(90deg,transparent,#000 26%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 9%);mask-image:linear-gradient(90deg,transparent,#000 26%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 9%)}
-.cs-hero .hcard .hstatus.hstatus{left:42%}
+.cs-hero .hcard.hcard{--fs:clamp(40px,min(5.4vw,8.5svh),56px);--tr:calc(max(32px,50vw - 600px) + var(--fs)*7.35);--ph:max(var(--H)*.92,560px,(50vw - 124px)/1.468)}
+.cs-hero .hcard .hbg.hbg.hbg{inset:auto;right:auto;bottom:auto;width:auto;max-width:none;object-fit:fill;aspect-ratio:3800/1244;height:calc(var(--ph)*1.10284);left:calc(var(--tr) + 64px - var(--ph)*.936 - var(--ph)*0.53191);top:calc(min(126px - var(--ph)*.108,var(--ph)*.104) - var(--ph)*0.10461);-webkit-mask-image:none;mask-image:none}
+.cs-hero .hcard .hshade.hshade.hshade{background:linear-gradient(90deg,rgba(3,3,4,.66) 0%,rgba(3,3,4,.42) 30%,rgba(3,3,4,0) 50%),linear-gradient(180deg,rgba(3,3,4,.6) 0,rgba(3,3,4,.25) 104px,rgba(3,3,4,0) 190px)}
+.cs-hero .hcard .hstatus.hstatus{left:36%}
 }
 </style>
 <style id="lb">
