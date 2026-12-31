@@ -1,4 +1,4 @@
-<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>view</title><style>body{margin:0;background:#555;display:flex;gap:10px;align-items:flex-start}iframe{border:0;flex:none;transform-origin:0 0}</style><script>
-const q=new URLSearchParams(location.search),W=+q.get("w")||390,H=+q.get("h")||844,Z=+q.get("z")||1,D=+q.get("y")||0;
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>view</title><style>body{margin:0;background:#555;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}iframe{border:0;flex:none;transform-origin:0 0}</style><script>
+addEventListener("DOMContentLoaded",()=>{const q=new URLSearchParams(location.search),W=+q.get("w")||390,H=+q.get("h")||844,Z=+q.get("z")||1,D=+q.get("y")||0;
 q.get("p").split(",").forEach(p=>{const d=document.createElement("div");d.style.cssText=`width:${W*Z}px;height:${H*Z}px;overflow:hidden;flex:none`;const f=document.createElement("iframe");f.width=W;f.height=H;f.style.transform=`scale(${Z})`;f.src=p;f.onload=()=>setTimeout(()=>{const w=f.contentWindow;if(D)w.scrollBy({top:D,behavior:"instant"});},1500);d.append(f);document.body.append(d);});
-</script>
+});</script>
