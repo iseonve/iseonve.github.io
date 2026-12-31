@@ -1200,7 +1200,7 @@ addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;const lb=e.target.c
 if(fine){document.documentElement.classList.add("custom");mc.classList.add("on");}
 const links=[...document.querySelectorAll(".toc a")];const toc=document.querySelector(".toc");
 const secs=[...document.querySelectorAll(".ch")];
-function mark(){toc.classList.toggle("show",scrollY>innerHeight*.5);let ci=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)ci=i;});
+function mark(){{const e=document.querySelector(".end");toc.classList.toggle("show",scrollY>innerHeight*.5&&(!e||e.getBoundingClientRect().top>innerHeight*.5+toc.offsetHeight*.5+24));}let ci=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)ci=i;});
 links.forEach((a,i)=>a.classList.toggle("on",i===ci));
 const a=links[ci],cy=a.offsetTop+a.offsetHeight/2,r=secs[ci].getBoundingClientRect(),pr=Math.max(0,Math.min(1,(innerHeight*.35-r.top)/r.height));
 const ny=ci<links.length-1?links[ci+1].offsetTop+links[ci+1].offsetHeight/2:cy,rail=toc.querySelector(".rail"),r0=rail.offsetTop,rh=rail.offsetHeight;
@@ -3286,6 +3286,7 @@ html body .hdr.hs .hnow,html body .hdr.hs.lt .hnow{color:#9D9DA4!important}html 
 /* 1200 선에 맞추기: 배경이 검정이 되어 안쪽 여백만 남던 곳 */
 .s2 .rv3.rv3{padding:0!important;background:none!important;border-radius:0}
 html body #spec .hq.hq{padding:0!important;background:none!important;border-radius:0}
+.cs.dfq .dwrap.dwrap,.dvS .skhead.skhead,#develop .skhead.skhead{box-sizing:border-box;max-width:1264px}
 /* 첫 화면: 높이를 먼저 정하고(창 높이보다 270 낮게, 최대 860) 사진은 그 높이에 맞춰 통째로 넣는다. 아래에 다음 내용이 조금 보인다 */
 .cs-hero.cs-hero{background:#030304}
 .cs-hero .hcard.hcard{--H:clamp(500px,calc(100svh - 270px),860px);--ph:min(calc(var(--H)*1.12),58vw);height:var(--H)!important;background:#030304}
