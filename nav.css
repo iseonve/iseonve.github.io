@@ -4,7 +4,7 @@
    --r 큰 줄 높이 · --f 큰 글자 · --s 프로젝트 한 줄 · --c 숫자 칸 너비 */
 html body .nv-host { --u: 1vh; --c: clamp(50px, 8vw, 118px); --r: clamp(76px, calc(16.4 * var(--u)), 190px); --s: clamp(48px, calc(6.2 * var(--u)), 62px); --e: cubic-bezier(.2, .7, .2, 1);
   padding: 0 !important; display: block !important; overflow-x: hidden !important; overflow-y: auto !important;
-  background: radial-gradient(620px circle at 84% 18%, rgba(240, 105, 159, .045), transparent 70%), rgba(3, 3, 4, .955) !important; }
+  background: radial-gradient(620px circle at 84% 18%, rgba(240, 105, 159, .045), transparent 70%), rgba(3, 3, 4, .975) !important; }
 @supports (height: 1svh) { html body .nv-host { --u: 1svh; } }
 html body .nv-host > :not(.nv) { display: none !important; }
 html body .nv-host .nv { --f: min(9.2vw, calc(var(--r) * .9), 158px); box-sizing: border-box; width: min(1120px, 90vw); min-height: 100%; margin: 0 auto; padding: 76px 0 44px; display: flex; flex-direction: column; justify-content: center; color: #F2F2F2; }

@@ -49,6 +49,14 @@
       nv.classList.toggle('nv-in', on);
       if (on) box.scrollTop = 0; else setTimeout(function () { if (!nv.classList.contains('nv-in')) { pinned = false; set(false); } }, 450);
     }
+    // 키보드: 메뉴가 열려 있으면 Tab이 닫기 버튼과 메뉴 안에서만 돌게 (뒤 페이지로 빠지지 않게)
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab' || !nv.classList.contains('nv-in')) return;
+      var list = [].slice.call(nv.querySelectorAll('.nv-a, .nv-sub a')).filter(function (x) { return open || !x.closest('.nv-sub'); });
+      var mb = document.getElementById('ix-mb') || document.getElementById('mb'); if (mb) list.unshift(mb);
+      var k = list.indexOf(document.activeElement);
+      e.preventDefault(); list[(k + (e.shiftKey ? -1 : 1) + list.length) % list.length].focus();
+    }, true);
     var mo = new MutationObserver(sync), o = { attributes: true, attributeFilter: ['class'] };
     mo.observe(box, o); mo.observe(document.body, o); sync();
   }
