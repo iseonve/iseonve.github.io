@@ -614,7 +614,7 @@ html body .hdr.hs .hnow b,html body .hdr.hs.lt .hnow b{color:#F2F2F2!important}
 <style id="dark-ink">section:not(.dk) :is(.iphone,.safari,.kw-rows .kc,.xs,.mo){color:#000}section:is(.ximp,.xcat,.xben) p{color:#9D9DA4}</style><link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet"><style>html{color-scheme:dark}</style>
 <style id="ix-header">
 /* 공통 헤더. 메인(index.html)의 ix-header-css, ix-hline, 로고 규칙을 그대로 옮긴 것. 새로 그린 값 없음.
-   글꼴은 <head>에 이 한 줄이 있어야 함:
+   글꼴은 <head><meta name="robots" content="noindex">에 이 한 줄이 있어야 함:
    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet"> */
   :root { --ix-pink: #f0699f; --ix-thin: 'Inter', 'Pretendard Variable', Pretendard, sans-serif; --ix-mono: 'JetBrains Mono', ui-monospace, monospace; }
   #ix-hd, #ix-hd *, #ix-menu, #ix-menu * { box-sizing: border-box; }
@@ -690,7 +690,8 @@ html body .hdr.hs .hnow b,html body .hdr.hs.lt .hnow b{color:#F2F2F2!important}
 </style>
 <link rel="stylesheet" href="nav.css?v=21">
 <link rel="stylesheet" href="cursor.css?v=1">
-<style id="toc-room">@media (max-width:1379px){.toc{display:none!important}}</style></head>
+<style id="toc-room">@media (max-width:1379px){.toc{display:none!important}}</style><link rel="stylesheet" href="next.css?v=abf9f5c6">
+</head>
 <body>
 <header id="ix-hd" class="ix-photo ix-red"><div class="brand"><a class="logo" href="index.html" aria-label="iseo Kim, home"><b>i</b>seo Kim</a><span class="ix-role">Project 03<i>/</i>Lotte Web</span></div><div class="ix-hr"><span class="ix-place">Seoul / KR</span><button type="button" id="ix-mb" aria-expanded="false" aria-controls="ix-menu"><span class="ix-mt">Menu</span><span class="ix-mc" aria-hidden="true"></span></button></div></header>
 <!-- HERO : textless studio render, brand only on the device screen -->
@@ -808,17 +809,34 @@ html body .hdr.hs .hnow b,html body .hdr.hs.lt .hnow b{color:#F2F2F2!important}
 
 <!-- ===== below the concept: follows the reference order con10 → plus (all positions in vw from 1440px) ===== -->
 <!-- FESTIVAL impression (ref vid-wrap) -->
-<section class="ximp" id="festival">
+<section class="ximp fst" id="festival">
   <div class="gw2" aria-hidden="true"><b>FESTIVAL</b><b>LOTTE</b></div>
-  <div class="ximp-belt"><div class="bl on" data-g="f"><button type="button" class="bc" style="background-image:url(img/pj03/fest-pokemon-mo.webp?v=ccd972a3);--h:0.11" data-k="fest-pokemon" data-u="adventure.lotteworld.com" aria-label="포켓몬 스프링 캠프 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-doll-mo.webp?v=a7976eef);--h:0" data-k="fest-doll" data-u="adventure.lotteworld.com" aria-label="다크문 월드 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-maple-mo.webp?v=e5506344);--h:0.136" data-k="fest-maple" data-u="adventure.lotteworld.com" aria-label="메이플스토리 콜라보 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-pokemon-mo.webp?v=ccd972a3);--h:0.11" data-k="fest-pokemon" data-u="adventure.lotteworld.com" aria-label="포켓몬 스프링 캠프 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-doll-mo.webp?v=a7976eef);--h:0" data-k="fest-doll" data-u="adventure.lotteworld.com" aria-label="다크문 월드 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-maple-mo.webp?v=e5506344);--h:0.136" data-k="fest-maple" data-u="adventure.lotteworld.com" aria-label="메이플스토리 콜라보 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-pokemon-mo.webp?v=ccd972a3);--h:0.11" data-k="fest-pokemon" data-u="adventure.lotteworld.com" aria-label="포켓몬 스프링 캠프 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-doll-mo.webp?v=a7976eef);--h:0" data-k="fest-doll" data-u="adventure.lotteworld.com" aria-label="다크문 월드 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-maple-mo.webp?v=e5506344);--h:0.136" data-k="fest-maple" data-u="adventure.lotteworld.com" aria-label="메이플스토리 콜라보 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-pokemon-mo.webp?v=ccd972a3);--h:0.11" data-k="fest-pokemon" data-u="adventure.lotteworld.com" aria-label="포켓몬 스프링 캠프 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-doll-mo.webp?v=a7976eef);--h:0" data-k="fest-doll" data-u="adventure.lotteworld.com" aria-label="다크문 월드 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-maple-mo.webp?v=e5506344);--h:0.136" data-k="fest-maple" data-u="adventure.lotteworld.com" aria-label="메이플스토리 콜라보 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-pokemon-mo.webp?v=ccd972a3);--h:0.11" data-k="fest-pokemon" data-u="adventure.lotteworld.com" aria-label="포켓몬 스프링 캠프 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-doll-mo.webp?v=a7976eef);--h:0" data-k="fest-doll" data-u="adventure.lotteworld.com" aria-label="다크문 월드 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-maple-mo.webp?v=e5506344);--h:0.136" data-k="fest-maple" data-u="adventure.lotteworld.com" aria-label="메이플스토리 콜라보 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-pokemon-mo.webp?v=ccd972a3);--h:0.11" data-k="fest-pokemon" data-u="adventure.lotteworld.com" aria-label="포켓몬 스프링 캠프 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-doll-mo.webp?v=a7976eef);--h:0" data-k="fest-doll" data-u="adventure.lotteworld.com" aria-label="다크문 월드 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-maple-mo.webp?v=e5506344);--h:0.136" data-k="fest-maple" data-u="adventure.lotteworld.com" aria-label="메이플스토리 콜라보 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-pokemon-mo.webp?v=ccd972a3);--h:0.11" data-k="fest-pokemon" data-u="adventure.lotteworld.com" aria-label="포켓몬 스프링 캠프 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-doll-mo.webp?v=a7976eef);--h:0" data-k="fest-doll" data-u="adventure.lotteworld.com" aria-label="다크문 월드 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-maple-mo.webp?v=e5506344);--h:0.136" data-k="fest-maple" data-u="adventure.lotteworld.com" aria-label="메이플스토리 콜라보 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-pokemon-mo.webp?v=ccd972a3);--h:0.11" data-k="fest-pokemon" data-u="adventure.lotteworld.com" aria-label="포켓몬 스프링 캠프 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-doll-mo.webp?v=a7976eef);--h:0" data-k="fest-doll" data-u="adventure.lotteworld.com" aria-label="다크문 월드 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/fest-maple-mo.webp?v=e5506344);--h:0.136" data-k="fest-maple" data-u="adventure.lotteworld.com" aria-label="메이플스토리 콜라보 화면 보기"></button></div></div>
-  <div class="iphone ximp-ph"><div class="scr"><div class="sb"><b>9:41</b><i></i></div><div class="feed"><img src="img/pj03/fest-pokemon-mo.webp?v=ccd972a3" alt="롯데월드 포켓몬 스프링 캠프 모바일 화면"></div></div></div>
-  <div class="safari xw ximp-pc" data-r><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">adventure.lotteworld.com</div><div></div></div><div class="view"><img src="img/pj03/fest-pokemon-pc.webp?v=ce7b390b" alt="선택한 페이지의 PC 화면"></div></div>
-  <em class="ximp-hint">카드를 누르면 모바일 · PC 화면이 바뀝니다</em>
   <div class="ximp-txt" data-r>
     <span class="badge">FESTIVAL</span>
     <h3><i-l>Explore Seasonal</i-l> <i-l>Festivals</i-l></h3>
     <p><i-l>시즌마다 새롭게 열리는 롯데월드 페스티벌을 첫 화면에서 바로 만날 수 있도록 했습니다.</i-l> <i-l>메인 키비주얼과 이벤트 페이지를 같은 톤으로 묶어, 어떤 경로로 들어와도 지금 진행 중인 시즌이 한눈에 느껴지도록 디자인했습니다.</i-l></p>
   </div>
+  <article class="fst-r">
+    <div class="fst-t" data-r><em>SPRING</em><h4>포켓몬 스프링 캠프</h4><span>03.02 — 05.25</span></div>
+    <div class="fst-s" data-r>
+      <div class="safari fst-pc"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">adventure.lotteworld.com</div><div></div></div><div class="view"><img src="img/pj03/fest-pokemon-pc.webp?v=ce7b390b" alt="포켓몬 스프링 캠프 PC 화면"></div></div>
+      <div class="iphone fst-ph"><div class="scr"><div class="sb"><b>9:41</b><i></i></div><div class="feed"><img src="img/pj03/fest-pokemon-mo.webp?v=ccd972a3" alt="포켓몬 스프링 캠프 모바일 화면"></div></div></div>
+    </div>
+  </article>
+  <article class="fst-r">
+    <div class="fst-t" data-r><em>HALLOWEEN</em><h4>다크문 월드</h4><span>09.07 — 11.17</span></div>
+    <div class="fst-s" data-r>
+      <div class="safari fst-pc"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">adventure.lotteworld.com</div><div></div></div><div class="view"><img src="img/pj03/fest-doll-pc.webp" alt="다크문 월드 PC 화면"></div></div>
+      <div class="iphone fst-ph"><div class="scr"><div class="sb"><b>9:41</b><i></i></div><div class="feed"><img src="img/pj03/fest-doll-mo.webp?v=a7976eef" alt="다크문 월드 모바일 화면"></div></div></div>
+    </div>
+  </article>
+  <article class="fst-r">
+    <div class="fst-t" data-r><em>COLLABO</em><h4>메이플스토리 인 롯데월드</h4><span>03.14 — 06.14</span></div>
+    <div class="fst-s" data-r>
+      <div class="safari fst-pc"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">adventure.lotteworld.com</div><div></div></div><div class="view"><img src="img/pj03/fest-maple-pc.webp" alt="메이플스토리 인 롯데월드 PC 화면"></div></div>
+      <div class="iphone fst-ph"><div class="scr"><div class="sb"><b>9:41</b><i></i></div><div class="feed"><img src="img/pj03/fest-maple-mo.webp?v=e5506344" alt="메이플스토리 인 롯데월드 모바일 화면"></div></div></div>
+    </div>
+  </article>
 </section>
 
 <!-- SEASON (ref dark: Generative AI + packages) -->
@@ -827,11 +845,6 @@ html body .hdr.hs .hnow b,html body .hdr.hs.lt .hnow b{color:#F2F2F2!important}
     <div class="gw1" aria-hidden="true">SEASON</div>
     <img class="xsea-3d" src="img/pj03/3d-icon-v2.webp?v=f73d8307" alt="" data-r>
     <div class="xsea-txt" data-r><span class="badge">SEASON GRAPHIC</span><h3>Designed Every Season</h3><p>봄 · 여름 · 핼러윈 · 겨울, 시즌이 바뀔 때마다 키비주얼과 이벤트 페이지를 새로 디자인했습니다. 시즌은 달라도 롯데월드다운 색감과 구성이 이어지도록 했습니다.</p></div>
-  </div>
-  <div class="xsea-pk">
-    <div class="xsea-h" data-r><span class="badge">FESTIVAL PAGE</span><h3>View Festivals at a Glance</h3><p>페스티벌마다 일정, 공연, 포토존, 굿즈처럼 꼭 필요한 정보를 같은 카드 구조로 정리해 한눈에 비교할 수 있도록 했습니다.</p></div>
-    <div class="pk" data-r style="left:calc(50% + -18.833*var(--u));top:calc(22*var(--u))"><div class="feed pkf" style="--h:0.13"><img src="img/pj03/fest-pokemon-mo.webp?v=ccd972a3" alt=""></div><em>SPRING</em><b>포켓몬 스프링 캠프</b><span>03.02 — 05.25</span></div><div class="pk" data-r style="left:calc(50% + 2.167*var(--u));top:calc(32*var(--u))"><div class="feed pkf" style="--h:0"><img src="img/pj03/fest-doll-mo.webp?v=a7976eef" alt=""></div><em>HALLOWEEN</em><b>다크문 월드</b><span>09.07 — 11.17</span></div><div class="pk" data-r style="left:calc(50% + 23.167*var(--u));top:calc(16*var(--u))"><div class="feed pkf" style="--h:0.136"><img src="img/pj03/fest-maple-mo.webp?v=e5506344" alt=""></div><em>COLLABO</em><b>메이플스토리 인 롯데월드</b><span>03.14 — 06.14</span></div>
-  
   </div>
 </section>
 
@@ -872,22 +885,11 @@ html body .hdr.hs .hnow b,html body .hdr.hs.lt .hnow b{color:#F2F2F2!important}
   <div class="xcat-all"><div class="xcat-allh" data-r><span class="badge">ALL PAGES</span><h3>Lotte Corporation · PC</h3><p>운영한 롯데물산 PC 페이지 전체입니다.<span class="hvtx"> 마우스를 올리면 페이지가 끝까지 스크롤됩니다.</span></p></div><div class="xcat-grid"><figure data-r><div class="safari"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">lottepnd.com</div><div></div></div><div class="view"><img src="img/pj03/esg-main-pc.webp?v=bf7cb5b6" alt="롯데물산 메인 PC 화면"></div></div><figcaption>메인</figcaption></figure><figure data-r><div class="safari"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">lottepnd.com/esg</div><div></div></div><div class="view"><img src="img/pj03/esg-esg-pc.webp?v=acb880d2" alt="롯데물산 ESG 경영 PC 화면"></div></div><figcaption>ESG 경영</figcaption></figure><figure data-r><div class="safari"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">lottepnd.com/esg/climate</div><div></div></div><div class="view"><img src="img/pj03/esg-climate-pc.webp?v=2b36269e" alt="롯데물산 기후변화 대응 PC 화면"></div></div><figcaption>기후변화 대응</figcaption></figure><figure data-r><div class="safari"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">lottepnd.com/esg/index</div><div></div></div><div class="view"><img src="img/pj03/esg-index-pc.webp?v=b4eaf176" alt="롯데물산 ESG 데이터 PC 화면"></div></div><figcaption>ESG 데이터</figcaption></figure><figure data-r><div class="safari"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">lottepnd.com/esg/safety</div><div></div></div><div class="view"><img src="img/pj03/esg-safety-pc.webp?v=00df2067" alt="롯데물산 안전보건 PC 화면"></div></div><figcaption>안전보건</figcaption></figure><figure data-r><div class="safari"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">lottepnd.com/esg/social</div><div></div></div><div class="view"><img src="img/pj03/esg-social-pc.webp?v=57b2048f" alt="롯데물산 사회공헌 PC 화면"></div></div><figcaption>사회공헌</figcaption></figure><figure data-r><div class="safari"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">lottepnd.com/esg/compliance</div><div></div></div><div class="view"><img src="img/pj03/esg-compliance-pc.webp?v=4a39464a" alt="롯데물산 윤리 · 준법경영 PC 화면"></div></div><figcaption>윤리 · 준법경영</figcaption></figure></div><div class="xcat-allh" data-r style="margin-top:7vw"><span class="badge">ALL PAGES</span><h3>Lotte Corporation · Mobile</h3><p>운영한 롯데물산 모바일 페이지 전체입니다. 화면이 천천히 스크롤됩니다.</p></div><div class="xcat-mo"><figure data-r><div class="mo"><div class="feed"><img src="img/pj03/esgmo-main.webp?v=45ea3e25" alt="롯데물산 메인 모바일 화면" loading="lazy"></div></div><figcaption>메인</figcaption></figure><figure data-r><div class="mo"><div class="feed"><img src="img/pj03/esgmo-sitemap.webp?v=d03e149b" alt="롯데물산 사이트맵 모바일 화면" loading="lazy"></div></div><figcaption>사이트맵</figcaption></figure><figure data-r><div class="mo"><div class="feed"><img src="img/pj03/esgmo-esg.webp?v=7c4efdc7" alt="롯데물산 ESG 경영 모바일 화면" loading="lazy"></div></div><figcaption>ESG 경영</figcaption></figure><figure data-r><div class="mo"><div class="feed"><img src="img/pj03/esgmo-climate.webp?v=18693376" alt="롯데물산 기후변화 대응 모바일 화면" loading="lazy"></div></div><figcaption>기후변화 대응</figcaption></figure><figure data-r><div class="mo"><div class="feed"><img src="img/pj03/esgmo-env.webp?v=30c2776f" alt="롯데물산 환경경영 모바일 화면" loading="lazy"></div></div><figcaption>환경경영</figcaption></figure><figure data-r><div class="mo"><div class="feed"><img src="img/pj03/esgmo-envidx.webp?v=e719956e" alt="롯데물산 환경지표 모바일 화면" loading="lazy"></div></div><figcaption>환경지표</figcaption></figure><figure data-r><div class="mo"><div class="feed"><img src="img/pj03/esgmo-safety.webp?v=bc5dc292" alt="롯데물산 안전경영 모바일 화면" loading="lazy"></div></div><figcaption>안전경영</figcaption></figure><figure data-r><div class="mo"><div class="feed"><img src="img/pj03/esgmo-socstr.webp?v=fec726e5" alt="롯데물산 사회공헌 전략 모바일 화면" loading="lazy"></div></div><figcaption>사회공헌 전략</figcaption></figure><figure data-r><div class="mo"><div class="feed"><img src="img/pj03/esgmo-socact.webp?v=03a9b82c" alt="롯데물산 사회공헌 대표활동 모바일 화면" loading="lazy"></div></div><figcaption>사회공헌 대표활동</figcaption></figure><figure data-r><div class="mo"><div class="feed"><img src="img/pj03/esgmo-compl.webp?v=0b00c02e" alt="롯데물산 컴플라이언스 모바일 화면" loading="lazy"></div></div><figcaption>컴플라이언스</figcaption></figure><figure data-r><div class="mo"><div class="feed"><img src="img/pj03/esgmo-report.webp?v=19ce3a83" alt="롯데물산 지속가능경영보고서 모바일 화면" loading="lazy"></div></div><figcaption>지속가능경영보고서</figcaption></figure><figure data-r><div class="mo"><div class="feed"><img src="img/pj03/esgmo-t1.webp?v=12f90585" alt="롯데물산 입주사 · 공조운영 모바일 화면" loading="lazy"></div></div><figcaption>입주사 · 공조운영</figcaption></figure><figure data-r><div class="mo"><div class="feed"><img src="img/pj03/esgmo-t2.webp?v=ab0791cc" alt="롯데물산 입주사 · 부하운영 모바일 화면" loading="lazy"></div></div><figcaption>입주사 · 부하운영</figcaption></figure><figure data-r><div class="mo"><div class="feed"><img src="img/pj03/esgmo-t3.webp?v=2797810c" alt="롯데물산 입주사 · 작업신청 모바일 화면" loading="lazy"></div></div><figcaption>입주사 · 작업신청</figcaption></figure><figure data-r><div class="mo"><div class="feed"><img src="img/pj03/esgmo-t4.webp?v=3219d5e5" alt="롯데물산 입주사 · 미화관리 모바일 화면" loading="lazy"></div></div><figcaption>입주사 · 미화관리</figcaption></figure></div></div>
 </section>
 
-<!-- CREDITS (ref plus) -->
-<section class="dk xcr">
-  <svg class="xcr-sym" viewBox="0 0 300 500" fill="none" aria-hidden="true"><path d="M132 362 C172 292 198 168 184 96 C174 44 116 30 80 68 C48 104 40 214 56 296 C74 386 128 450 172 446 C210 442 242 410 272 372" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="440" r="11" fill="currentColor"/></svg>
-  <h2>iseo Kim</h2>
-  <dl>
-    <div><dt>Team</dt><dd>이트라이브 롯데 통합운영팀</dd></div>
-    <div><dt>Period</dt><dd>2023.08 — 2026.03</dd></div>
-    <div><dt>Role</dt><dd>Web Design <br>Festival · Event Graphic <br>Promotion PC · MO <br>Website Operation</dd></div>
-    <div><dt>Sites</dt><dd>Lotte World Adventure <br>Seoul Sky <br>Lotte World Aquarium <br>Lotte World Folk Museum <br>Lotte Corporation</dd></div>
-  </dl>
-  <h2 class="cl">LOTTE</h2>
-  <p class="cp"><i-l>© 2023—2026 iseo Kim</i-l> <i-l>Lotte Website Operations</i-l> <i-l>Web Design · Operation</i-l></p>
-  <div class="clinks"><a href="https://adventure.lotteworld.com" target="_blank" rel="noopener">롯데월드 어드벤처 ↗</a><a href="https://seoulsky.lotteworld.com" target="_blank" rel="noopener">서울스카이 ↗</a><a href="https://www.lottepnd.com" target="_blank" rel="noopener">롯데물산 ↗</a></div>
-</section>
-
-<footer class="end"><small>Next project</small><a href="work-04.html">Land-it<span>Project 04 · Web design -&gt;</span><img class="endimg" src="img/next/hero-04.webp?v=55632fc4" alt="랜드잇 첫 화면" width="1200" height="750" loading="lazy"></a></footer>
+<nav class="nxp" style="--nx:#FF4B57" aria-label="Next project"><div class="nxp-in"><p class="nxp-h">Next project</p><div class="nxp-g">
+<a class="nxc" href="work-04.html"><span class="nxm"><b>//04</b><span>Web / 2026</span></span><span class="nxi"><img src="img/next/hero-04.webp?v=55632fc4" alt="랜드잇 첫 화면" width="1200" height="750" loading="lazy"></span><span class="nxt"><strong>Land-it</strong><i aria-hidden="true">↗</i></span><span class="nxd">감정평가사 학원 랜드잇의 메인 페이지를 새로 디자인했습니다.</span></a>
+<a class="nxc" href="work-01.html"><span class="nxm"><b>//01</b><span>Concept / 2026</span></span><span class="nxi"><img src="img/next/hero-01.webp?v=33321e13" alt="AI Privacy 첫 화면" width="1200" height="750" loading="lazy"></span><span class="nxt"><strong>AI Privacy</strong><i aria-hidden="true">↗</i></span><span class="nxd">AI 속 내 개인정보, 내가 컨트롤합니다.</span></a>
+<a class="nxc" href="work-02.html"><span class="nxm"><b>//02</b><span>UX Research / 2026</span></span><span class="nxi"><img src="img/next/hero-02.webp?v=480d7669" alt="SENSE 첫 화면" width="1200" height="750" loading="lazy"></span><span class="nxt"><strong>SENSE</strong><i aria-hidden="true">↗</i></span><span class="nxd">피할 수 없는 순간에도, 할 수 있는 대응을 찾습니다.</span></a>
+</div></div></nav>
 
 
 <script>
@@ -1143,30 +1145,35 @@ html body footer.end small,html body footer.end a span{font-family:"JetBrains Mo
 @media (max-width:760px){html body .kw-rows b,html body .cin-pill span,html body .cpt-venn .end,html body .cpt-venn .cir span{font-size:14px}html body .tl .thd i{font-size:12px}}
 </style>
 <style id="fest-big">
-#festival .ximp-ph .feed img{animation-duration:46s}
-/* 페스티벌: PC 화면이 주인공, 같은 높이의 폰이 옆에, 고르는 카드는 그 아래 줄 */
-#festival .ximp-pc .view img{animation:feed 46s cubic-bezier(.45,.05,.55,.95) infinite;transition:none}
-#festival .ximp-pc:hover .view img{animation-play-state:paused;transform:none}
-@media (min-width:901px){
- #festival{height:calc(112*var(--u))}
- #festival .ximp-pc{left:calc(50% - 41.6665*var(--u));top:calc(26*var(--u));width:calc(62.4*var(--u))}
- #festival .ximp-pc .view{--h:calc(40.3*var(--u) - 30px)}
- #festival .ximp-ph{left:calc(50% + 23.0665*var(--u));top:calc(26*var(--u));width:calc(18.6*var(--u))}
- #festival .ximp-belt{top:calc(66*var(--u));height:calc(21*var(--u))}
- #festival .ximp-belt>div{padding-top:calc(4*var(--u))}
- #festival .ximp-hint{top:calc(86.6*var(--u))}
- #festival .ximp-txt{top:calc(90.6*var(--u))}
-}
+/* 페스티벌: PC와 모바일을 살짝 겹친 한 벌을 세 번. 누르는 카드는 없다 */
+.fst.ximp#festival{height:auto;max-width:1200px;width:calc(100% - 48px);margin-left:auto;margin-right:auto;overflow:visible;padding-bottom:40px}
+#festival .gw2{position:relative;left:auto;top:auto;width:auto;margin-top:72px}
+#festival .ximp-txt{position:static;margin-top:56px;max-width:640px}
+.fst-r{display:grid;grid-template-columns:minmax(0,1fr) calc(62*var(--u));align-items:end;margin-top:120px}
+.fst-t{padding-bottom:4px}
+.fst-t em{display:block;font-style:normal;font-size:13px;font-weight:700;letter-spacing:.02em;color:#E60012}
+.fst-t h4{margin-top:12px;font-size:28px;line-height:1.3;font-weight:700;letter-spacing:-.03em;color:#fff;word-break:keep-all}
+.fst-t span{display:block;margin-top:12px;font-size:16px;color:#BDBDC3}
+.fst-s{position:relative;padding-bottom:calc(5*var(--u))}
+.fst-pc{width:calc(54*var(--u));border-radius:12px}
+.fst-pc .view{--h:calc(33*var(--u) - 30px);cursor:default}
+.fst-pc .view img{display:block;transition:none;animation:feed 60s cubic-bezier(.45,.05,.55,.95) infinite}
+.safari.fst-pc:hover .view img{transform:none;animation-play-state:paused}
+.iphone.fst-ph{position:absolute;right:0;bottom:0;width:calc(14*var(--u));box-shadow:0 0 0 1px #3A3A3E,0 0 0 2px #B9B9BF,0 0 0 2.6px #6E6E74,0 30px 60px rgba(0,0,0,.5)}
+.iphone.fst-ph .feed img{display:block;animation-duration:60s}
+.xsea{padding-bottom:0}
 @media (max-width:900px){
- #festival.ximp{height:calc(130vw + 350px)}
- #festival .ximp-pc{left:16px;right:16px;width:auto;top:24vw}
- #festival .ximp-pc .view{--h:62vw}
- #festival .ximp-ph.iphone{left:auto;right:28px;top:62vw;width:30vw;transform:none}
- #festival .ximp-belt{top:93vw;height:34vw}
- #festival .ximp-hint{top:calc(130vw + 14px)}
- #festival .ximp-txt{top:calc(130vw + 66px)}
+ .fst.ximp#festival{width:auto;margin-left:16px;margin-right:16px;padding-bottom:24px}
+ #festival .gw2{margin-top:40px}
+ #festival .ximp-txt{margin-top:32px}
+ .fst-r{display:block;margin-top:72px}
+ .fst-t h4{font-size:24px;margin-top:8px}.fst-t span{margin-top:8px}
+ .fst-s{margin-top:24px;padding-bottom:9vw}
+ .fst-pc{width:calc(100% - 6vw)}
+ .fst-pc .view{--h:54vw}
+ .iphone.fst-ph{width:25vw}
 }
-@media (prefers-reduced-motion:reduce){#festival .ximp-pc .view img{animation:none}}
+@media (prefers-reduced-motion:reduce){.fst-pc .view img{animation:none}}
 </style>
 <style id="lotte-red">
 /* 2027-01-01: 롯데는 검정과 롯데 빨강(#E60012), 흰색으로만. 와인, 분홍, 보라, 붉은 회색은 쓰지 않는다 */
@@ -1178,26 +1185,12 @@ html body footer.end small,html body footer.end a span{font-family:"JetBrains Mo
 body:not(.ix-menu) #ix-hd.ix-red .logo b{color:#fff}
 .tl .yr b,.tl .yr span{color:#9D9DA4}
 .ov3-glow{display:none}
-.cin-words{color:#E60012}
-.cin-pill .bg{background:#1A1A1D}
-.c5-l{background:#E60012}
-.c5-ped{background:linear-gradient(90deg,#030304 0 42%,#131315 42%)}
-.c5-big .home{background:#E60012}.c5-big .a2 i{background:#030304}
+/* Speed, Brand, Device와 아래 카드 줄은 이서님 말씀대로 앞의 색 그대로 */
+.c5{--face:#1F1416}
 .cpt-photo{background-color:#E60012;background-blend-mode:normal;isolation:isolate}
 .cpt-photo{background-image:none}
 .cpt-photo::before{content:"";position:absolute;inset:0;background:url("img/pj03/hero-tower.webp?v=4fafe266") center 55%/cover;filter:grayscale(1) contrast(1.25) brightness(1.28);mix-blend-mode:multiply}
 .cpt-photo::after{background:linear-gradient(90deg,#030304 0%,rgba(3,3,4,.75) 32%,rgba(3,3,4,0) 80%)}
 </style>
-<script>
-/* 페스티벌: 누르지 않아도 포켓몬, 다크문, 메이플이 차례로 바뀐다. 직접 고르거나 마우스를 올리면 멈춘다 */
-(function(){var s=document.getElementById('festival');if(!s||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-var ks=[];s.querySelectorAll('.bc').forEach(function(b){if(ks.indexOf(b.dataset.k)<0)ks.push(b.dataset.k)});
-var on=false,stop=false,hold=false,i=0;
-s.addEventListener('click',function(e){if(e.isTrusted&&e.target.closest('.bc'))stop=true});
-s.querySelectorAll('.ximp-pc,.ximp-ph').forEach(function(x){x.addEventListener('mouseenter',function(){hold=true});x.addEventListener('mouseleave',function(){hold=false})});
-new IntersectionObserver(function(e){on=e[0].isIntersecting},{threshold:.25}).observe(s.querySelector('.ximp-pc'));
-setInterval(function(){if(!on||stop||hold||document.hidden)return;i=(i+1)%ks.length;s.querySelector('.bc[data-k="'+ks[i]+'"]').click()},9000);
-})();
-</script>
 </body>
 </html>
