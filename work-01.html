@@ -1248,7 +1248,7 @@ html body #define .afrow2 .bwide{background:#F6F6F4!important}
 <style id="hero-fit">
 /* 첫 화면: 폰 전체가 헤더 선 아래에 오고, 제목 가까이로. 사진 오른쪽 끝은 어둠으로 이어진다 */
 @media (min-width:861px){
-.cs-hero .hcard.hcard{--fs:clamp(40px,min(5.4vw,8.5svh),76px);--ph:calc(var(--H)*1.12);--pl:calc(max(32px,50vw - 600px) + var(--fs)*7.35 + 50px - var(--ph)*1.0074)}
+.cs-hero .hcard.hcard{--fs:clamp(40px,min(5.4vw,8.5svh),56px);--ph:calc(var(--H)*1.12);--pl:calc(max(32px,50vw - 600px) + var(--fs)*7.35 + 50px - var(--ph)*1.0074)}
 .cs-hero .hcard .hbg.hbg.hbg{right:auto;left:min(var(--pl) + 60px,max(var(--pl),100vw - var(--ph)*1.9447 - 110px));top:calc(128px - var(--ph)*.105);
 -webkit-mask-image:linear-gradient(90deg,transparent,#000 26%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 9%);mask-image:linear-gradient(90deg,transparent,#000 26%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 9%)}
 .cs-hero .hcard .hstatus.hstatus{left:42%}
@@ -1269,5 +1269,6 @@ html body footer.end{background:#261C3B}
 html body footer.end small,html body footer.end a span{color:#BDBDC3}
 </style>
 <style id="s-facts">/* 첫 화면 정보 칸 사이 선: 보일 듯 말 듯 */html body .cs-hero .facts.facts div{border-color:rgba(255,255,255,.07)!important}</style>
+<style id="s-title">/* 첫 화면 제목 56 (네 페이지 같음) */@media (min-width:861px){html body .cs-hero .hh.hh{font-size:clamp(40px,min(5.4vw,8.5svh),56px);line-height:1.2}}</style>
 </body>
 </html>
