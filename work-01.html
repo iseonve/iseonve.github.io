@@ -1365,5 +1365,26 @@ html body .cs-hero .hcard .hin .hone .hstatus.hstatus.hstatus{position:static;tr
  .hone .hl{display:block;margin:14px 0 0;padding:0;border:0}
 }
 </style>
+<style id="hero-low">
+/* 2027-01-01: 첫 화면 높이를 낮춰 다음 구역이 보이게, 둥근 박스는 34, 네 가지 정보는 설명 글 바로 아래에 */
+.hone{padding:7px 15px 7px 14px;margin-bottom:24px}
+html body .cs-hero .hcard .hin .hone .hstatus.hstatus.hstatus{font-size:14px;line-height:20px;gap:9px}
+.hone .hstatus i.i,.hone .hstatus i{width:7px!important;height:7px!important;box-shadow:0 0 7px 1px rgba(var(--ac-rgb),.6)!important}
+.hone .hl{margin-left:12px;padding-left:12px;font-size:13px;line-height:14px}
+@media (min-width:861px){
+ html body .cs-hero.cs-hero{--H:clamp(660px,80svh,max(820px,36vw));--fb:max(44px,calc((var(--H) - 590px)/2))}
+ html body .cs-hero .hcard.hcard.hcard{--H:inherit}
+ html body .cs-hero .hcard .hin.hin.hin{padding:118px 0 calc(var(--fb) + 174px)!important;justify-content:flex-end}
+ html body .cs-hero .facts.facts.facts{bottom:var(--fb);display:grid;grid-template-columns:auto auto;justify-content:start;gap:22px var(--fg);padding:0 0 0 max(32px,50% - 600px);background:none}
+ html body .cs-hero .facts.facts.facts dt{line-height:20px;margin:0}
+ html body .cs-hero .facts.facts.facts dd{line-height:24px;margin:4px 0 0}
+ html body .cs-hero .facts.facts.facts div:nth-child(odd){padding-left:0;border-left:0!important}
+}
+@media (max-width:860px){
+ html body .cs-hero .hcard .hin .hone .hstatus.hstatus.hstatus{padding:7px 15px 7px 14px}
+ .hone{padding:0}
+ .hone .hl{margin:12px 0 0;padding:0;line-height:20px}
+}
+</style>
 </body>
 </html>
