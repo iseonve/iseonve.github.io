@@ -179,7 +179,7 @@
 .wfr{background:#030304!important}
 .sbm .sbg figure{background:#fff!important}
 </style>
-<link rel="stylesheet" href="nav.css?v=21">
+<link rel="stylesheet" href="nav.css?v=20">
 <link rel="stylesheet" href="cursor.css?v=1">
 <style id="toc-room">html body #test .ba .bap figure:last-child{padding-bottom:28px}@media (max-width:1379px){.toc{display:none!important}}</style></head>
 <body>
@@ -3571,6 +3571,18 @@ html body footer.end small,html body footer.end a span{color:#BDBDC3}
 html body .sproc .pin.pin.pin,html body #define .cs.dfk.dfk.dfk,html body .s2 .bnd.b-t.b-t.b-t::before,html body .s2 .bnd.b-d.b-d.b-d::before{background:#131315!important}
 .cs p.dp.dp,.cs p.ovc+p,.cs .dp.dp i-l{color:#BDBDC3}
 .cs-hero .hp.hp{font-size:18px;line-height:1.67;color:#BDBDC3}
+/* 본문 회색 하나: #BDBDC3 */
+html body :is(#overview,#discover,#research,#define,#develop,#deliver,#test,#review,#spec,#handoff) .dp.dp.dp.dp,html body :is(#overview,#discover,#research,#define,#develop,#deliver,#test,#review,#spec,#handoff) p.lead.lead.lead.lead,html body :is(#overview,#discover,#research,#define,#develop,#deliver,#test,#review,#spec,#handoff) .sfh2.sfh2.sfh2 p{color:#BDBDC3!important}
+/* 표시 칩과 열린 질문: 주황 대신 회색 바탕, 강조색은 숫자에만 */
+.ddn2.ddn2 span{background:#2B2B30}.ddn2.ddn2 span em{color:var(--ac-2)}.ddn2.ddn2 .dv{stroke:var(--ac)}.ddn2.ddn2 .dt{stroke:#4A4A4F}
+.hq.hq li{background:#1A1A1D}.hq.hq em{color:#9D9DA4}
+/* 상자 세 단계: 넓은 상자 28, 카드 20, 카드 속 작은 상자 16 */
+@media (min-width:761px){
+html body main :is(.sfa,.aff,.ufw,.ia,.ufx,.msum,.ctlx,.rsleg,.dkf,.pbox,.jour,.dlt,.rtl):is(div,article,section,ul,ol,figure,aside,p,table){border-radius:28px!important}
+html body main :is(.fcs>li,.ffc,.hmws>li,.dlw>li,.three>li,.igrp>li,.dlk>li,.vpm>li){border-radius:20px!important}
+html body main .dkf.dkf h3{font-size:24px!important;line-height:1.4!important;letter-spacing:-.03em}
+html body main .dkf.dkf .dtx p:not(.dkn){font-size:16px!important;line-height:1.65!important;color:#BDBDC3!important}
+}
 </style>
 </body>
 </html>
