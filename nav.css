@@ -1,50 +1,69 @@
-/* 공통 메뉴 — 레퍼런스(Aaron) 메뉴 실측 구조: 위 줄 · 큰 단어 줄 · 아래 줄
-   큰 단어 Inter 100, 자간 -0.055em(Aaron 값), 라벨 JetBrains Mono 0.12em */
-html body .nv-host { padding: 0 !important; display: block !important; overflow-y: auto !important; background: rgba(3, 3, 4, .9) !important; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+/* 공통 메뉴. 레퍼런스(aaronjcunningham.com) 메뉴를 창 크기별로 재서 맞춤 (12-31)
+   블록: 가운데, 폭 1120까지 / 글자 줄 전체 높이: 창의 약 65%
+   레퍼런스는 다섯 줄, 여기는 네 줄이라 같은 높이를 넷으로 나눔. 글자와 줄 높이의 비율은 같음 (0.9)
+   --r 큰 줄 높이 · --f 큰 글자 · --s 프로젝트 한 줄 · --c 숫자 칸 너비 */
+html body .nv-host { --u: 1vh; --c: clamp(50px, 8vw, 118px); --r: clamp(76px, calc(16.4 * var(--u)), 190px); --s: clamp(48px, calc(6.2 * var(--u)), 62px); --e: cubic-bezier(.2, .7, .2, 1);
+  padding: 0 !important; display: block !important; overflow-x: hidden !important; overflow-y: auto !important;
+  background: radial-gradient(620px circle at 84% 18%, rgba(240, 105, 159, .045), transparent 70%), rgba(3, 3, 4, .955) !important; }
+@supports (height: 1svh) { html body .nv-host { --u: 1svh; } }
 html body .nv-host > :not(.nv) { display: none !important; }
-html body .nv-host .nv { box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; justify-content: flex-start; gap: 34px; padding: 136px 56px 32px; color: #F2F2F2; }
+html body .nv-host .nv { --f: min(9.2vw, calc(var(--r) * .9), 158px); box-sizing: border-box; width: min(1120px, 90vw); min-height: 100%; margin: 0 auto; padding: 76px 0 44px; display: flex; flex-direction: column; justify-content: center; color: #F2F2F2; }
+html body .nv-host .nv.nv-on { --r: clamp(58px, calc((71 * var(--u) - 4 * var(--s) - 22px) / 4), 150px); }
 html body .nv-host .nv *, html body .nv-host .nv *::before, html body .nv-host .nv *::after { box-sizing: border-box; }
 .nv-host .nv span { transform: none; color: inherit; }
-.nv-host .nv li a { gap: 0; text-transform: none; }
-html body .nv-host .nv a { color: inherit; text-decoration: none; }
-html body .nv-host .nv-bar { display: flex; justify-content: space-between; gap: 24px; font: 400 10px/1.4 "JetBrains Mono", "Pretendard", monospace; letter-spacing: .12em; text-transform: uppercase; color: #8a8a91; }
-html body .nv-host .nv-bar b { font-weight: 400; color: #f0699f; }
-html body .nv-host .nv-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, .12); }
-html body .nv-host .nv-row { position: relative; border-bottom: 1px solid rgba(255, 255, 255, .12); }
-html body .nv-host .nv-row > a { position: relative; display: grid; grid-template-columns: 86px minmax(0, 1fr) auto; align-items: center; padding: 8px 0; }
-/* 마우스를 올려도 박스 줄 없음: 글자만 살짝 움직임 */
-html body .nv-host .nv-n, html body .nv-host .nv-s { font: 400 10px/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: #6f6f76; }
-html body .nv-host .nv-s { color: #f0699f; padding-right: 14px; }
-html body .nv-host .nv-s i { font-style: normal; margin-left: 10px; }
-html body .nv-host .nv-w { font: 100 clamp(48px, min(7.2vw, 9vh), 120px)/1.05 "Inter", sans-serif; letter-spacing: -.055em; text-transform: uppercase; transition: transform .45s cubic-bezier(.2, .7, .2, 1), color .3s ease; }
-html body .nv-host .nv-row > a:hover .nv-w, html body .nv-host .nv-work:hover > a .nv-w, html body .nv-host .nv-row > a:focus-visible .nv-w { transform: translateX(14px); }
-html body .nv-host .nv-cur .nv-n { color: #f0699f; }
-/* WORK에 마우스를 올리면 아래로 프로젝트 4개 */
-html body .nv-host .nv-sub { display: flex; flex-direction: column; max-height: 0; overflow: hidden; opacity: 0; padding: 0 0 0 86px; transition: max-height .5s cubic-bezier(.2, .7, .2, 1), opacity .35s ease, padding .5s ease; }
-html body .nv-host .nv-work:hover .nv-sub, html body .nv-host .nv-work:focus-within .nv-sub, html body .nv-host .nv-work.nv-open .nv-sub { max-height: 340px; opacity: 1; padding: 0 0 22px 86px; }
-html body .nv-host .nv-sub a { display: flex; align-items: baseline; gap: 24px; padding: clamp(10px, 1.65vh, 16px) 0; border-top: 1px solid rgba(255, 255, 255, .08); transition: border-color .3s ease; }
-html body .nv-host .nv-sub a span { flex: 0 0 150px; white-space: nowrap; font: 400 10px/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: #6f6f76; }
-html body .nv-host .nv-sub a strong { font: 300 clamp(17px, 1.4vw, 21px)/1.2 "Inter", sans-serif; letter-spacing: 0; color: #d6d6da; transition: color .3s ease; }
-html body .nv-host .nv-sub a:hover, html body .nv-host .nv-sub a:focus-visible, html body .nv-host .nv-sub a.nv-cur { border-top-color: rgba(240, 105, 159, .5); }
+html body .nv-host .nv a, html body .nv-host .nv button { color: inherit; text-decoration: none; text-transform: none; }
+
+/* 위아래 작은 줄: 레퍼런스처럼 포인트 색 */
+html body .nv-host .nv-bar { display: flex; justify-content: space-between; gap: 24px; font: 400 10px/1.4 "JetBrains Mono", "Pretendard", monospace; letter-spacing: .1em; text-transform: uppercase; color: #f0699f; }
+html body .nv-host .nv-bar:first-child { padding-bottom: 22px; }
+html body .nv-host .nv-bar:last-child { padding-top: 21px; }
+html body .nv-host .nv-bar span:last-child { text-align: right; }
+
+/* 큰 줄 */
+html body .nv-host .nv-list { list-style: none; margin: 0; padding: 0; max-width: none; border-top: 1px solid rgba(255, 255, 255, .17); }
+html body .nv-host .nv-row { position: relative; margin: 0; padding: 0; max-width: none; border-bottom: 1px solid rgba(255, 255, 255, .17); }
+html body .nv-host .nv-row > .nv-a { position: relative; display: grid; grid-template-columns: var(--c) minmax(0, 1fr) auto; gap: 0; align-items: center; width: 100%; height: var(--r); margin: 0; padding: 0; border: 0; border-radius: 0; background: none; text-align: left; cursor: pointer; transform: none; opacity: 1; transition: height .55s var(--e); }
+html body .nv-host .nv-n, html body .nv-host .nv-s { font: 400 10px/1 "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: #6f6f76; }
+html body .nv-host .nv-n { transition: color .3s ease; }
+html body .nv-host .nv-s { display: flex; align-items: center; gap: 14px; color: #f0699f; }
+html body .nv-host .nv-s b { font-weight: 400; color: inherit; }
+html body .nv-host .nv-s svg { width: 9px; height: 9px; overflow: visible; fill: none; stroke: #77777e; stroke-width: 1.1; transition: transform .45s var(--e), stroke .3s ease; }
+html body .nv-host .nv-w { display: block; margin-left: -.045em; font: 100 var(--f)/1 "Inter", sans-serif; letter-spacing: -.045em; text-transform: uppercase; white-space: nowrap; transition: transform .45s var(--e), font-size .55s var(--e); }
+/* 마우스를 올리거나 지금 페이지면: 글자와 화살표가 살짝 움직이고 숫자가 분홍. 박스 줄은 없음 */
+html body .nv-host .nv-row > .nv-a:hover .nv-w, html body .nv-host .nv-row > .nv-a:focus-visible .nv-w, html body .nv-host .nv-cur > .nv-a .nv-w, html body .nv-host .nv-on .nv-work > .nv-a .nv-w { transform: translateX(12px); }
+html body .nv-host .nv-row > .nv-a:hover .nv-n, html body .nv-host .nv-cur > .nv-a .nv-n, html body .nv-host .nv-on .nv-work > .nv-a .nv-n { color: #f0699f; }
+html body .nv-host .nv-row > .nv-a:hover .nv-s svg, html body .nv-host .nv-cur > .nv-a .nv-s svg, html body .nv-host .nv-on .nv-work > .nv-a .nv-s svg { stroke: #f0699f; }
+html body .nv-host .nv-row:not(.nv-work) > .nv-a:hover .nv-s svg, html body .nv-host .nv-cur:not(.nv-work) > .nv-a .nv-s svg { transform: translate(3px, -3px); }
+html body .nv-host .nv-a:focus-visible, html body .nv-host .nv-sub a:focus-visible { outline: 1px solid #f0699f; outline-offset: -1px; }
+/* WORK는 아래로 펼쳐지는 줄이라 화살표가 아래를 보고, 열리면 위로 돔 */
+html body .nv-host .nv-work .nv-s svg { transform: rotate(135deg); }
+html body .nv-host .nv-on .nv-work .nv-s svg { transform: rotate(-45deg); }
+
+/* WORK를 누르거나(폰, 키보드 포함) 마우스를 올리면 프로젝트 4개 */
+html body .nv-host .nv-sub { height: 0; overflow: hidden; opacity: 0; visibility: hidden; padding: 0 0 0 var(--c); transition: height .55s var(--e), opacity .3s ease, visibility 0s linear .55s; }
+html body .nv-host .nv-on .nv-sub { height: calc(4 * var(--s) + 22px); opacity: 1; visibility: visible; transition: height .55s var(--e), opacity .45s ease .12s, visibility 0s; }
+html body .nv-host .nv-sub a { display: flex; align-items: center; gap: 24px; height: var(--s); padding: 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .08); transform: none; opacity: 1; }
+html body .nv-host .nv-sub a span { flex: 0 0 150px; white-space: nowrap; font: 400 10px/1 "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: #6f6f76; }
+html body .nv-host .nv-sub a strong { font: 300 clamp(17px, 1.4vw, 21px)/1.2 "Inter", sans-serif; letter-spacing: 0; color: #d6d6da; transition: color .3s ease, transform .45s var(--e); }
 html body .nv-host .nv-sub a:hover strong, html body .nv-host .nv-sub a:focus-visible strong, html body .nv-host .nv-sub a.nv-cur strong { color: #f0699f; }
-/* 프로젝트 줄을 넓힌 만큼, 낮은 창에서는 위아래 빈 곳을 줄여 한 화면에 들어오게 함 */
-@media (min-width: 901px) and (max-height: 940px) {
-html body .nv-host .nv { padding-top: 124px; padding-bottom: 28px; gap: 26px; }
-}
-@media (min-width: 901px) and (max-height: 870px) {
-html body .nv-host .nv { padding-top: 118px; padding-bottom: 20px; gap: 20px; }
-html body .nv-host .nv-w { font-size: clamp(48px, min(7.2vw, 8.5vh), 120px); }
-html body .nv-host .nv-work:hover .nv-sub, html body .nv-host .nv-work:focus-within .nv-sub, html body .nv-host .nv-work.nv-open .nv-sub { padding-bottom: 20px; }
-}
+html body .nv-host .nv-sub a:hover strong { transform: translateX(6px); }
+
+/* 메뉴가 열릴 때: 줄이 차례로 아래에서 올라옴 */
+html body .nv-host .nv-row { opacity: 0; transform: translateY(26px); }
+html body .nv-host .nv.nv-in .nv-row { opacity: 1; transform: none; transition: opacity .55s ease, transform .7s var(--e); transition-delay: calc(var(--i) * .065s + .08s); }
+
+/* 메뉴가 열려 있는 동안 위에는 동그란 버튼만 (레퍼런스와 같음) */
+html body.ix-menu #stage header.hd .brand, html body.ix-menu #ix-hd .brand, html body.ix-menu #ix-hd .ix-hr .ix-place, html body.ix-menu #stage header.hd .ix-hr .ix-place, html body.ix-menu #ix-mb .ix-mt,
+html body .mh.op .mh-l, html body .mh.op .mh-place, html body .mh.op .mh-mt { opacity: 0 !important; pointer-events: none !important; transition: opacity .3s ease; }
+html body.ix-menu #stage header.hd .brand, html body.ix-menu #ix-hd .brand, html body .mh.op .mh-l { visibility: hidden !important; transition: opacity .3s ease, visibility 0s linear .3s; }
+html body.ix-menu #stage header.hd, html body.ix-menu #ix-hd, html body .mh.op { border-bottom-color: transparent !important; }
+
 @media (max-width: 900px) {
-html body .nv-host .nv { padding: 92px 20px 28px; gap: 22px; justify-content: flex-start; }
-html body .nv-host .nv-row > a { grid-template-columns: 44px minmax(0, 1fr) auto; padding: 12px 0; }
-html body .nv-host .nv-w { font-size: clamp(40px, 12vw, 64px); }
-html body .nv-host .nv-s { display: none; }
-html body .nv-host .nv-sub { max-height: none; opacity: 1; padding: 0 0 18px 44px; }
-html body .nv-host .nv-work:hover .nv-sub, html body .nv-host .nv-work:focus-within .nv-sub { padding: 0 0 18px 44px; }
+html body .nv-host { --r: clamp(76px, calc(14 * var(--u)), 140px); --s: 46px; }
+html body .nv-host .nv { --f: min(14vw, calc(var(--r) * .86)); padding: 72px 0 32px; }
+html body .nv-host .nv.nv-on { --r: clamp(62px, calc(10 * var(--u)), 110px); }
+html body .nv-host .nv-s > b { display: none; }
+html body .nv-host .nv-sub a { gap: 12px; }
 html body .nv-host .nv-sub a span { flex-basis: 118px; }
-html body .nv-host .nv-sub a { gap: 12px; padding: 12px 0; }
-html body .nv-host .nv-bar:first-child span:last-child { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .nv-sub, .nv-w { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html body .nv-host .nv *, html body .nv-host .nv.nv-in .nv-row { transition: none !important; } }
