@@ -128,7 +128,8 @@
 </style>
 <link rel="stylesheet" href="nav.css?v=21">
 <link rel="stylesheet" href="cursor.css?v=1">
-<style id="toc-room">@media (max-width:1379px){.toc{display:none!important}}</style></head>
+<style id="toc-room">@media (max-width:1379px){.toc{display:none!important}}</style><link rel="stylesheet" href="next.css?v=abf9f5c6">
+</head>
 <body>
 <div class="progress" id="prog" aria-hidden="true"></div>
 <div class="me-cursor" id="mc"><span class="mc-dot"></span><span class="mc-word" id="mcw"></span></div>
@@ -573,10 +574,11 @@
 </div>
 </section>
 </main>
-<footer class="end">
-<small>Next project</small>
-<a href="work-02.html" data-cursor="next project">SENSE<span>Project 02 · UX research -&gt;</span><img class="endimg" src="img/next/hero-02.webp?v=480d7669" alt="SENSE 첫 화면" width="1200" height="750" loading="lazy"></a>
-</footer>
+<nav class="nxp" style="--nx:#5ACDA0" aria-label="Next project"><div class="nxp-in"><p class="nxp-h">Next project</p><div class="nxp-g">
+<a class="nxc" href="work-02.html"><span class="nxm"><b>//02</b><span>UX Research / 2026</span></span><span class="nxi"><img src="img/next/hero-02.webp?v=480d7669" alt="SENSE 첫 화면" width="1200" height="750" loading="lazy"></span><span class="nxt"><strong>SENSE</strong><i aria-hidden="true">↗</i></span><span class="nxd">피할 수 없는 순간에도, 할 수 있는 대응을 찾습니다.</span></a>
+<a class="nxc" href="work-03.html"><span class="nxm"><b>//03</b><span>Web / 2023–2026</span></span><span class="nxi"><img src="img/next/hero-03.webp?v=5b0caff7" alt="롯데 웹사이트 운영 첫 화면" width="1200" height="750" loading="lazy"></span><span class="nxt"><strong>Lotte Web</strong><i aria-hidden="true">↗</i></span><span class="nxd">방문자가 매일 보는 롯데 웹사이트를 직접 운영했습니다.</span></a>
+<a class="nxc" href="work-04.html"><span class="nxm"><b>//04</b><span>Web / 2026</span></span><span class="nxi"><img src="img/next/hero-04.webp?v=55632fc4" alt="랜드잇 첫 화면" width="1200" height="750" loading="lazy"></span><span class="nxt"><strong>Land-it</strong><i aria-hidden="true">↗</i></span><span class="nxd">감정평가사 학원 랜드잇의 메인 페이지를 새로 디자인했습니다.</span></a>
+</div></div></nav>
 <script>
 /* always open the case study at the top (unless a chapter link was used) */
 if("scrollRestoration" in history)history.scrollRestoration="manual";
@@ -592,7 +594,7 @@ if(fine){document.documentElement.classList.add("custom");mc.classList.add("on")
 /* chapter tabs follow the reading position */
 const links=[...document.querySelectorAll(".toc a")];const toc=document.querySelector(".toc");
 const secs=[...document.querySelectorAll(".ch")];
-function mark(){{const e=document.querySelector(".end");const kb=document.getElementById("sktrack").getBoundingClientRect();toc.classList.toggle("show",!(kb.top<innerHeight*.75&&kb.bottom>innerHeight*.25)&&scrollY>innerHeight*.5&&(!e||e.getBoundingClientRect().top>innerHeight*.5+toc.offsetHeight*.5+24));}let ci=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)ci=i;});
+function mark(){{const e=document.querySelector(".nxp");const kb=document.getElementById("sktrack").getBoundingClientRect();toc.classList.toggle("show",!(kb.top<innerHeight*.75&&kb.bottom>innerHeight*.25)&&scrollY>innerHeight*.5&&(!e||e.getBoundingClientRect().top>innerHeight*.5+toc.offsetHeight*.5+24));}let ci=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)ci=i;});
 links.forEach((a,i)=>a.classList.toggle("on",i===ci));
 const a=links[ci],cy=a.offsetTop+a.offsetHeight/2,r=secs[ci].getBoundingClientRect(),pr=Math.max(0,Math.min(1,(innerHeight*.35-r.top)/r.height));
 const ny=ci<links.length-1?links[ci+1].offsetTop+links[ci+1].offsetHeight/2:cy,rail=toc.querySelector(".rail"),r0=rail.offsetTop,rh=rail.offsetHeight;

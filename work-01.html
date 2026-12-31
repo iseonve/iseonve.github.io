@@ -147,14 +147,14 @@
 <section class="ch cs" id="overview" data-step="overview">
 <div class="cs-hero">
 <div class="hcard">
-<img class="hbg" src="img/cs01/hero-wide.webp?v=a68c17f5" width="3800" height="1244" alt="" decoding="async">
+<img class="hbg" src="img/cs01/hero-tall.webp?v=8dea0b9f" width="3800" height="1584" alt="" decoding="async">
 <div class="hin">
 <span class="hpill">ChatGPT 기능 제안 · UX/UI 콘셉트 프로젝트</span>
 <h1 class="hh"><span class="ln"><span style="--d:1s">AI 속 내 <em>개인정보,</em></span></span><span class="ln"><span style="--d:1.15s"><em>내가</em> 컨트롤합니다.</span></span></h1>
 <p class="hp">AI에 질문을 쓰다 보면 이름이나 회사 이름 같은 개인정보가 함께 들어갑니다. 보내기 전에 개인정보를 확인하고, 처리 방법을 직접 고를 수 있는 기능을 기획했습니다.</p>
+<span class="hstatus"><i></i>개인정보 보호 ON</span>
 </div>
 </div>
-<div class="hstw"><span class="hstatus"><i></i>개인정보 보호 ON</span></div>
 <dl class="facts">
 <div><dt>키워드</dt><dd>개인정보 보호 · 사용자 선택권</dd></div>
 <div><dt>프로젝트 유형</dt><dd>기능 제안 · 콘셉트</dd></div>
@@ -1321,6 +1321,29 @@ html body .uf-s{font-size:12px}
 html body main .pnums b,html body main .dlt b,html body main .dct b,html body main .sfh2 h3 b{font-weight:700!important}
 html body #develop .cvi .nb{width:32px!important;border-radius:999px;font-size:12px}
 html body #develop .dch .ext .nl{font-size:12px}
+</style>
+<style id="hero-full">
+/* 2027-01-01 시안: 사진이 첫 화면을 다 채우고, 네 가지 정보는 사진 아래에 글자 한 줄로 */
+html body .cs-hero.cs-hero{position:relative;background:#030304;border-radius:0;overflow:hidden}
+html body .cs-hero .hcard .hin .hstatus.hstatus.hstatus{position:static;translate:none;margin:28px 0 0;background:rgba(26,26,29,.92);white-space:nowrap}
+html body .cs-hero .facts.facts div{border:0!important;padding:0;text-align:left}
+html body .cs-hero .facts.facts dt{font-size:14px;color:#BDBDC3}
+html body .cs-hero .facts.facts dd{font-size:16px;font-weight:600;color:#F2F2F2}
+@media (min-width:861px){
+ html body .cs-hero .hcard.hcard.hcard{--H:clamp(620px,100svh,1080px);border-radius:0}
+ html body .cs-hero .hcard .hin.hin.hin{padding:118px 0 132px!important;justify-content:center}
+ html body .cs-hero .facts.facts{position:absolute;z-index:4;left:0;right:0;bottom:0;margin:0;display:flex;justify-content:flex-start;gap:clamp(28px,4.4vw,64px);padding:72px max(32px,50% - 600px) 48px;background:linear-gradient(0deg,rgba(3,3,4,.74) 0%,rgba(3,3,4,.5) 45%,rgba(3,3,4,0) 100%)}
+}
+@media (max-width:860px){
+ html body .cs-hero .facts.facts{background:none;padding:28px 16px 44px;gap:22px 0}
+}
+@media (min-width:861px){
+ html body .cs-hero .hcard .hbg.hbg.hbg.hbg{--ih:max(var(--H)*1.02,100vw/2.36);aspect-ratio:3800/1584;height:var(--ih);width:auto;top:auto;bottom:0;left:clamp(100vw - var(--ih)*2.399,var(--tr) + 100px - var(--ih)*1.0436,0px)}
+}
+@media (max-width:860px){
+ html body .cs-hero .hcard.hcard.hcard{border-radius:0;--H:calc(506px + var(--w)*.92)}
+ html body .cs-hero .hcard .hbg.hbg.hbg.hbg{aspect-ratio:3800/1584;height:calc(var(--ph)*1.4043);top:calc(528px - var(--ph)*.514);clip-path:inset(calc(var(--ph)*.514 - 22px) 0 0 0)}
+}
 </style>
 </body>
 </html>

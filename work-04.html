@@ -529,5 +529,31 @@ html body .sproc .pin.pin.pin,html body #define .cs.dfk.dfk.dfk,html body .s2 .b
 .cs-hero .hp.hp{font-size:18px;line-height:1.67;color:#BDBDC3}
 </style>
 <style id="guide-fit">html body .toc a b{font-size:12px!important}@media (max-width:860px){html body .cs-hero .hh.hh{font-size:40px}}</style>
+<style id="hero-full">
+/* 2027-01-01 시안: 사진이 첫 화면을 다 채우고, 네 가지 정보는 사진 아래에 글자 한 줄로 */
+html body .cs-hero.cs-hero{position:relative;background:#030304;border-radius:0;overflow:hidden}
+html body .cs-hero .hcard .hin .hstatus.hstatus.hstatus{position:static;translate:none;margin:28px 0 0;background:rgba(26,26,29,.92);white-space:nowrap}
+html body .cs-hero .facts.facts div{border:0!important;padding:0;text-align:left}
+html body .cs-hero .facts.facts dt{font-size:14px;color:#BDBDC3}
+html body .cs-hero .facts.facts dd{font-size:16px;font-weight:600;color:#F2F2F2}
+@media (min-width:861px){
+ html body .cs-hero .hcard.hcard.hcard{--H:clamp(620px,100svh,1080px);border-radius:0}
+ html body .cs-hero .hcard .hin.hin.hin{padding:118px 0 132px!important;justify-content:center}
+ html body .cs-hero .facts.facts{position:absolute;z-index:4;left:0;right:0;bottom:0;margin:0;display:flex;justify-content:flex-start;gap:clamp(28px,4.4vw,64px);padding:72px max(32px,50% - 600px) 48px;background:linear-gradient(0deg,rgba(3,3,4,.74) 0%,rgba(3,3,4,.5) 45%,rgba(3,3,4,0) 100%)}
+}
+@media (max-width:860px){
+ html body .cs-hero .facts.facts{background:none;padding:28px 16px 44px;gap:22px 0}
+}
+@media (min-width:1001px){
+ html body .cs .cs-hero .hwin.hwin{bottom:136px;border-radius:22px}
+}
+@media (min-width:861px){
+ html body .cs-hero .hcard .hin.hin.hin{padding:var(--top) 0 132px!important;justify-content:flex-start}
+ html body .cs-hero .facts.facts{background:none}
+}
+@media (max-width:1000px){html body .cs .cs-hero .hwin.hwin{height:auto;border-radius:22px}}
+@media (min-width:861px) and (max-width:1000px){html body .cs-hero .facts.facts{position:static;padding:36px 24px 44px;flex-wrap:wrap}}
+@media (max-width:860px){html body .cs .cs-hero .hwin.hwin{border-radius:16px}html body .cs-hero .hcard.hcard{padding-bottom:8px;border-radius:0}}
+</style>
 </body>
 </html>
