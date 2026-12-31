@@ -454,7 +454,7 @@
 <div class="dwrap">
 <p class="kick2 g">Prototype</p>
 <h3 class="th">프로토타입</h3>
-<p class="dp sm">화면 11개를 한 흐름으로 이었습니다. 개인정보 감지(1-3)에서 ‘전체 가리기’와 ‘항목별 확인’ 두 갈래로 나뉩니다.</p>
+<p class="dp sm">화면 11개를 한 흐름으로 이었습니다. 개인정보 감지(1-3)에서 ‘전체 가리기’⁠와 ‘항목별 확인’ 두 갈래로 나뉩니다.</p>
 <div class="wfx"><div class="wf" id="wf">
 <svg class="wfl" id="wfl" aria-hidden="true"></svg>
 <span class="wfr" style="grid-row:1">01 개인정보 감지</span><span class="wfr" style="grid-row:2">02 항목별 처리</span><span class="wfr" style="grid-row:3">03 전후 비교</span>
@@ -892,7 +892,7 @@ const W=wf.getBoundingClientRect();svg.setAttribute("viewBox",`0 0 ${W.width} ${
 const R=id=>{const e=document.getElementById(id),im=e.querySelector("img")||e.querySelector("span")||e,r=im.getBoundingClientRect(),f=e.getBoundingClientRect();return{l:r.left-W.left,r:r.right-W.left,t:r.top-W.top,b:f.bottom-W.top,cx:(r.left+r.right)/2-W.left,cy:(r.top+r.bottom)/2-W.top,ib:r.bottom-W.top};};
 E.forEach(([a,b,lab,green,mode])=>{const A=R(a),B=R(b);let d,lx,ly,ex,ey,dir;
 if(mode==="down"){const yb=A.b+8,yt=B.t-8,ym=yb+(yt-yb)*.35;d=`M${A.cx},${A.b+8} V${ym} H${B.cx} V${B.t-8}`;lx=(A.cx+B.cx)/2;ly=ym;ex=B.cx;ey=B.t-8;dir="d";}
-else{const y=B.cy&&Math.abs(B.cy-A.cy)<40?A.cy:A.cy;d=`M${A.r+8},${y} H${B.l-10}`;lx=(A.r+B.l)/2;ly=y;ex=B.l-10;ey=y;dir="r";}
+else{const y=/^(w12|w13|w21|w22|w23|w31|w32)$/.test(a)?A.t+(A.ib-A.t)*.3:A.cy;d=`M${A.r+8},${y} H${B.l-10}`;lx=(A.r+B.l)/2;ly=y;ex=B.l-10;ey=y;dir="r";}
 const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);if(green)p.classList.add("g");svg.appendChild(p);
 const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;const dl=T(a)+.15;p.style.setProperty("--d",dl+"s");
 const h=document.createElementNS("http://www.w3.org/2000/svg","path");h.setAttribute("d",dir==="r"?`M${ex},${ey-5} L${ex+8},${ey} L${ex},${ey+5}Z`:`M${ex-5},${ey} L${ex},${ey+8} L${ex+5},${ey}Z`);h.setAttribute("class","ah"+(green?" g":""));h.style.setProperty("--d",(dl+.55)+"s");svg.appendChild(h);
@@ -1195,6 +1195,29 @@ html body .htbl.htbl{overflow:visible;padding:0;background:none;box-shadow:none;
 .htbl.htbl tr>td:first-child{padding:0 0 6px;font-size:16px}
 .htbl.htbl td:nth-child(n+2)::before{position:absolute;left:0;font-size:14px;color:#9D9DA4}
 .htbl.htbl td:nth-child(2)::before{content:"원문"}.htbl.htbl td:nth-child(3)::before{content:"가리기"}.htbl.htbl td:nth-child(4)::before{content:"별칭으로 변경"}.htbl.htbl td:nth-child(5)::before{content:"유지"}
+}
+</style>
+<style id="phone2">
+@media (max-width:760px){
+html body .afstack .afrow1.afrow1{grid-template-columns:1fr!important;gap:20px!important}
+html body #define .jour.jour{overflow:hidden;padding:12px 14px!important}
+html body #define .jour.jour>*{min-width:0}
+html body #define .jour .jr.jr{min-width:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;padding:18px 0!important}
+html body #define .jour .jr>.jl{grid-column:1/-1;text-align:center;font-size:13px}
+html body #define .jour .jst b{flex-direction:column!important;gap:6px!important;font-size:15px!important;line-height:1.35;text-align:center}
+html body #define .jour .jth b{font-size:14px!important;line-height:1.45}
+html body #define .jour .jpn p{font-size:14px!important;line-height:1.5}
+html body #define .jour .jhp p span{padding:10px 8px;font-size:13.5px;line-height:1.45}
+html body #define .jour .jr.jem{display:block;height:230px!important}
+html body #define .jour .jr.jem>.jl{display:block;padding-top:16px}
+html body #define .jour .jem .jl small{display:none}
+html body #define .jour .jcv{left:0;top:56px;bottom:20px}
+html body #define .jour .jsv{position:absolute;inset:0;width:100%;height:100%}
+html body #define .karr.karr,html body #develop .ffl .ffa.ffa{transform:rotate(90deg)}
+.ufx,.wfx,.ia{scrollbar-width:none}.ufx::-webkit-scrollbar,.wfx::-webkit-scrollbar,.ia::-webkit-scrollbar{display:none}
+html body #develop li.o>p{display:none}
+html body #develop .msum p{display:flex!important;flex-wrap:wrap;gap:8px 16px!important}
+html body #develop .msum p b{flex-basis:100%}
 }
 </style>
 </body>
