@@ -73,5 +73,5 @@ html body .nv-host .nv-sub a span { flex-basis: 118px; }
 
 /* 프로젝트 맨 아래 Next project 제목: 메인 큰 제목과 같은 글꼴 (Inter 100, 대문자, 자간 -0.055em). 크기는 원래 그대로 */
 html body .end > a { font-family: Inter, 'Pretendard Variable', Pretendard, sans-serif; font-weight: 100; text-transform: uppercase; letter-spacing: -.055em; text-wrap: balance; }
-html body .end > a > span { letter-spacing: 0; }
+html body .end > a > span { letter-spacing: calc(clamp(40px, 5vw, 80px) * -.01); }
 html body .nextpj > b { font-family: Inter, 'Pretendard Variable', Pretendard, sans-serif; font-weight: 100; text-transform: uppercase; letter-spacing: -.055em; }
