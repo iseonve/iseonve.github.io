@@ -77,3 +77,11 @@ html body .nv-host .nv-sub a span { flex-basis: 118px; }
 html body .end > a { font-family: Inter, 'Pretendard Variable', Pretendard, sans-serif; font-weight: 100; text-transform: uppercase; letter-spacing: -.055em; text-wrap: balance; }
 html body .end > a > span { letter-spacing: calc(clamp(40px, 5vw, 80px) * -.01); }
 html body .nextpj > b { font-family: Inter, 'Pretendard Variable', Pretendard, sans-serif; font-weight: 100; text-transform: uppercase; letter-spacing: -.055em; }
+
+/* 2026-12-31: Next project 네 페이지 공통. 이름표와 제목을 본문과 같은 1200 선에 */
+@media (min-width: 861px) { html body footer.end { padding: 120px max(24px, calc(50% - 600px)) 140px; } }
+
+/* 내려갈 때 MENU 글자가 본문과 겹쳐서, 글자는 첫 화면과 마우스를 올렸을 때만. 동그란 버튼은 늘 보임 */
+html body #ix-mb .ix-mt { transition: opacity .3s ease; }
+html body.ix-scrolled:not(.ix-menu) #ix-mb .ix-mt { opacity: 0; }
+html body.ix-scrolled:not(.ix-menu) #ix-mb .ix-mc { background: rgba(10, 10, 12, .82); }
