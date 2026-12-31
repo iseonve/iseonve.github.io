@@ -1151,7 +1151,9 @@ html body .hdr.hs .hnow,html body .hdr.hs.lt .hnow{color:#9D9DA4!important}html 
 </script>
 <script src="nav.js?v=3" defer></script>
 <style id="tone2">
-/* 배경은 검정 하나, 상자 회색은 #1A1A1D 하나 */
+/* 배경은 처음 밝은 판의 순서 그대로: 흰색은 검정, 회색은 깊은 회색, 연두는 아주 어두운 초록. 상자 회색은 #1A1A1D 하나 */
+.cs.prm.prm,.cs.dfx.dfx,.cs.dfp.dfp,.cs.dvS.dvS,.cs.dvG.dvG,.cs.dvU.dvU,.cs.dlv.dlv{background:#101013}
+.cs-proc .pin.pin,.cs.dfk.dfk,.cs.dvF.dvF{background:#0C1814}
 .dh em{font-style:normal;color:var(--ac)}
 .kick2.kick2{color:var(--ac)}
 .msum .nb.s,.ffc .nb.s,.q em.q,.cs .q em{background:#030304}
@@ -1163,7 +1165,7 @@ html body .hdr.hs .hnow,html body .hdr.hs.lt .hnow{color:#9D9DA4!important}html 
 @media(min-width:861px){.cs .msum{margin-left:0;margin-right:0}}
 .cs.dfq .dwrap.dwrap,.dvS .skhead.skhead,#develop .skhead.skhead{box-sizing:border-box;max-width:1264px;margin-left:auto;margin-right:auto}
 /* 첫 화면: 높이를 먼저 정하고(창 높이보다 270 낮게, 최대 860) 사진은 그 높이에 맞춰 통째로 넣는다. 아래에 다음 내용이 조금 보인다 */
-.cs-hero.cs-hero{background:#030304}
+.cs-hero.cs-hero{background:#1A1A1D;border-radius:0 0 40px 40px;overflow:hidden}
 .cs-hero .hcard.hcard{--H:clamp(500px,calc(100svh - 270px),860px);--ph:min(calc(var(--H)*1.2),54vw);height:var(--H)!important;background:#030304}
 .cs-hero .hcard .hbg.hbg.hbg{inset:auto;left:auto;right:calc(var(--ph)*-.235);bottom:auto;top:calc(var(--H) - var(--ph)*.88);width:auto;height:var(--ph);max-width:none;object-fit:fill;transform:none;
 -webkit-mask-image:linear-gradient(90deg,transparent,#000 26%),linear-gradient(180deg,transparent,#000 9%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 26%),linear-gradient(180deg,transparent,#000 9%);mask-composite:intersect}
