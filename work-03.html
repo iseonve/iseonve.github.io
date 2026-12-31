@@ -1007,8 +1007,7 @@ footer.end a span{display:block;margin-top:14px;font:400 13px/24px "JetBrains Mo
 footer.end img.endimg{display:block;box-sizing:border-box;width:min(480px,100%);height:auto;aspect-ratio:16/10;margin-top:32px;border:1px solid rgba(255,255,255,.14);border-radius:20px;object-fit:cover;object-position:0 0;transition:border-color .2s}
 footer.end a:hover .endimg{border-color:#FF4B57}
 @media (max-width:860px){footer.end{grid-template-columns:1fr;row-gap:8px;padding:48px 16px 72px}footer.end small,footer.end a{grid-column:1}}
-/* Overview: 상자 없이, 글자는 다른 페이지 크기 */
-.ov3-card.ov3-card{background:none}
+/* Overview: 테두리 없는 면 상자, 글자는 다른 페이지 크기 */
 .ov3-txt .badge{margin-bottom:18px}
 .ov3-txt .en{font-size:clamp(28px,2.64vw,38px)}
 .ov3-txt .ko{margin-top:28px;font-size:18px;line-height:1.75;color:#C9C9CE;word-break:keep-all}
@@ -1089,6 +1088,27 @@ footer.end a:hover .endimg{border-color:#FF4B57}
  .ximp .gw2,.xcat .gw2,.xben .gw2{left:16px;right:16px;width:auto}
  .xben .xben-txt{margin-top:calc(8*var(--u) + 48px)}
 }
+</style>
+<style id="l-face">
+/* 2026-12-31: 붉은 배경 위의 면은 붉은 기가 도는 어두운 색 하나로 */
+:root{--face:#1F1416;--bar:#352326}
+.tl .row i{background:var(--bar)}.tl .row.on i{background:var(--red)}
+.tl .yr b,.tl .yr span{color:#A79A9C}
+.cin-pill .bg{background:rgba(53,35,38,.9)}
+.c5-kw,.c5-sq{background:var(--face)}
+.ov3-card.ov3-card{background:var(--face);border-radius:32px}
+@media (min-width:901px){
+ .ov3.ov3{height:auto;padding-top:clamp(88px,8vw,120px)}
+ .ov3-card.ov3-card{position:relative;left:auto;top:auto;transform:none;box-sizing:border-box;width:min(1200px,100% - 48px);height:auto;min-height:440px;margin:0 auto;display:flex;align-items:center;padding:72px 0}
+ .ov3-txt.ov3-txt{position:static;left:auto;width:48%;margin-left:45%}
+ .ov3-icon.ov3-icon{left:calc(50% - min(600px,50vw - 24px) + min(96px,6vw));top:calc(50% + clamp(44px,4vw,60px));translate:0 -50%;width:min(331px,25vw)}
+}
+@media (max-width:900px){
+ .ov3.ov3{padding:56px 24px 0}
+ .ov3-card.ov3-card{padding:288px 28px 44px;border-radius:28px}
+ .ov3-icon.ov3-icon{top:92px}
+}
+@media (max-width:600px){.ov3.ov3{padding:48px 16px 0}.ov3-card.ov3-card{padding:272px 20px 36px;border-radius:24px}.ov3-icon.ov3-icon{top:80px;width:200px;margin-left:-100px}}
 </style>
 </body>
 </html>

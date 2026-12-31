@@ -893,7 +893,7 @@ const R=id=>{const e=document.getElementById(id),im=e.querySelector("img")||e.qu
 ["w11","w21","w31"].forEach((id,k)=>{const a=R(id);if(k)wf.querySelectorAll(".wfr")[k].style.left=(a.cx+15)+"px";});const wd=document.getElementById("wd1");wd.style.top="0px";wd.style.top=(R("w14").t+40-R("wd1").cy)+"px";
 E.forEach(([a,b,lab,green,mode])=>{const A=R(a),B=R(b);let d,lx,ly,ex,ey,dir;
 if(mode==="down"){const yb=A.b+8,yt=B.t-8,ym=yb+(yt-yb)*.35;d=`M${A.cx},${A.b+8} V${ym} H${B.cx} V${B.t-8}`;lx=(A.cx+B.cx)/2;ly=ym;ex=B.cx;ey=B.t-8;dir="d";}
-else{const y=A.t+40;d=`M${A.r+8},${y} H${B.l-10}`;lx=(A.r+B.l)/2;ly=y;ex=B.l-10;ey=y;dir="r";}
+else{const y=A.t+40;d=`M${A.r+8},${y} H${B.l-17}`;lx=(A.r+B.l)/2;ly=y;ex=B.l-17;ey=y;dir="r";}
 const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);if(green)p.classList.add("g");svg.appendChild(p);
 const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;const dl=T(a)+.15;p.style.setProperty("--d",dl+"s");
 const h=document.createElementNS("http://www.w3.org/2000/svg","path");h.setAttribute("d",dir==="r"?`M${ex},${ey-5} L${ex+8},${ey} L${ex},${ey+5}Z`:`M${ex-5},${ey} L${ex},${ey+8} L${ex+5},${ey}Z`);h.setAttribute("class","ah"+(green?" g":""));h.style.setProperty("--d",(dl+.55)+"s");svg.appendChild(h);
@@ -1238,6 +1238,12 @@ html body #define .afrow2 .bwide{background:#F6F6F4!important}
 #wf .wft.up,.js #wf.go .wft.up{transform:translate(-50%,-100%)}
 .js #wf .wft.up{transform:translate(-50%,-100%) scale(.6)}
 #wf .wft.two{white-space:pre;border-radius:14px;padding:5px 12px}
+</style>
+<style id="p-calm">
+/* 2026-12-31: 데이터 부분은 큰 숫자에만 초록 */
+#discover .dstats dd{color:#F2F2F2}
+#discover .dcard .dkn{color:#8E8E96!important}#discover .dcard h3 b{color:#8E8E96}
+#discover .dchips i{background:#26262A;color:#DEDEE2}
 </style>
 </body>
 </html>
