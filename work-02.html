@@ -170,7 +170,7 @@
 </style>
 <style id="accent">
 /* 포인트 색: 여기 값만 바꾸면 페이지 전체가 같이 바뀜 */
-:root{--ac:#B7ABDC;--ac-2:#CBC2E6;--ac-fill:#695A9C;--ac-mid:#7C6DAF;--ac-rgb:166,152,210;--wm:#D1A67E;--wm-fill:#8F6238;--wm-rgb:209,166,126;--bl:#97A9D6;--bl-fill:#5669A0;--rd:#DA98A5;--rd-fill:#A2566A;--rd-rgb:200,120,138;--pi-y:#EADFA8;--pi-v:#CDC4E4}
+:root{--ac:#B8A0F8;--ac-2:#CDBEFB;--ac-fill:#6E52AA;--ac-mid:#8366C3;--ac-rgb:164,138,232;--wm:#D1A67E;--wm-fill:#8F6238;--wm-rgb:209,166,126;--bl:#97A9D6;--bl-fill:#5669A0;--rd:#DA98A5;--rd-fill:#A2566A;--rd-rgb:200,120,138;--pi-y:#EADFA8;--pi-v:#CDC4E4}
 </style>
 <style id="dark-fix">
 /* readable text on the softened fills, and light leftovers on dark */
@@ -1217,7 +1217,7 @@ i.f{background:var(--g)}i.h{background:linear-gradient(90deg,var(--g) 50%,#2E234
 </main>
 <footer class="end">
 <small>Next project</small>
-<a href="work-03.html" data-cursor="next project">Lotte Web<span>Project 03 · Web design &amp; operation -&gt;</span><img class="endimg" src="./img/next/work-03.webp" alt="롯데 웹사이트 운영 첫 화면" width="1200" height="750" loading="lazy"></a>
+<a href="work-03.html" data-cursor="next project">Lotte Web<span>Project 03 · Web design &amp; operation -&gt;</span><img class="endimg" src="img/next/work-03.webp?v=7aa623d5" alt="롯데 웹사이트 운영 첫 화면" width="1200" height="750" loading="lazy"></a>
 </footer>
 <script>
 if("scrollRestoration" in history)history.scrollRestoration="manual";
@@ -1312,20 +1312,20 @@ tabs.addEventListener("keydown",e=>{const i=[...tabs.children].findIndex(b=>b.ge
 show(8,false);})();
 /* prototype wireflow */
 (()=>{const wf=document.getElementById("wf");if(!wf)return;const svg=document.getElementById("wfl");
-const E=[["xa1","xa2","시작하기"],["xa2","xa3","선택하기"],["xa3","xa4","연결"],["xa4","xb1","이동 시작",1,"down"],["xb1","xb2","목적지 검색"],["xb2","xb3","도착 선택"],["xb3","xb4","경로 탭"],["xb4","xb5","이 코스로 설정"],["xb5","xc1","모드 실행",1,"down"],["xc1","xc2","저장 → 다음 이동",1],["xc2","xcd","적용"],["xc1","xd1","워치로 이어서",0,"down"],["xd1","xd2","탭"],["xd2","xd3","종료"],["xd3","xd4","감각 저장"],["xd4","xdd",""]];
+const E=[["xa1","xa2","시작하기"],["xa2","xa3","선택하기"],["xa3","xa4","연결"],["xa4","xb1","이동 시작",1,"down"],["xb1","xb2","목적지 검색"],["xb2","xb3","도착 선택"],["xb3","xb4","경로 탭"],["xb4","xb5","이 코스로 설정"],["xb5","xc1","모드 실행",1,"down"],["xc1","xc2","저장 →\n다음 이동",1],["xc2","xcd","적용"],["xc1","xd1","워치로 이어서",0,"down"],["xd1","xd2","탭"],["xd2","xd3","종료"],["xd3","xd4","감각 저장"],["xd4","xdd",""]];
 const ORD=["xa1","xa2","xa3","xa4","xb1","xb2","xb3","xb4","xb5","xc1","xc2","xcd","xd1","xd2","xd3","xd4","xdd"];
 const T=id=>{const i=ORD.indexOf(id);return .15+i*.22;};
 function draw(){svg.querySelectorAll("*").forEach(n=>n.remove());wf.querySelectorAll(".wft").forEach(n=>n.remove());
 const W=wf.getBoundingClientRect();svg.setAttribute("viewBox",`0 0 ${W.width} ${W.height}`);
-const R=id=>{const e=document.getElementById(id),im=e.querySelector("img")||e.querySelector("span")||e,r=im.getBoundingClientRect(),f=e.getBoundingClientRect();return{l:r.left-W.left,r:r.right-W.left,t:r.top-W.top,b:f.bottom-W.top,cx:(r.left+r.right)/2-W.left,cy:(r.top+r.bottom)/2-W.top};};
-let lane=0;
+const R=id=>{const e=document.getElementById(id),im=e.querySelector("img")||e.querySelector("span")||e,l=e.offsetLeft,t=e.offsetTop,w=e.offsetWidth,ih=im.offsetHeight;return{l,r:l+w,t,b:t+e.offsetHeight,cx:l+w/2,cy:t+ih/2,ib:t+ih};};
+["xa1","xb1","xc1","xd1"].forEach((id,k)=>{const a=R(id);if(k)wf.querySelectorAll(".wfr")[k].style.left=(a.cx+15)+"px";});[["xcd","xc2"],["xdd","xd4"]].forEach(([p,q])=>{const e=document.getElementById(p);e.style.top="0px";e.style.top=(R(q).cy-R(p).cy)+"px";});
 E.forEach(([a,b,lab,green,mode])=>{const A=R(a),B=R(b);let d,lx,ly,ex,ey,dir;
 if(mode==="down"){const yb=A.b+8,yt=B.t-8,ym=yb+(yt-yb)*(Math.abs(A.cx-B.cx)<2?.5:.35);d=`M${A.cx},${yb} V${ym} H${B.cx} V${yt}`;lx=(A.cx+B.cx)/2;ly=ym;ex=B.cx;ey=yt;dir="d";}
 else{const y=A.cy;d=`M${A.r+8},${y} H${B.l-10}`;lx=(A.r+B.l)/2;ly=y;ex=B.l-10;ey=y;dir="r";}
 const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);if(green)p.classList.add("g");svg.appendChild(p);
 const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;const dl=T(a)+.15;p.style.setProperty("--d",dl+"s");
 const h=document.createElementNS("http://www.w3.org/2000/svg","path");h.setAttribute("d",dir==="r"?`M${ex},${ey-5} L${ex+8},${ey} L${ex},${ey+5}Z`:`M${ex-5},${ey} L${ex},${ey+8} L${ex+5},${ey}Z`);h.setAttribute("class","ah"+(green?" g":""));h.style.setProperty("--d",(dl+.55)+"s");svg.appendChild(h);
-if(lab){const t=document.createElement("span");t.className="wft"+(green?" g":"");t.textContent=lab;t.style.left=lx+"px";t.style.top=(ly-(dir==="r"?18:0))+"px";t.style.setProperty("--d",(dl+.35)+"s");wf.appendChild(t);}});}
+if(lab){const t=document.createElement("span");t.className="wft"+(green?" g":"")+(dir==="r"?" up":"")+(lab.includes("\n")?" two":"");t.textContent=lab;t.style.left=lx+"px";t.style.top=(ly-(dir==="r"?14:0))+"px";t.style.setProperty("--d",(dl+.35)+"s");wf.appendChild(t);}});}
 wf.querySelectorAll(".wfp,.wfd").forEach(e=>e.style.setProperty("--d",T(e.id)+"s"));
 wf.querySelectorAll(".wfn").forEach((e,i)=>e.style.setProperty("--d",(1+i*1.6)+"s"));
 const go=()=>wf.classList.add("go");
@@ -3331,7 +3331,7 @@ html body #spec .hq.hq{padding:0!important;background:none!important;border-radi
 .sbm .sbh>b,.sbm .sbh>span{border:0;padding:0}
 #define .cs.dfq .dwrap.dwrap,.dvS .skhead.skhead,#develop .skhead.skhead{box-sizing:border-box;max-width:1264px;margin-left:auto;margin-right:auto}
 /* 첫 화면: 높이를 먼저 정하고(창 높이보다 270 낮게, 최대 860) 사진은 그 높이에 맞춰 통째로 넣는다. 아래에 다음 내용이 조금 보인다 */
-.cs-hero.cs-hero{background:#1A1A1D;border-radius:0 0 40px 40px;overflow:hidden}
+.cs-hero.cs-hero{background:#131315;border-radius:0 0 40px 40px;overflow:hidden}
 .cs-hero .hcard.hcard{--H:clamp(500px,calc(100svh - 270px),860px);--ph:min(calc(var(--H)*1.12),58vw);height:var(--H)!important;background:#030304}
 .cs-hero .hcard .hbg.hbg.hbg{inset:auto;left:auto;right:0;bottom:auto;top:calc(var(--H) - var(--ph)*.893);width:auto;height:var(--ph);max-width:none;object-fit:fill;
 -webkit-mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(180deg,transparent,#000 9%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(180deg,transparent,#000 9%);mask-composite:intersect}
@@ -3441,7 +3441,7 @@ html body #test .ba .bap figure .scw{width:82%;max-width:280px}
 html body #test .ba.ba .bal{margin-top:-12px!important;padding:16px 18px 18px 34px!important}
 /* 흐름 그림: 이름표가 제목을 안 가리게 */
 .wfx{scrollbar-width:none}.wfx::-webkit-scrollbar{display:none}
-html body #develop .wfr[style*="grid-row:4"]{padding-left:146px}
+
 #test .ov.sav b{font-size:11px;letter-spacing:-.03em;white-space:nowrap}#test .ov.lab3{white-space:nowrap;letter-spacing:-.03em}
 html body #research .covw .cov .cr:not(.hd):not(.me) .cd:nth-child(6){margin:0!important;align-self:start;display:grid;background:none}
 html body #define .pc5 .ptop>img{align-self:flex-start!important;margin-left:0!important}
@@ -3460,6 +3460,22 @@ html body #test .ba .bah.bah b{margin-top:0}
 @media (max-width:720px){.vpc3 .vsvg:not(.vph){display:none}.vpc3 .vsvg.vph{display:block;max-width:560px;margin:0 auto}}
 html body .fcs img:not(.wimg){aspect-ratio:393/852!important;margin:auto auto 28px!important;border-bottom:7px solid #D9D9DE;border-radius:34px!important}
 @media (max-width:900px){html body .fcs img:not(.wimg){width:56%!important}}
+</style>
+<style id="wf-room">
+/* 2026-12-31: 흐름 그림의 간격. 폰 사이를 넓히고 이름표와 화살표를 띄움, 줄마다 같은 높이 */
+#wf{grid-template-columns:repeat(4,265px) 140px;min-width:1200px;row-gap:96px}
+#wf .wfp{justify-self:start;width:140px}
+#wf .wfp.wt{width:150px}
+#wf .wfd{justify-self:start}
+#wf #xdd{justify-self:end}
+#wf .wfn{margin-left:-72px;padding:18px 18px}
+#wf .wfm{margin:0;padding:20px 22px}
+#wf .wfl .ah:not(.g){fill:#85858F}
+#wf .wfr{margin-top:-32px}
+#wf .wft{text-align:center;line-height:18px}
+#wf .wft.up,.js #wf.go .wft.up{transform:translate(-50%,-100%)}
+.js #wf .wft.up{transform:translate(-50%,-100%) scale(.6)}
+#wf .wft.two{white-space:pre;border-radius:14px;padding:5px 12px}
 </style>
 </body>
 </html>
