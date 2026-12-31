@@ -15,7 +15,7 @@
 #root{opacity:0;transition:opacity .35s ease}html.mp-ready #root{opacity:1}</style>
 <script>
 /* SENSE symbol on the earbuds case screen (replaces the word): violet, glowing, on the screen's dark ground */
-(function(){var img=new Image(),ok=false,wait=[];img.onload=function(){ok=true;wait.splice(0).forEach(function(f){try{f()}catch(e){}})};img.src='img/sense-symbol.png';
+(function(){var img=new Image(),ok=false,wait=[];img.onload=function(){ok=true;wait.splice(0).forEach(function(f){try{f()}catch(e){}})};img.src='img/sense-symbol.png?v=0ff71e';
 window.__senseSym=function(ctx,w,h,col,redo){if(!ok){wait.push(redo);return false}
 ctx.save();ctx.shadowBlur=0;ctx.fillStyle=(col&&col.bg)||'#05030a';ctx.fillRect(0,0,w,h);
 var sh=h*.62,sw=sh*img.width/img.height,x=(w-sw)/2,y=(h-sh)/2;
@@ -26,7 +26,7 @@ ctx.shadowBlur=0;ctx.fillStyle='rgba(0,0,0,.16)';for(var k=0;k<h;k+=4)ctx.fillRe
 <script>
 /* hover on a first-screen object: its screen shows the project's mark */
 window.__isHov=function(n){var o=document.querySelector('.obj[data-obj="'+n+'"]');return !!(o&&o.classList.contains('hov'))};
-(function(){var L={sense:['img/sense-symbol.png','#b98bff','rgba(154,75,255,.9)',.62],gpt:['img/chatgpt-mark.png','#7dffae','rgba(43,255,126,.85)',.62],lotte:['img/lotte-glyph.png','#ff6a5a','rgba(255,77,61,.9)',.78]},I={};
+(function(){var L={sense:['img/sense-symbol.png?v=0ff71e','#b98bff','rgba(154,75,255,.9)',.62],gpt:['img/chatgpt-mark.png?v=3f38a3','#7dffae','rgba(43,255,126,.85)',.62],lotte:['img/lotte-glyph.png?v=480d1b','#ff6a5a','rgba(255,77,61,.9)',.78]},I={};
 Object.keys(L).forEach(function(k){var im=new Image();im.onload=function(){I[k].ok=true;I[k].w.splice(0).forEach(function(f){try{f()}catch(e){}})};I[k]={im:im,ok:false,w:[]};im.src=L[k][0]});
 window.__drawLogo=function(ctx,w,h,k,redo){var e=I[k],cfg=L[k];if(!e)return false;if(!e.ok){redo&&e.w.push(redo);return false}var img=e.im;
 ctx.save();ctx.shadowBlur=0;ctx.fillStyle='#030304';ctx.fillRect(0,0,w,h);var sh=h*cfg[3],sw=sh*img.width/img.height;if(sw>w*.8){sw=w*.8;sh=sw*img.height/img.width}var x=(w-sw)/2,y=(h-sh)/2,src=img;
@@ -949,10 +949,10 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
 
   // ---- selected works (between the headline and About) and a contact line under THANKS ----
   var WORKS = [
-    { no: 'PJ.01 · AI Privacy', t: 'AI Privacy', d: 'AI 속 내 개인정보, 내가 컨트롤합니다.', tags: '기능 제안 · 콘셉트', yr: 'Concept / 2026', img: 'img/cs01/hero-bg.webp', href: 'work-01.html', c: '#2bff7e', cg: '43,255,126' },
-    { no: 'PJ.02 · SENSE', t: 'SENSE', d: '피할 수 없는 순간에도, 할 수 있는 대응을 찾습니다.', tags: '이동 지원 서비스 · UX 리서치', yr: 'UX Research / 2026', img: 'img/sense/hero-subway-v4.webp', href: 'work-02.html', c: '#b07cff', cg: '154,75,255' },
-    { no: 'PJ.03 · Lotte Web', t: 'Lotte Web', d: '방문자가 매일 보는 롯데 웹사이트를 직접 운영했어요.', tags: '웹 디자인 · PC / MO', yr: 'Web / 2023–2026', img: 'img/pj03/esg-main-pc.webp', href: 'work-03.html', c: '#ff5a4a', cg: '255,77,61' },
-    { no: 'PJ.04 · Land-it', t: 'Land-it', d: '감정평가사 학원 랜드잇의 메인 페이지를 새로 디자인했어요.', tags: '웹 디자인 · 메인 페이지', yr: 'Web / 2026', img: 'img/landit/card.webp', href: 'work-04.html', c: '#4288F5', cg: '66,136,245' }
+    { no: 'PJ.01 · AI Privacy', t: 'AI Privacy', d: 'AI 속 내 개인정보, 내가 컨트롤합니다.', tags: '기능 제안 · 콘셉트', yr: 'Concept / 2026', img: 'img/cs01/hero-bg.webp?v=de01ba', href: 'work-01.html', c: '#2bff7e', cg: '43,255,126' },
+    { no: 'PJ.02 · SENSE', t: 'SENSE', d: '피할 수 없는 순간에도, 할 수 있는 대응을 찾습니다.', tags: '이동 지원 서비스 · UX 리서치', yr: 'UX Research / 2026', img: 'img/sense/hero-subway-v4.webp?v=0a9afa', href: 'work-02.html', c: '#b07cff', cg: '154,75,255' },
+    { no: 'PJ.03 · Lotte Web', t: 'Lotte Web', d: '방문자가 매일 보는 롯데 웹사이트를 직접 운영했어요.', tags: '웹 디자인 · PC / MO', yr: 'Web / 2023–2026', img: 'img/pj03/esg-main-pc.webp?v=bf7cb5', href: 'work-03.html', c: '#ff5a4a', cg: '255,77,61' },
+    { no: 'PJ.04 · Land-it', t: 'Land-it', d: '감정평가사 학원 랜드잇의 메인 페이지를 새로 디자인했어요.', tags: '웹 디자인 · 메인 페이지', yr: 'Web / 2026', img: 'img/landit/card.webp?v=5319af', href: 'work-04.html', c: '#4288F5', cg: '66,136,245' }
   ];
   (function addSections() {
     var about = document.getElementById('about');
@@ -1028,7 +1028,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
       var HOW = '지금은 사용자가 <b>멈춘 순간</b>을 찾아 다시 잇는 UI/UX 디자이너예요. 먼저 듣고, 잘게 나누고, 여러 시안으로 비교한 뒤 직접 코드로 구현해 개발자와 같은 화면을 보며 이야기해요.';
       var SPEC = [['Role', 'UI/UX Designer'], ['Based', 'Seoul, KR'], ['Experience', '2y 7m · Web operations'], ['Focus', 'UX research · UI · Web'], ['Tools', 'Figma · HTML / CSS · JS'], ['Status', '<span class="ix-led"></span>Open to work']];
       var STEPS = [['Listens', '먼저 듣기'], ['Breaks down', '잘게 나누기'], ['Compares', '시안으로 비교'], ['Connects', '코드로 잇기']];
-      var portrait = '<div class="ix-mf"><div class="ix-mh"><span>ME.00</span><span>Iseo Kim</span></div><img class="ix-ph" src="img/about/laptop.webp" alt="노트북 앞에 앉은 김이서" loading="lazy"></div>';
+      var portrait = '<div class="ix-mf"><div class="ix-mh"><span>ME.00</span><span>Iseo Kim</span></div><img class="ix-ph" src="img/about/laptop.webp?v=772405" alt="노트북 앞에 앉은 김이서" loading="lazy"></div>';
       var spec = '<dl class="ix-spec">' + SPEC.map(function (r) { return '<div class="ix-row2"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>';
       var steps = '<ol class="ix-steps">' + STEPS.map(function (r, i) { return '<li><span class="ix-sn">0' + (i + 1) + '</span><strong>' + r[0] + '</strong><span>' + r[1] + '</span></li>'; }).join('') + '</ol>';
       var who = '<div class="ix-tx"><p class="ix-lab"><b>?</b> Who</p><p>' + WHO + '</p></div>';
@@ -1036,7 +1036,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
       var more = '<a class="ix-more" href="https://iseonve.github.io/about.html">More about me <span>↗</span></a>';
       var top = '<div class="ix-top ix-mono"><span><b>//02</b>&nbsp; About me</span><span>Who / How / Spec</span></div>';
       var html;
-      var photo = '<img class="ix-ph" src="img/about/laptop.webp" alt="노트북 앞에 앉은 김이서" loading="lazy">';
+      var photo = '<img class="ix-ph" src="img/about/laptop.webp?v=772405" alt="노트북 앞에 앉은 김이서" loading="lazy">';
       var specRow = '<dl class="ix-srow">' + SPEC.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>';
       if (V === 'j') {
         // like the reference home page's profile block: label line, one big statement, a two-sentence pitch, proof numbers, one link; plus a photo
@@ -1182,7 +1182,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
       }, { threshold: 0.25 }).observe(cv);
       var lw = W; addEventListener('resize', function () { if (cv.clientWidth !== lw) { lw = cv.clientWidth; build(); if (seen) { t0 = -1e9; go(); } } });
     };
-    img.src = 'img/about/badge.webp?2';
+    img.src = 'img/about/badge.webp?v=ff823b?2';
   }
   // ---- soft pink light that follows the mouse over the first screen (replaces the dot pattern) ----
   (function glow() {
