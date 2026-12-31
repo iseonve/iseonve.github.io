@@ -2,7 +2,7 @@
    큰 단어 Inter 100, 자간 -0.055em(Aaron 값), 라벨 JetBrains Mono 0.12em */
 html body .nv-host { padding: 0 !important; display: block !important; overflow-y: auto !important; background: rgba(3, 3, 4, .9) !important; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 html body .nv-host > :not(.nv) { display: none !important; }
-html body .nv-host .nv { box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 34px; padding: 120px 56px 48px; color: #F2F2F2; }
+html body .nv-host .nv { box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; justify-content: flex-start; gap: 34px; padding: 136px 56px 32px; color: #F2F2F2; }
 html body .nv-host .nv *, html body .nv-host .nv *::before, html body .nv-host .nv *::after { box-sizing: border-box; }
 .nv-host .nv span { transform: none; color: inherit; }
 .nv-host .nv li a { gap: 0; text-transform: none; }
@@ -11,29 +11,31 @@ html body .nv-host .nv-bar { display: flex; justify-content: space-between; gap:
 html body .nv-host .nv-bar b { font-weight: 400; color: #f0699f; }
 html body .nv-host .nv-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, .12); }
 html body .nv-host .nv-row { position: relative; border-bottom: 1px solid rgba(255, 255, 255, .12); }
-html body .nv-host .nv-row > a { position: relative; display: grid; grid-template-columns: 86px minmax(0, 1fr) auto; align-items: center; padding: clamp(10px, 1.1vw, 18px) 0; outline: 1px solid transparent; outline-offset: -1px; transition: outline-color .3s ease, background .3s ease; }
-html body .nv-host .nv-row > a:hover, html body .nv-host .nv-row > a:focus-visible, html body .nv-host .nv-work:hover > a, html body .nv-host .nv-work:focus-within > a { outline-color: rgba(240, 105, 159, .55); background: rgba(240, 105, 159, .03); }
+html body .nv-host .nv-row > a { position: relative; display: grid; grid-template-columns: 86px minmax(0, 1fr) auto; align-items: center; padding: 8px 0; }
+/* 마우스를 올려도 박스 줄 없음: 글자만 살짝 움직임 */
 html body .nv-host .nv-n, html body .nv-host .nv-s { font: 400 10px/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: #6f6f76; }
 html body .nv-host .nv-s { color: #f0699f; padding-right: 14px; }
 html body .nv-host .nv-s i { font-style: normal; margin-left: 10px; }
-html body .nv-host .nv-w { font: 100 clamp(52px, 7.2vw, 120px)/1.05 "Inter", sans-serif; letter-spacing: -.055em; text-transform: uppercase; transition: transform .45s cubic-bezier(.2, .7, .2, 1), color .3s ease; }
+html body .nv-host .nv-w { font: 100 clamp(48px, min(7.2vw, 9vh), 120px)/1.05 "Inter", sans-serif; letter-spacing: -.055em; text-transform: uppercase; transition: transform .45s cubic-bezier(.2, .7, .2, 1), color .3s ease; }
 html body .nv-host .nv-row > a:hover .nv-w, html body .nv-host .nv-work:hover > a .nv-w, html body .nv-host .nv-row > a:focus-visible .nv-w { transform: translateX(14px); }
 html body .nv-host .nv-cur .nv-n { color: #f0699f; }
 /* WORK에 마우스를 올리면 아래로 프로젝트 4개 */
-html body .nv-host .nv-sub { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; max-height: 0; overflow: hidden; opacity: 0; padding: 0 0 0 86px; transition: max-height .5s cubic-bezier(.2, .7, .2, 1), opacity .35s ease, padding .5s ease; }
-html body .nv-host .nv-work:hover .nv-sub, html body .nv-host .nv-work:focus-within .nv-sub, html body .nv-host .nv-work.nv-open .nv-sub { max-height: 160px; opacity: 1; padding: 14px 0 22px 86px; }
-html body .nv-host .nv-sub a { display: flex; flex-direction: column; gap: 10px; padding: 14px 0 0; border-top: 1px solid rgba(255, 255, 255, .12); transition: border-color .3s ease; }
-html body .nv-host .nv-sub a span { font: 400 10px/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: #6f6f76; }
-html body .nv-host .nv-sub a strong { font: 300 clamp(18px, 1.6vw, 24px)/1.2 "Inter", sans-serif; letter-spacing: 0; color: #d6d6da; transition: color .3s ease; }
-html body .nv-host .nv-sub a:hover, html body .nv-host .nv-sub a:focus-visible, html body .nv-host .nv-sub a.nv-cur { border-top-color: #f0699f; }
+html body .nv-host .nv-sub { display: flex; flex-direction: column; max-height: 0; overflow: hidden; opacity: 0; padding: 0 0 0 86px; transition: max-height .5s cubic-bezier(.2, .7, .2, 1), opacity .35s ease, padding .5s ease; }
+html body .nv-host .nv-work:hover .nv-sub, html body .nv-host .nv-work:focus-within .nv-sub, html body .nv-host .nv-work.nv-open .nv-sub { max-height: 260px; opacity: 1; padding: 0 0 18px 86px; }
+html body .nv-host .nv-sub a { display: flex; align-items: baseline; gap: 24px; padding: 6px 0; border-top: 1px solid rgba(255, 255, 255, .08); transition: border-color .3s ease; }
+html body .nv-host .nv-sub a span { flex: 0 0 150px; white-space: nowrap; font: 400 10px/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: #6f6f76; }
+html body .nv-host .nv-sub a strong { font: 300 clamp(17px, 1.4vw, 21px)/1.2 "Inter", sans-serif; letter-spacing: 0; color: #d6d6da; transition: color .3s ease; }
+html body .nv-host .nv-sub a:hover, html body .nv-host .nv-sub a:focus-visible, html body .nv-host .nv-sub a.nv-cur { border-top-color: rgba(240, 105, 159, .5); }
 html body .nv-host .nv-sub a:hover strong, html body .nv-host .nv-sub a:focus-visible strong, html body .nv-host .nv-sub a.nv-cur strong { color: #f0699f; }
 @media (max-width: 900px) {
 html body .nv-host .nv { padding: 92px 20px 28px; gap: 22px; justify-content: flex-start; }
 html body .nv-host .nv-row > a { grid-template-columns: 44px minmax(0, 1fr) auto; padding: 12px 0; }
 html body .nv-host .nv-w { font-size: clamp(40px, 12vw, 64px); }
 html body .nv-host .nv-s { display: none; }
-html body .nv-host .nv-sub { max-height: none; opacity: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px 0 18px 44px; gap: 14px 18px; }
-html body .nv-host .nv-work:hover .nv-sub, html body .nv-host .nv-work:focus-within .nv-sub { padding: 4px 0 18px 44px; }
+html body .nv-host .nv-sub { max-height: none; opacity: 1; padding: 0 0 14px 44px; }
+html body .nv-host .nv-work:hover .nv-sub, html body .nv-host .nv-work:focus-within .nv-sub { padding: 0 0 14px 44px; }
+html body .nv-host .nv-sub a span { flex-basis: 118px; }
+html body .nv-host .nv-sub a { gap: 12px; }
 html body .nv-host .nv-bar:first-child span:last-child { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .nv-sub, .nv-w { transition: none; } }
