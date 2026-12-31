@@ -1461,7 +1461,7 @@ c.classList.add("vpre");const arts=[...c.children];arts.forEach(a=>a.classList.a
 const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){o.unobserve(e.target);requestAnimationFrame(()=>e.target.classList.remove("vpre"));}}),{rootMargin:"0px 0px -25% 0px"});
 c.classList.remove("vpre");arts.forEach(a=>o.observe(a));
 const ease=t=>1-Math.pow(1-t,3),ds=document.querySelector(".sds");if(ds){const ns=[...ds.querySelectorAll("dd")].map(d=>{const t=d.firstChild;return t&&t.nodeType===3?t:null}).filter(Boolean);const to=ns.map(n=>+n.textContent);ns.forEach(n=>n.textContent="0");
-const o2=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o2.disconnect();const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1500);ns.forEach((n,i)=>n.textContent=Math.round(to[i]*ease(k)));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}},{rootMargin:"0px 0px -20% 0px"});o2.observe(ds);}})();</script>
+const o2=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o2.disconnect();const t0=performance.now();const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1500));ns.forEach((n,i)=>n.textContent=Math.round(to[i]*ease(k)));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}},{rootMargin:"0px 0px -20% 0px"});o2.observe(ds);}})();</script>
 <style id="sfv2">
 .sfc>article.sfa.sfw{grid-template-columns:1fr;gap:28px}
 .sfh2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
@@ -2329,7 +2329,7 @@ if(dn.h){e.preventDefault();sY(-dx*1.4);dn.x=e.clientX;dn.y=e.clientY;}},{passiv
 const up=()=>{dn=null;tr.classList.remove("drag");};addEventListener("pointerup",up);addEventListener("pointercancel",up);
 let tw=null;const step=dir=>{const w=cards[0].offsetWidth+24;if(!on){tr.scrollBy({left:dir*w,behavior:"smooth"});return;}
 const from=scrollY,to=(tw&&tw.to!=null?tw.to:from)+dir*w,t0=performance.now();if(tw)cancelAnimationFrame(tw.id);tw={to};
-const f=t=>{const u=Math.min(1,(t-t0)/520),k=1-Math.pow(1-u,3);scrollTo(0,from+(to-from)*k);if(u<1)tw.id=requestAnimationFrame(f);else tw=null;};tw.id=requestAnimationFrame(f);};
+const f=t=>{const u=Math.max(0,Math.min(1,(t-t0)/520)),k=1-Math.pow(1-u,3);scrollTo(0,from+(to-from)*k);if(u<1)tw.id=requestAnimationFrame(f);else tw=null;};tw.id=requestAnimationFrame(f);};
 $("skprev").addEventListener("click",()=>step(-1));$("sknext").addEventListener("click",()=>step(1));
 tr.addEventListener("scroll",()=>{if(on)return;const p=tr.scrollLeft/Math.max(1,tr.scrollWidth-tr.clientWidth),idx=Math.round(p*(N-1));n.textContent=String(idx+1).padStart(2,"0");bar.style.setProperty("--sp",(idx+1)/N);},{passive:true});})();
 </script>
@@ -3284,6 +3284,10 @@ html body .hdr.hs .hnow,html body .hdr.hs.lt .hnow{color:#9D9DA4!important}html 
 .s2 .bnd.b-g.b-g::before,.s2 .bnd.b-k.b-k::before{background:#101013}
 #define .cs.dfp.dfp{background:#101013}
 section.sgy.sgy{background:#101013!important}
+.sproc.sproc .dd .d1{fill:var(--ac);fill-opacity:.14}
+.sproc.sproc .dd .d2{fill:var(--ac);fill-opacity:.26}
+#define .p5l .pm i.on.on{background:#8F7BC4}
+#define .p5l li.hot .pm i.on.on{background:#CDBEEA}
 .dh em{font-style:normal;color:var(--ac)}
 #develop .msum .nb.s,#develop .q em{background:#030304}
 .cs .sbh dt,.cs .sbcv{background:#030304}

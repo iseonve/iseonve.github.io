@@ -661,16 +661,16 @@ rv(".sbtabs","",0,.1); rv(".sbp","blur",0,.25); rv(".htbl","blur",0,.2); documen
 rv(".dsc .chap",""); rv(".dsc .dh","",0,.25); rv(".dsc .dp","",0,.55); rv(".dstats>div","",.35,.3); rv(".dcard .dtx>*,.dcard .dbars,.dcard .dph","",.12,0);
 document.querySelectorAll(".dcard .dbar").forEach((b,i)=>b.style.setProperty("--bd",(.3+(i%2)*.4)+"s"));
 /* numbers count up when their block appears */
-const countUp=el=>{const n=+el.dataset.n,t0=performance.now(),d=el.closest(".dbar")?2000:1800;const f=t=>{const u=Math.min(1,(t-t0)/d),k=el.closest(".dbar")?(u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2):1-Math.pow(1-u,3);el.textContent=Math.round(n*k);if(u<1)requestAnimationFrame(f);};el.textContent="0";requestAnimationFrame(f);};
+const countUp=el=>{const n=+el.dataset.n,t0=performance.now(),d=el.closest(".dbar")?2000:1800;const f=t=>{const u=Math.max(0,Math.min(1,(t-t0)/d)),k=el.closest(".dbar")?(u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2):1-Math.pow(1-u,3);el.textContent=Math.round(n*k);if(u<1)requestAnimationFrame(f);};el.textContent="0";requestAnimationFrame(f);};
 if(!reduce&&"IntersectionObserver" in window){const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);
 e.target.querySelectorAll(".cnt").forEach(c=>{const bar=c.closest(".dbar");setTimeout(()=>countUp(c),bar?(parseFloat(bar.style.getPropertyValue("--bd"))||1.3)*1000:(c.closest(".pnums")?900+[...c.closest(".pnums").children].indexOf(c.parentElement)*300:c.closest(".fsteps")?900+[...c.closest(".fsteps").querySelectorAll(".cnt")].indexOf(c)*600:700));});}),{rootMargin:"0px 0px -32% 0px"});
 document.querySelectorAll(".dsc .cnt,.prm .cnt,.dfa .cnt").forEach(c=>c.textContent="0");document.querySelectorAll(".dstats,.dcard,.pnums,.fsteps").forEach(x=>co.observe(x));}
 /* deliver KPI count-up */
 if(!reduce&&"IntersectionObserver" in window){const k=null; /* KPI numbers next to the test photo stay still */if(k){k.querySelectorAll(".cnt2").forEach(c=>c.textContent=c.dataset.f?"0.0":"0");const o=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();
-k.querySelectorAll(".cnt2").forEach((c,i)=>setTimeout(()=>{const n=+c.dataset.n,f=+c.dataset.f||0,t0=performance.now();const st=t=>{const u=Math.min(1,(t-t0)/1500),v=n*(1-Math.pow(1-u,3));c.textContent=v.toFixed(f);if(u<1)requestAnimationFrame(st);};requestAnimationFrame(st);},500+i*320));}),{rootMargin:"0px 0px -32% 0px"});o.observe(k);}}
+k.querySelectorAll(".cnt2").forEach((c,i)=>setTimeout(()=>{const n=+c.dataset.n,f=+c.dataset.f||0,t0=performance.now();const st=t=>{const u=Math.max(0,Math.min(1,(t-t0)/1500)),v=n*(1-Math.pow(1-u,3));c.textContent=v.toFixed(f);if(u<1)requestAnimationFrame(st);};requestAnimationFrame(st);},500+i*320));}),{rootMargin:"0px 0px -32% 0px"});o.observe(k);}}
 /* analysis numbers count up */
 if(!reduce&&"IntersectionObserver" in window){document.querySelectorAll(".cu").forEach(c=>c.textContent="0");
-const run=(c,dl)=>setTimeout(()=>{const n=+c.dataset.n,t0=performance.now();const st=t=>{const u=Math.min(1,(t-t0)/1400);c.textContent=Math.round(n*(1-Math.pow(1-u,3)));if(u<1)requestAnimationFrame(st);};requestAnimationFrame(st);},dl);
+const run=(c,dl)=>setTimeout(()=>{const n=+c.dataset.n,t0=performance.now();const st=t=>{const u=Math.max(0,Math.min(1,(t-t0)/1400));c.textContent=Math.round(n*(1-Math.pow(1-u,3)));if(u<1)requestAnimationFrame(st);};requestAnimationFrame(st);},dl);
 const o2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;o2.unobserve(e.target);
 if(e.target.matches(".rsflow"))e.target.querySelectorAll(".cu").forEach((c,i)=>run(c,500+i*360));else e.target.querySelectorAll(".cu").forEach(c=>run(c,(parseFloat(e.target.style.getPropertyValue("--bd"))||0)*1000+400));}),{rootMargin:"0px 0px -32% 0px"});
 document.querySelectorAll(".rsflow,.rsg>li").forEach(x=>o2.observe(x));}
@@ -721,7 +721,7 @@ if(dn.h){e.preventDefault();sY(-dx*1.4);dn.x=e.clientX;dn.y=e.clientY;}},{passiv
 const up=()=>{dn=null;tr.classList.remove("drag");};addEventListener("pointerup",up);addEventListener("pointercancel",up);
 let tw=null;const step=dir=>{const w=cards[0].offsetWidth+24;if(!on){tr.scrollBy({left:dir*w,behavior:"smooth"});return;}
 const from=scrollY,to=(tw&&tw.to!=null?tw.to:from)+dir*w,t0=performance.now();if(tw)cancelAnimationFrame(tw.id);tw={to};
-const f=t=>{const u=Math.min(1,(t-t0)/520),k=1-Math.pow(1-u,3);scrollTo(0,from+(to-from)*k);if(u<1)tw.id=requestAnimationFrame(f);else tw=null;};tw.id=requestAnimationFrame(f);};
+const f=t=>{const u=Math.max(0,Math.min(1,(t-t0)/520)),k=1-Math.pow(1-u,3);scrollTo(0,from+(to-from)*k);if(u<1)tw.id=requestAnimationFrame(f);else tw=null;};tw.id=requestAnimationFrame(f);};
 $("skprev").addEventListener("click",()=>step(-1));$("sknext").addEventListener("click",()=>step(1));
 tr.addEventListener("scroll",()=>{if(on)return;const p=tr.scrollLeft/Math.max(1,tr.scrollWidth-tr.clientWidth),idx=Math.round(p*15);n.textContent=String(idx+1).padStart(2,"0");bar.style.setProperty("--sp",(idx+1)/16);},{passive:true});})();
 </script>
@@ -814,7 +814,7 @@ const apply=()=>{const tf=`translate(${tx}px,${ty}px) scale(${s})`;im.style.tran
 const clampS=x=>Math.max(fit*.8,Math.min(5,x));
 function setFit(){const r=st.getBoundingClientRect();fit=Math.min(r.width/NW,r.height/NH)*.96;}
 function tween(ns,ntx,nty){if(anim)cancelAnimationFrame(anim);if(rm){s=ns;tx=ntx;ty=nty;apply();return;}const s0=s,x0=tx,y0=ty,t0=performance.now();
-const f=t=>{const u=Math.min(1,(t-t0)/650),k=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;s=s0+(ns-s0)*k;tx=x0+(ntx-x0)*k;ty=y0+(nty-y0)*k;apply();if(u<1)anim=requestAnimationFrame(f);};anim=requestAnimationFrame(f);}
+const f=t=>{const u=Math.max(0,Math.min(1,(t-t0)/650)),k=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;s=s0+(ns-s0)*k;tx=x0+(ntx-x0)*k;ty=y0+(nty-y0)*k;apply();if(u<1)anim=requestAnimationFrame(f);};anim=requestAnimationFrame(f);}
 function go(b,btn){const r=st.getBoundingClientRect();const [x,y,w,h]=b;const ns=clampS(Math.min(r.width/(w*NW),r.height/(h*NH))*.94);
 tween(ns,r.width/2-(x+w/2)*NW*ns,r.height/2-(y+h/2)*NH*ns);[...bot.querySelectorAll(":scope>button")].forEach(z=>z.classList.toggle("on",z===btn));hint.style.opacity=0;}
 function zoomAt(f,cx,cy){const ns=clampS(s*f);tx=cx-(cx-tx)*(ns/s);ty=cy-(cy-ty)*(ns/s);s=ns;apply();}
@@ -1080,7 +1080,7 @@ if(acc>40)h.classList.add("hid");else if(acc<-12)h.classList.remove("hid");},{pa
 <script>/* PJ.01 secondary research: bars fill and numbers count up when each card comes into view */
 (()=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches||!("IntersectionObserver" in window))return;
 const ease=t=>1-Math.pow(1-t,3);
-const count=(el,to,dur,delay)=>{el.textContent="0";setTimeout(()=>{const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/dur);el.textContent=Math.round(to*ease(k));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);},delay);};
+const count=(el,to,dur,delay)=>{el.textContent="0";setTimeout(()=>{const t0=performance.now();const f=n=>{const k=Math.max(0,Math.min(1,(n-t0)/dur));el.textContent=Math.round(to*ease(k));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);},delay);};
 const init=()=>{
 document.querySelectorAll(".dcard").forEach(card=>{const bars=[...card.querySelectorAll(".dbar")];if(!bars.length)return;
 card.querySelectorAll(".still").forEach(e=>e.classList.remove("still"));card.classList.remove("still");
@@ -1165,6 +1165,8 @@ html body .hdr.hs .hnow,html body .hdr.hs.lt .hnow{color:#9D9DA4!important}html 
 @media(min-width:861px){.cs .msum{margin-left:0;margin-right:0}}
 .cs.dfq .dwrap.dwrap,.dvS .skhead.skhead,#develop .skhead.skhead{box-sizing:border-box;max-width:1264px;margin-left:auto;margin-right:auto}
 /* 첫 화면: 높이를 먼저 정하고(창 높이보다 270 낮게, 최대 860) 사진은 그 높이에 맞춰 통째로 넣는다. 아래에 다음 내용이 조금 보인다 */
+html .dfx.dfx .rsflow.rsflow{background:none!important}
+html .dfx .rsflow li::before{background:#101013}
 .cs-hero.cs-hero{background:#1A1A1D;border-radius:0 0 40px 40px;overflow:hidden}
 .cs-hero .hcard.hcard{--H:clamp(500px,calc(100svh - 270px),860px);--ph:min(calc(var(--H)*1.2),54vw);height:var(--H)!important;background:#030304}
 .cs-hero .hcard .hbg.hbg.hbg{inset:auto;left:auto;right:calc(var(--ph)*-.235);bottom:auto;top:calc(var(--H) - var(--ph)*.88);width:auto;height:var(--ph);max-width:none;object-fit:fill;transform:none;
