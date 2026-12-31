@@ -923,6 +923,14 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   html.cc, html.cc * { cursor: revert !important; }
   html.cc a, html.cc button, html.cc [role=button], html.cc summary, html.cc label, html.cc .ix-card, html.cc .ix-card * { cursor: pointer !important; }
 </style>
+
+<style id="ix-four-cards">
+  /* 프로젝트 4개: 한 줄에 똑같이 4칸 (좁은 화면 2칸, 모바일 1칸) */
+  html body #ix-works .ix-cards { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; grid-template-areas: none !important; }
+  html body #ix-works .ix-card { grid-area: auto !important; }
+  @media (max-width: 1100px) { html body #ix-works .ix-cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+  @media (max-width: 700px) { html body #ix-works .ix-cards { grid-template-columns: 1fr !important; } }
+</style>
 </head>
 <body>
 <div id="root"></div>
@@ -941,13 +949,14 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   var WORKS = [
     { no: 'PJ.01 · AI Privacy', t: 'AI Privacy', d: 'AI 속 내 개인정보, 내가 컨트롤합니다.', tags: '기능 제안 · 콘셉트', yr: 'Concept / 2026', img: 'img/cs01/hero-bg.webp', href: 'work-01.html', c: '#2bff7e', cg: '43,255,126' },
     { no: 'PJ.02 · SENSE', t: 'SENSE', d: '피할 수 없는 순간에도, 할 수 있는 대응을 찾습니다.', tags: '이동 지원 서비스 · UX 리서치', yr: 'UX Research / 2026', img: 'img/sense/hero-subway-v4.webp', href: 'work-02.html', c: '#b07cff', cg: '154,75,255' },
-    { no: 'PJ.03 · Lotte Web', t: 'Lotte Web', d: '방문자가 매일 보는 롯데 웹사이트를 직접 운영했어요.', tags: '웹 디자인 · PC / MO', yr: 'Web / 2023–2026', img: 'img/pj03/esg-main-pc.webp', href: 'work-03.html', c: '#ff5a4a', cg: '255,77,61' }
+    { no: 'PJ.03 · Lotte Web', t: 'Lotte Web', d: '방문자가 매일 보는 롯데 웹사이트를 직접 운영했어요.', tags: '웹 디자인 · PC / MO', yr: 'Web / 2023–2026', img: 'img/pj03/esg-main-pc.webp', href: 'work-03.html', c: '#ff5a4a', cg: '255,77,61' },
+    { no: 'PJ.04 · Land-it', t: 'Land-it', d: '감정평가사 학원 랜드잇의 메인 페이지를 새로 디자인했어요.', tags: '웹 디자인 · 메인 페이지', yr: 'Web / 2026', img: 'img/landit/hero.webp', href: 'work-04.html', c: '#4288F5', cg: '66,136,245' }
   ];
   (function addSections() {
     var about = document.getElementById('about');
     if (about && !document.getElementById('ix-works')) {
       var w = document.createElement('div'); w.id = 'ix-works';
-      w.innerHTML = '<div class="ix-in"><div class="ix-top ix-mono"><span><b>//01</b>&nbsp; Project index</span><span>03 case studies / selected work</span></div>' +
+      w.innerHTML = '<div class="ix-in"><div class="ix-top ix-mono"><span><b>//01</b>&nbsp; Project index</span><span>04 case studies / selected work</span></div>' +
         '<div class="ix-intro"><h2 class="ix-title">Selected<br>work.</h2><div class="ix-side"><span class="ix-mono">Case studies / 2023 – 2026</span>' +
         '<p>From the stuck moment<br>to the shipped screen.</p></div></div>' +
         '<div class="ix-cards">' +
@@ -1032,7 +1041,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
         html = '<div class="ix-top ix-mono"><span><b>//02</b>&nbsp; About me</span><span>Research / Interface / Live service</span></div>' +
           '<div class="ix-jg"><div class="ix-jl"><h2 class="ix-jt">I find where<br>people <em>get stuck.</em></h2>' +
           '<p class="ix-jp">막힌 지점을 찾아 다시 잇는 UI/UX 디자이너입니다.<br>사용자가 한 말과 하지 못한 말까지 듣고, “왜 이 화면인가”에 답할 수 있을 때 디자인을 끝내요.</p>' +
-          '<div class="ix-jn"><div><strong>2y 7m</strong><span>Live web ops<br>이트라이브</span></div><div><strong>03</strong><span>Case studies<br>리서치 → 프로토타입</span></div><div><strong>Figma<i>+</i>Code</strong><span>Design to build<br>HTML · CSS · JS</span></div></div>' +
+          '<div class="ix-jn"><div><strong>2y 7m</strong><span>Live web ops<br>이트라이브</span></div><div><strong>04</strong><span>Case studies<br>리서치 → 프로토타입</span></div><div><strong>Figma<i>+</i>Code</strong><span>Design to build<br>HTML · CSS · JS</span></div></div>' +
           more + '</div><figure class="ix-jf">' + photo + '<figcaption><span>Iseo Kim</span><span>Seoul, KR</span></figcaption></figure></div>';
       } else if (V === 'i') {
         // short teaser: the full story lives on the About page
@@ -1327,7 +1336,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
     wrap.innerHTML = '<div class="ix-hl"><div class="ix-eye"><b>//00</b><span>Design · Code · Ship</span></div><h1 id="ix-h" aria-label="The designer who turns questions into insights"></h1>' +
       '<p id="ix-ko" lang="ko"><b>물음표</b><span>를</span> <b>느낌표</b><span>로</span> <span>바꾸는 디자이너</span></p></div>' +
       '<aside class="ix-hs"><p class="ix-hlab">Position</p><p class="ix-hpos">Research.<br>Interface.<br>Live service.</p>' +
-      '<div class="ix-hstat"><div><strong data-count="3" data-pad="2">03</strong><span>Projects</span></div><div><strong data-count="2" data-suffix="y 7m">2y 7m</strong><span>Web ops</span></div></div>' +
+      '<div class="ix-hstat"><div><strong data-count="4" data-pad="2">04</strong><span>Projects</span></div><div><strong data-count="2" data-suffix="y 7m">2y 7m</strong><span>Web ops</span></div></div>' +
       '<p class="ix-hst"><i></i>Available / Seoul, KR</p></aside>';
     var c = st.querySelector('.center'); st.insertBefore(wrap, c || null);
     cb();
