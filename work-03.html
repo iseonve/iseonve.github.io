@@ -28,7 +28,7 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 .safari .url{justify-self:center;width:min(100%,300px);height:18px;border-radius:6px;background:#E9E9E9;display:flex;align-items:center;justify-content:center;font-size:10px;color:#555;font-weight:500;white-space:nowrap;overflow:hidden}
 .view{position:relative;overflow:hidden;height:var(--h,420px);cursor:ns-resize}
 .view img{width:100%;transition:transform var(--dur,6s) cubic-bezier(.45,.05,.55,.95)}
-.safari:hover .view img{transform:translateY(var(--dist,0))}
+.safari:hover .view img{transform:translateY(min(0px,100cqh - 100%))}
 .iphone{position:relative;background:#030304;border-radius:14.5% / 6.8%;padding:clamp(3px,.32vw,6px);box-shadow:0 0 0 1px #3A3A3E,0 0 0 2px #B9B9BF,0 0 0 2.6px #6E6E74}
 .iphone .scr{position:relative;border-radius:13.4% / 6.2%;overflow:hidden;background:#fff;aspect-ratio:9/19.5}
 .iphone .scr::before{content:'';position:absolute;z-index:3;top:1.6%;left:50%;transform:translateX(-50%);width:31%;height:3.6%;border-radius:99px;background:#030304}
@@ -37,7 +37,8 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 .iphone .sb i::after{content:'';position:absolute;inset:1px 3px 1px 1px;background:#131315;border-radius:1px}
 .iphone .feed{position:absolute;inset:6.8% 0 0;overflow:hidden}
 .iphone .feed img{width:100%;animation:feed var(--dur,16s) cubic-bezier(.45,.05,.55,.95) infinite}
-@keyframes feed{0%,12%{transform:translateY(0)}50%,62%{transform:translateY(var(--dist,0))}100%{transform:translateY(0)}}
+.view,.feed{container-type:size}
+@keyframes feed{0%,12%{transform:translateY(0)}50%,62%{transform:translateY(min(0px,100cqh - 100%))}100%{transform:translateY(0)}}
 
 /* HERO */
 .hero{position:relative;height:100vh;min-height:720px;overflow:hidden;background:#ECECEF}
@@ -818,23 +819,23 @@ html body .hdr.hs .hnow b,html body .hdr.hs.lt .hnow b{color:#F2F2F2!important}
   </div>
   <article class="fst-r">
     <div class="fst-t" data-r><em>SPRING</em><h4>포켓몬 스프링 캠프</h4><span>03.02 — 05.25</span></div>
-    <div class="fst-s" data-r>
-      <div class="safari fst-pc"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">adventure.lotteworld.com</div><div></div></div><div class="view"><img src="img/pj03/fest-pokemon-pc.webp?v=ce7b390b" alt="포켓몬 스프링 캠프 PC 화면"></div></div>
-      <div class="iphone fst-ph"><div class="scr"><div class="sb"><b>9:41</b><i></i></div><div class="feed"><img src="img/pj03/fest-pokemon-mo.webp?v=ccd972a3" alt="포켓몬 스프링 캠프 모바일 화면"></div></div></div>
+    <div class="fst-s" data-r style="--t:12s">
+      <div class="safari fst-pc"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">adventure.lotteworld.com</div><div></div></div><div class="view"><img decoding="async" src="img/pj03/fest-pokemon-pc.webp?v=ce7b390b" alt="포켓몬 스프링 캠프 PC 화면"></div></div>
+      <div class="iphone fst-ph"><div class="scr"><div class="sb"><b>9:41</b><i></i></div><div class="feed"><img decoding="async" src="img/pj03/fest-pokemon-mo.webp?v=ccd972a3" alt="포켓몬 스프링 캠프 모바일 화면"></div></div></div>
     </div>
   </article>
   <article class="fst-r">
     <div class="fst-t" data-r><em>HALLOWEEN</em><h4>다크문 월드</h4><span>09.07 — 11.17</span></div>
-    <div class="fst-s" data-r>
-      <div class="safari fst-pc"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">adventure.lotteworld.com</div><div></div></div><div class="view"><img src="img/pj03/fest-doll-pc.webp?v=0fd0b4b1" alt="다크문 월드 PC 화면"></div></div>
-      <div class="iphone fst-ph"><div class="scr"><div class="sb"><b>9:41</b><i></i></div><div class="feed"><img src="img/pj03/fest-doll-mo.webp?v=a7976eef" alt="다크문 월드 모바일 화면"></div></div></div>
+    <div class="fst-s" data-r style="--t:26s">
+      <div class="safari fst-pc"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">adventure.lotteworld.com</div><div></div></div><div class="view"><img decoding="async" src="img/pj03/fest-doll-pc.webp?v=0fd0b4b1" alt="다크문 월드 PC 화면"></div></div>
+      <div class="iphone fst-ph"><div class="scr"><div class="sb"><b>9:41</b><i></i></div><div class="feed"><img decoding="async" src="img/pj03/fest-doll-mo.webp?v=a7976eef" alt="다크문 월드 모바일 화면"></div></div></div>
     </div>
   </article>
   <article class="fst-r">
     <div class="fst-t" data-r><em>COLLABO</em><h4>메이플스토리 인 롯데월드</h4><span>03.14 — 06.14</span></div>
-    <div class="fst-s" data-r>
-      <div class="safari fst-pc"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">adventure.lotteworld.com</div><div></div></div><div class="view"><img src="img/pj03/fest-maple-pc.webp?v=542c207e" alt="메이플스토리 인 롯데월드 PC 화면"></div></div>
-      <div class="iphone fst-ph"><div class="scr"><div class="sb"><b>9:41</b><i></i></div><div class="feed"><img src="img/pj03/fest-maple-mo.webp?v=e5506344" alt="메이플스토리 인 롯데월드 모바일 화면"></div></div></div>
+    <div class="fst-s" data-r style="--t:22s">
+      <div class="safari fst-pc"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">adventure.lotteworld.com</div><div></div></div><div class="view"><img decoding="async" src="img/pj03/fest-maple-pc.webp?v=542c207e" alt="메이플스토리 인 롯데월드 PC 화면"></div></div>
+      <div class="iphone fst-ph"><div class="scr"><div class="sb"><b>9:41</b><i></i></div><div class="feed"><img decoding="async" src="img/pj03/fest-maple-mo.webp?v=e5506344" alt="메이플스토리 인 롯데월드 모바일 화면"></div></div></div>
     </div>
   </article>
 </section>
@@ -851,9 +852,9 @@ html body .hdr.hs .hnow b,html body .hdr.hs.lt .hnow b{color:#F2F2F2!important}
 <!-- MAIN banners (same layout as festival) (ref vid-wrap) -->
 <section class="ximp" id="main-banner">
   <div class="gw2" aria-hidden="true"><b>MAIN</b><b>LOTTE</b></div>
-  <div class="ximp-belt"><div class="bl on" data-g="m"><button type="button" class="bc" style="background-image:url(img/pj03/promo-bc-mo.webp?v=d169d75d);--h:0.11" data-k="promo-bc" data-u="adventure.lotteworld.com" aria-label="BC카드 페이북 QR 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-kakao-mo.webp?v=8e319fab);--h:0.139" data-k="promo-kakao" data-u="seoulsky.lotteworld.com" aria-label="카카오페이 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-chuseok-mo.webp?v=9e6ad9a4);--h:0.142" data-k="promo-chuseok" data-u="adventure.lotteworld.com" aria-label="추석 프로모션 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-kt-mo.webp?v=378f4761);--h:0.2" data-k="promo-kt" data-u="adventure.lotteworld.com" aria-label="KT 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-skybc-mo.webp?v=ec9e83b4);--h:0.15" data-k="promo-skybc" data-u="seoulsky.lotteworld.com" aria-label="서울스카이 BC카드 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-lottecard-mo.webp?v=68c5b149);--h:0.15" data-k="promo-lottecard" data-u="seoulsky.lotteworld.com" aria-label="롯데카드 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-bc-mo.webp?v=d169d75d);--h:0.11" data-k="promo-bc" data-u="adventure.lotteworld.com" aria-label="BC카드 페이북 QR 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-kakao-mo.webp?v=8e319fab);--h:0.139" data-k="promo-kakao" data-u="seoulsky.lotteworld.com" aria-label="카카오페이 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-chuseok-mo.webp?v=9e6ad9a4);--h:0.142" data-k="promo-chuseok" data-u="adventure.lotteworld.com" aria-label="추석 프로모션 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-kt-mo.webp?v=378f4761);--h:0.2" data-k="promo-kt" data-u="adventure.lotteworld.com" aria-label="KT 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-skybc-mo.webp?v=ec9e83b4);--h:0.15" data-k="promo-skybc" data-u="seoulsky.lotteworld.com" aria-label="서울스카이 BC카드 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-lottecard-mo.webp?v=68c5b149);--h:0.15" data-k="promo-lottecard" data-u="seoulsky.lotteworld.com" aria-label="롯데카드 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-bc-mo.webp?v=d169d75d);--h:0.11" data-k="promo-bc" data-u="adventure.lotteworld.com" aria-label="BC카드 페이북 QR 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-kakao-mo.webp?v=8e319fab);--h:0.139" data-k="promo-kakao" data-u="seoulsky.lotteworld.com" aria-label="카카오페이 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-chuseok-mo.webp?v=9e6ad9a4);--h:0.142" data-k="promo-chuseok" data-u="adventure.lotteworld.com" aria-label="추석 프로모션 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-kt-mo.webp?v=378f4761);--h:0.2" data-k="promo-kt" data-u="adventure.lotteworld.com" aria-label="KT 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-skybc-mo.webp?v=ec9e83b4);--h:0.15" data-k="promo-skybc" data-u="seoulsky.lotteworld.com" aria-label="서울스카이 BC카드 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-lottecard-mo.webp?v=68c5b149);--h:0.15" data-k="promo-lottecard" data-u="seoulsky.lotteworld.com" aria-label="롯데카드 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-bc-mo.webp?v=d169d75d);--h:0.11" data-k="promo-bc" data-u="adventure.lotteworld.com" aria-label="BC카드 페이북 QR 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-kakao-mo.webp?v=8e319fab);--h:0.139" data-k="promo-kakao" data-u="seoulsky.lotteworld.com" aria-label="카카오페이 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-chuseok-mo.webp?v=9e6ad9a4);--h:0.142" data-k="promo-chuseok" data-u="adventure.lotteworld.com" aria-label="추석 프로모션 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-kt-mo.webp?v=378f4761);--h:0.2" data-k="promo-kt" data-u="adventure.lotteworld.com" aria-label="KT 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-skybc-mo.webp?v=ec9e83b4);--h:0.15" data-k="promo-skybc" data-u="seoulsky.lotteworld.com" aria-label="서울스카이 BC카드 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-lottecard-mo.webp?v=68c5b149);--h:0.15" data-k="promo-lottecard" data-u="seoulsky.lotteworld.com" aria-label="롯데카드 제휴 화면 보기"></button></div></div>
-  <div class="iphone ximp-ph"><div class="scr"><div class="sb"><b>9:41</b><i></i></div><div class="feed"><img src="img/pj03/promo-bc-mo.webp?v=d169d75d" alt="롯데월드 BC카드 페이북 QR 결제 프로모션 모바일 화면"></div></div></div>
-  <div class="safari xw ximp-pc" data-r><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">adventure.lotteworld.com</div><div></div></div><div class="view"><img src="img/pj03/promo-bc-pc.webp?v=63f39af2" alt="선택한 페이지의 PC 화면"></div></div>
+  <div class="ximp-belt"><div class="bl on" data-g="m"><button type="button" class="bc" style="background-image:url(img/pj03/promo-kakao-mo.webp?v=8e319fab);--h:0.139" data-k="promo-kakao" data-u="seoulsky.lotteworld.com" aria-label="카카오페이 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-bc-mo.webp?v=d169d75d);--h:0.11" data-k="promo-bc" data-u="adventure.lotteworld.com" aria-label="BC카드 페이북 QR 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-chuseok-mo.webp?v=9e6ad9a4);--h:0.142" data-k="promo-chuseok" data-u="adventure.lotteworld.com" aria-label="추석 프로모션 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-skybc-mo.webp?v=ec9e83b4);--h:0.15" data-k="promo-skybc" data-u="seoulsky.lotteworld.com" aria-label="서울스카이 BC카드 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-kt-mo.webp?v=378f4761);--h:0.2" data-k="promo-kt" data-u="adventure.lotteworld.com" aria-label="KT 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-lottecard-mo.webp?v=68c5b149);--h:0.15" data-k="promo-lottecard" data-u="seoulsky.lotteworld.com" aria-label="롯데카드 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-kakao-mo.webp?v=8e319fab);--h:0.139" data-k="promo-kakao" data-u="seoulsky.lotteworld.com" aria-label="카카오페이 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-bc-mo.webp?v=d169d75d);--h:0.11" data-k="promo-bc" data-u="adventure.lotteworld.com" aria-label="BC카드 페이북 QR 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-chuseok-mo.webp?v=9e6ad9a4);--h:0.142" data-k="promo-chuseok" data-u="adventure.lotteworld.com" aria-label="추석 프로모션 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-skybc-mo.webp?v=ec9e83b4);--h:0.15" data-k="promo-skybc" data-u="seoulsky.lotteworld.com" aria-label="서울스카이 BC카드 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-kt-mo.webp?v=378f4761);--h:0.2" data-k="promo-kt" data-u="adventure.lotteworld.com" aria-label="KT 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-lottecard-mo.webp?v=68c5b149);--h:0.15" data-k="promo-lottecard" data-u="seoulsky.lotteworld.com" aria-label="롯데카드 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-kakao-mo.webp?v=8e319fab);--h:0.139" data-k="promo-kakao" data-u="seoulsky.lotteworld.com" aria-label="카카오페이 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-bc-mo.webp?v=d169d75d);--h:0.11" data-k="promo-bc" data-u="adventure.lotteworld.com" aria-label="BC카드 페이북 QR 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-chuseok-mo.webp?v=9e6ad9a4);--h:0.142" data-k="promo-chuseok" data-u="adventure.lotteworld.com" aria-label="추석 프로모션 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-skybc-mo.webp?v=ec9e83b4);--h:0.15" data-k="promo-skybc" data-u="seoulsky.lotteworld.com" aria-label="서울스카이 BC카드 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-kt-mo.webp?v=378f4761);--h:0.2" data-k="promo-kt" data-u="adventure.lotteworld.com" aria-label="KT 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-lottecard-mo.webp?v=68c5b149);--h:0.15" data-k="promo-lottecard" data-u="seoulsky.lotteworld.com" aria-label="롯데카드 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-kakao-mo.webp?v=8e319fab);--h:0.139" data-k="promo-kakao" data-u="seoulsky.lotteworld.com" aria-label="카카오페이 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-bc-mo.webp?v=d169d75d);--h:0.11" data-k="promo-bc" data-u="adventure.lotteworld.com" aria-label="BC카드 페이북 QR 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-chuseok-mo.webp?v=9e6ad9a4);--h:0.142" data-k="promo-chuseok" data-u="adventure.lotteworld.com" aria-label="추석 프로모션 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-skybc-mo.webp?v=ec9e83b4);--h:0.15" data-k="promo-skybc" data-u="seoulsky.lotteworld.com" aria-label="서울스카이 BC카드 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-kt-mo.webp?v=378f4761);--h:0.2" data-k="promo-kt" data-u="adventure.lotteworld.com" aria-label="KT 제휴 화면 보기"></button><button type="button" class="bc" style="background-image:url(img/pj03/promo-lottecard-mo.webp?v=68c5b149);--h:0.15" data-k="promo-lottecard" data-u="seoulsky.lotteworld.com" aria-label="롯데카드 제휴 화면 보기"></button></div></div>
+  <div class="iphone ximp-ph"><div class="scr"><div class="sb"><b>9:41</b><i></i></div><div class="feed"><img src="img/pj03/promo-kakao-mo.webp?v=8e319fab" alt="서울스카이 카카오페이 제휴 모바일 화면"></div></div></div>
+  <div class="safari xw ximp-pc" data-r><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">seoulsky.lotteworld.com</div><div></div></div><div class="view"><img src="img/pj03/promo-kakao-pc.webp?v=7c24d93d" alt="선택한 페이지의 PC 화면"></div></div>
   <em class="ximp-hint">카드를 누르면 모바일 · PC 화면이 바뀝니다</em>
   <div class="ximp-txt" data-r>
     <span class="badge">MAIN BANNER</span>
@@ -1157,10 +1158,11 @@ html body footer.end small,html body footer.end a span{font-family:"JetBrains Mo
 .fst-s{position:relative;padding-bottom:calc(5*var(--u))}
 .fst-pc{width:calc(54*var(--u));border-radius:12px}
 .fst-pc .view{--h:calc(33*var(--u) - 30px);cursor:default}
-.fst-pc .view img{display:block;transition:none;animation:feed 60s cubic-bezier(.45,.05,.55,.95) infinite}
-.safari.fst-pc:hover .view img{transform:none;animation-play-state:paused}
+@keyframes fstroll{0%,5%{transform:translateY(0)}52%,56%{transform:translateY(min(0px,100cqh - 100%))}100%{transform:translateY(0)}}
+.fst-s .view img,.iphone.fst-ph .feed img{display:block;transition:none;animation:none}
+.fst-s.run .view img,.fst-s.run .iphone.fst-ph .feed img{animation:fstroll var(--t,20s) cubic-bezier(.4,.1,.6,.9) infinite;will-change:transform}
+.safari.fst-pc:hover .view img{transform:none}.fst-s:hover .view img,.fst-s:hover .feed img{animation-play-state:paused!important}
 .iphone.fst-ph{position:absolute;right:0;bottom:0;width:calc(14*var(--u));box-shadow:0 0 0 1px #3A3A3E,0 0 0 2px #B9B9BF,0 0 0 2.6px #6E6E74,0 30px 60px rgba(0,0,0,.5)}
-.iphone.fst-ph .feed img{display:block;animation-duration:60s}
 .xsea{padding-bottom:0}
 @media (max-width:900px){
  .fst.ximp#festival{width:auto;margin-left:16px;margin-right:16px;padding-bottom:24px}
@@ -1173,7 +1175,7 @@ html body footer.end small,html body footer.end a span{font-family:"JetBrains Mo
  .fst-pc .view{--h:54vw}
  .iphone.fst-ph{width:25vw}
 }
-@media (prefers-reduced-motion:reduce){.fst-pc .view img{animation:none}}
+@media (prefers-reduced-motion:reduce){.fst-s .view img,.fst-s.run .view img,.fst-s.run .iphone.fst-ph .feed img{animation:none}}
 </style>
 <style id="lotte-red">
 /* 2027-01-01: 롯데는 검정과 롯데 빨강(#E60012), 흰색으로만. 와인, 분홍, 보라, 붉은 회색은 쓰지 않는다 */
@@ -1192,5 +1194,12 @@ body:not(.ix-menu) #ix-hd.ix-red .logo b{color:#fff}
 .cpt-photo::before{content:"";position:absolute;inset:0;background:url("img/pj03/hero-tower.webp?v=4fafe266") center 55%/cover;filter:grayscale(1) contrast(1.25) brightness(1.28);mix-blend-mode:multiply}
 .cpt-photo::after{background:linear-gradient(90deg,#030304 0%,rgba(3,3,4,.75) 32%,rgba(3,3,4,0) 80%)}
 </style>
+<script>
+/* 페스티벌: 화면에 들어온 세트만 맨 위에서부터 움직인다. 큰 그림은 미리 풀어 둔다 */
+(function(){var a=[].slice.call(document.querySelectorAll('.fst-s'));if(!a.length)return;
+var near=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;near.unobserve(e.target);e.target.querySelectorAll('img').forEach(function(i){if(i.decode)i.decode().catch(function(){})})})},{rootMargin:'1200px 0px'});
+var on=new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.25)e.target.classList.add('run');else if(!e.isIntersecting)e.target.classList.remove('run')})},{threshold:[0,.25]});
+a.forEach(function(x){near.observe(x);on.observe(x)})})();
+</script>
 </body>
 </html>
