@@ -555,5 +555,18 @@ html body .cs-hero .facts.facts dd{font-size:16px;font-weight:600;color:#F2F2F2}
 @media (min-width:861px) and (max-width:1000px){html body .cs-hero .facts.facts{position:static;padding:36px 24px 44px;flex-wrap:wrap}}
 @media (max-width:860px){html body .cs .cs-hero .hwin.hwin{border-radius:16px}html body .cs-hero .hcard.hcard{padding-bottom:8px;border-radius:0}}
 </style>
+<style id="hero-line">
+/* 2027-01-01: 둥근 박스는 하나만. 위 라벨은 글자만, 아래 네 칸 사이에는 가는 세로선 */
+html body .cs-hero .hcard .hin .hpill.hpill{display:block;padding:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:14px;line-height:20px;color:#BDBDC3}
+html body .cs-hero .hcard.hcard{border-radius:0!important}
+html body .cs-hero .facts.facts{--fg:clamp(18px,2.3vw,34px)}
+@media (min-width:861px){
+ html body .cs-hero .facts.facts{gap:0 var(--fg)}
+ html body .cs-hero .facts.facts div+div{padding-left:var(--fg);border-left:1px solid rgba(255,255,255,.18)!important}
+}
+@media (max-width:860px){
+ html body .cs-hero .facts.facts div:nth-child(even){padding-left:20px;border-left:1px solid rgba(255,255,255,.18)!important}
+}
+</style>
 </body>
 </html>
