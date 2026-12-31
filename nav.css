@@ -35,7 +35,7 @@ html body .nv-host .nv-row > .nv-a:hover .nv-n, html body .nv-host .nv-cur > .nv
 html body .nv-host .nv-row > .nv-a:hover .nv-s svg, html body .nv-host .nv-cur > .nv-a .nv-s svg, html body .nv-host .nv-on .nv-work > .nv-a .nv-s svg { stroke: #f0699f; }
 html body .nv-host .nv-row:not(.nv-work) > .nv-a:hover .nv-s svg, html body .nv-host .nv-cur:not(.nv-work) > .nv-a .nv-s svg { transform: translate(3px, -3px); }
 /* 키보드로 옮겨 다닐 때: 큰 박스 대신 번호에만 작은 표시 */
-html body .nv-host .nv-a:focus-visible, html body .nv-host .nv-sub a:focus-visible { outline: none; }
+html body .nv-host .nv-a:focus-visible, html body .nv-host .nv-sub a:focus-visible { outline: none !important; }
 html body .nv-host .nv-a:focus-visible .nv-n { justify-self: start; color: #f0699f; outline: 1px solid #f0699f; outline-offset: 5px; }
 html body .nv-host .nv-sub a:focus-visible strong { outline: 1px solid #f0699f; outline-offset: 5px; }
 /* WORK는 아래로 펼쳐지는 줄이라 화살표가 아래를 보고, 열리면 위로 돔 */
