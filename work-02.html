@@ -201,10 +201,9 @@
 <div class="hcard obj">
 <img class="hbg" src="./img/sense/hero-wide.webp" width="3468" height="1230" alt="" decoding="async"><span class="hshade" aria-hidden="true"></span>
 <div class="hin">
-<span class="hpill">웨어러블 연동 이동 지원 서비스 · UX 리서치 프로젝트</span>
+<div class="hone"><span class="hstatus"><i></i>지금 조금 힘드신가요?</span><span class="hl">웨어러블 연동 이동 지원 서비스 · UX 리서치 프로젝트</span></div>
 <h1 class="hh"><span class="ln"><span style="--d:1s">벗어날 수 없다면,</span></span><span class="ln"><span style="--d:1.15s"><em class="p">자극</em>을 낮춥니다.</span></span></h1>
 <p class="hp">만원 지하철처럼 피할 수 없는 순간을 청각 · 멀미 · 안정 세&nbsp;가지 모드로 돕습니다. 화면을 보기 어려울 땐 이어폰과 워치로 조절합니다.</p>
-<span class="hstatus"><i></i>지금 조금 힘드신가요?</span>
 </div>
 </div>
 <dl class="facts">
@@ -1218,7 +1217,7 @@ i.f{background:var(--g)}i.h{background:linear-gradient(90deg,var(--g) 50%,var(--
 </main>
 <nav class="nxp" style="--nx:#B8A0F8" aria-label="Next project"><div class="nxp-in"><p class="nxp-h">Next project</p><div class="nxp-g">
 <a class="nxc" href="work-03.html"><span class="nxm"><b>//03</b><span>Web / 2023–2026</span></span><span class="nxi"><img src="img/next/hero-03.webp?v=5b0caff7" alt="롯데 웹사이트 운영 첫 화면" width="1200" height="750" loading="lazy"></span><span class="nxt"><strong>Lotte Web</strong><i aria-hidden="true">↗</i></span><span class="nxd">방문자가 매일 보는 롯데 웹사이트를 직접 운영했습니다.</span></a>
-<a class="nxc" href="work-04.html"><span class="nxm"><b>//04</b><span>Web / 2026</span></span><span class="nxi"><img src="img/next/hero-04.webp?v=f2a63204" alt="랜드잇 첫 화면" width="1200" height="750" loading="lazy"></span><span class="nxt"><strong>Land-it</strong><i aria-hidden="true">↗</i></span><span class="nxd">감정평가사 학원 랜드잇의 메인 페이지를 새로 디자인했습니다.</span></a>
+<a class="nxc" href="work-04.html"><span class="nxm"><b>//04</b><span>Web / 2026</span></span><span class="nxi"><img src="img/next/hero-04.webp?v=70b4a602" alt="랜드잇 첫 화면" width="1200" height="750" loading="lazy"></span><span class="nxt"><strong>Land-it</strong><i aria-hidden="true">↗</i></span><span class="nxd">감정평가사 학원 랜드잇의 메인 페이지를 새로 디자인했습니다.</span></a>
 <a class="nxc" href="work-01.html"><span class="nxm"><b>//01</b><span>Concept / 2026</span></span><span class="nxi"><img src="img/next/hero-01.webp?v=3215d628" alt="AI Privacy 첫 화면" width="1200" height="750" loading="lazy"></span><span class="nxt"><strong>AI Privacy</strong><i aria-hidden="true">↗</i></span><span class="nxd">AI 속 내 개인정보, 내가 컨트롤합니다.</span></a>
 </div></div></nav>
 <script>
@@ -3643,6 +3642,17 @@ html body .cs-hero .facts.facts{--fg:clamp(18px,2.3vw,34px)}
 }
 @media (max-width:860px){
  html body .cs-hero .facts.facts div:nth-child(even){padding-left:20px;border-left:1px solid rgba(255,255,255,.18)!important}
+}
+</style>
+<style id="hero-one">
+/* 2027-01-01: 제목 위 둥근 박스 하나에 상태와 프로젝트 이름을 한 줄로 */
+.hone{display:inline-flex;align-items:center;max-width:100%;margin:0 0 28px;padding:14px 22px;border-radius:999px;background:rgba(26,26,29,.92);white-space:nowrap}
+html body .cs-hero .hcard .hin .hone .hstatus.hstatus.hstatus{position:static;translate:none;margin:0;padding:0;border-radius:0;background:none;line-height:22px}
+.hone .hl{margin-left:18px;padding-left:18px;border-left:1px solid rgba(255,255,255,.18);font-size:14px;line-height:20px;color:#BDBDC3}
+@media (max-width:860px){
+ .hone{display:block;padding:0;border-radius:0;background:none;margin-bottom:22px}
+ html body .cs-hero .hcard .hin .hone .hstatus.hstatus.hstatus{padding:13px 20px;border-radius:999px;background:#1A1A1D}
+ .hone .hl{display:block;margin:14px 0 0;padding:0;border:0}
 }
 </style>
 </body>
