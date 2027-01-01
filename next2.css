@@ -21,7 +21,7 @@
 .nxp a.nx1:focus-visible{border-color:var(--c);outline:2px solid #F2F2F2;outline-offset:6px}
 @media (max-width:760px){
  .nxp{padding:56px 16px 64px}
- .nxp .nx1-t{margin-bottom:20px;font-size:min(56px,15vw)}
+ .nxp .nx1-t{margin-bottom:20px;font-size:min(56px,13.4vw)}
  .nxp a.nx1{display:block;padding:14px 14px 16px}
  .nxp .nx1-l{padding:0 2px 12px}
  .nxp .nx1-i img{filter:none}
