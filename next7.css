@@ -26,6 +26,8 @@
 }
 .nxp a.nx1:focus{outline:none}
 .nxp a.nx1:focus-visible{outline:2px solid #F2F2F2;outline-offset:10px}
-@media (max-width:900px){.nxp a.nx1{column-gap:32px}}
-@media (max-width:760px){.nxp{padding:56px 16px 64px}.nxp a.nx1{grid-template:'t' auto 'e' auto 'i' auto 'w' auto/minmax(0,1fr)}.nxp .nx1-t{margin:0;font-size:40px;font-weight:200}.nxp .nx1-e{margin:20px 0 12px;text-align:left}.nxp .nx1-i{height:auto;padding:8px}.nxp .nx1-v{aspect-ratio:4/3;height:auto}.nxp .nx1-w{margin:24px 0 0}.nxp .nx1-n{font-size:32px}.nxp .nx1-d{max-width:none;font-size:16px}.nxp .nx1-g{margin-top:16px}}
+/* 좁은 PC, 태블릿: 사진 비율을 지켜 화면 그림의 양옆이 잘리지 않게 */
+@media (max-width:1180px){.nxp .nx1-i{height:auto}.nxp .nx1-v{aspect-ratio:622/430;height:auto}}
+@media (max-width:1000px){.nxp a.nx1{grid-template-columns:minmax(0,1fr) minmax(0,58%);column-gap:32px}.nxp .nx1-w{margin-top:24px}}
+@media (max-width:760px){.nxp{padding:56px 16px 64px}.nxp a.nx1{grid-template:'t' auto 'e' auto 'i' auto 'w' auto/minmax(0,1fr)}.nxp .nx1-t{margin:0;font-size:40px;font-weight:200}.nxp .nx1-e{margin:20px 0 12px;text-align:left}.nxp .nx1-i{height:auto;padding:8px}.nxp .nx1-v{aspect-ratio:4/3}.nxp .nx1-w{margin:24px 0 0}.nxp .nx1-n{font-size:32px}.nxp .nx1-d{max-width:none;font-size:16px}.nxp .nx1-g{margin-top:16px}}
 @media (prefers-reduced-motion:reduce){.nxp *{transition:none!important}}
