@@ -199,13 +199,15 @@
 </nav>
 <section class="ch cs s2" id="overview" data-step="overview">
 <header class="fh" id="fh" style="--fa:#B8A0F8;--fr:184,160,248;--cx:488">
+<div class="fh-ph">
 <picture><source media="(max-width:860px)" srcset="img/sense/hero-m.webp?v=832cf207"><img class="fh-bg" src="img/sense/hero-wide.webp?v=79efce5c" width="3468" height="1230" alt="" decoding="async" fetchpriority="high"></picture><span class="fh-sh" aria-hidden="true"></span>
 <div class="fh-in">
 <div class="fh-pill"><span><i></i>지금 조금 힘드신가요?</span><b>웨어러블 연동 이동 지원 서비스</b></div>
 <h1><span class="l"><span style="--d:.1s">벗어날 수 없다면,</span></span><span class="l"><span style="--d:.22s"><em class="p">자극</em>을 낮춥니다.</span></span></h1>
 <p class="fh-p">만원 지하철처럼 피할 수 없는 순간을 청각 · 멀미 · 안정 세&nbsp;가지 모드로 돕습니다. 화면을 보기 어려울 땐 이어폰과 워치로 조절합니다.</p>
-<dl class="fh-f"><div><dt>키워드</dt><dd>감각 부담&nbsp;· 개인화 대응</dd></div><div><dt>기기</dt><dd>스마트워치&nbsp;· 이어폰&nbsp;· 폰</dd></div><div><dt>UX 리서치</dt><dd>선행연구&nbsp;· 사례&nbsp;· 인터뷰 2명&nbsp;· UT 5명</dd></div><div><dt>과정</dt><dd>Double Diamond</dd></div></dl>
 </div>
+</div>
+<dl class="fh-f"><div><dt>키워드</dt><dd>감각 부담&nbsp;· 개인화 대응</dd></div><div><dt>기기</dt><dd>스마트워치&nbsp;· 이어폰&nbsp;· 폰</dd></div><div><dt>UX 리서치</dt><dd>선행연구&nbsp;· 사례&nbsp;· 인터뷰 2명&nbsp;· UT 5명</dd></div><div><dt>과정</dt><dd>Double Diamond</dd></div></dl>
 </header>
 <div class="cs-ov fh-n">
 <p class="chap"><b>01</b>Overview</p>
@@ -3671,15 +3673,18 @@ html body .cs-hero .hcard .hin .hone .hstatus.hstatus.hstatus{font-size:14px;lin
  .hone .hl{margin:12px 0 0;padding:0;line-height:20px}
 }
 </style>
+<style id="ko-font">/* 한글이 든 글은 Pretendard로: 영어, 숫자, 문장부호까지 같은 글꼴 */
+html body :is(.sbh dt,.sbf span,.tgp,.tag,.cs thead th){font-family:"PretendardCS","Pretendard",sans-serif}</style>
 <style id="first">
-/* 첫 화면 (네 페이지 같은 틀). 사진은 화면의 78%라 아래에 Overview가 보이고, 글은 모두 사진 안에.
-   위계: 제목 > 설명 > 키워드 > 알약 */
-.fh{position:relative;overflow:hidden;background:#030304;color:#F2F2F2;text-align:left;font-family:"PretendardCS","Pretendard Variable","Pretendard",-apple-system,system-ui,sans-serif;word-break:keep-all;--H:clamp(612px,78svh,1016px);height:var(--H);--g:clamp(40px,7svh,72px);--fs:clamp(40px,min(5.4vw,8.5svh),56px);--tr:calc(max(32px,50vw - 600px) + var(--fs)*7.35)}
+/* 첫 화면 (네 페이지 같은 틀). 사진 높이는 SENSE 값, 글은 사진 안, 키워드 네 가지는 사진 바로 아래 띠에 한 줄.
+   위계: 제목 > 설명 > 키워드 값 > 키워드 이름, 알약. 세로선은 앞 글의 끝과 다음 글의 시작 사이 정가운데 */
+.fh{position:relative;background:#030304;color:#F2F2F2;text-align:left;font-family:"PretendardCS","Pretendard Variable","Pretendard",-apple-system,system-ui,sans-serif;word-break:keep-all;--H:clamp(540px,76svh,max(780px,34vw));--fs:clamp(40px,min(5.4vw,8.5svh),56px);--tr:calc(max(32px,50vw - 600px) + var(--fs)*7.35)}
 .fh :is(h1,p,dl,dt,dd){margin:0;padding:0;background:none}
+.fh .fh-ph{position:relative;height:var(--H);overflow:hidden}
 .fh picture{display:contents}
 .fh .fh-bg{position:absolute;display:block;max-width:none;margin:0;border:0;border-radius:0}
 .fh .fh-sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,3,4,.6) 0%,rgba(3,3,4,.38) 30%,rgba(3,3,4,0) 50%),linear-gradient(180deg,rgba(3,3,4,.55) 0,rgba(3,3,4,.25) 104px,rgba(3,3,4,0) 190px)}
-.fh .fh-in{position:relative;z-index:2;width:min(1200px,100% - 64px);margin:0 auto;height:100%;box-sizing:border-box;padding:calc(65px + var(--g)) 0 16px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.fh .fh-in{position:relative;z-index:2;width:min(1200px,100% - 64px);margin:0 auto;height:100%;box-sizing:border-box;padding:102px 0 16px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .fh .fh-pill{display:inline-flex;align-items:center;max-width:100%;margin:0 0 25px;padding:7px 15px 7px 14px;border-radius:999px;background:rgba(26,26,29,.6);white-space:nowrap}
 .fh .fh-pill span{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:500;line-height:20px;color:#9D9DA4}
 .fh .fh-pill i{width:7px;height:7px;border-radius:50%;background:var(--fa);box-shadow:0 0 7px 1px rgba(var(--fr),.6)}
@@ -3690,28 +3695,34 @@ html body .cs-hero .hcard .hin .hone .hstatus.hstatus.hstatus{font-size:14px;lin
 .fh h1 .l{display:block;overflow:hidden}
 .fh h1 .l>span{display:inline-block}
 .fh .fh-p{margin-top:14px;max-width:400px;font-size:16px;font-weight:400;line-height:1.65;color:#ABABB2}
-.fh .fh-f{margin-top:var(--g);display:grid;grid-template-columns:auto auto;gap:20px 48px}
-.fh .fh-f dt{font-size:14px;font-weight:700;line-height:20px;color:#F2F2F2}
-.fh .fh-f dd{margin-top:4px;font-size:14px;font-weight:400;line-height:20px;color:#ABABB2;white-space:nowrap}
-@media (min-width:861px){.fh+*.fh-n{padding-top:64px!important}}
+.fh .fh-f{display:flex;padding:28px max(32px,50% - 600px);background:var(--fb,#131315)}
+.fh .fh-f div{flex:none}
+.fh .fh-f div+div{flex:1 1 auto;display:grid;grid-template-columns:1fr 1px 1fr auto}
+.fh .fh-f div+div::before{content:"";grid-area:1/2/3/3;align-self:center;height:40px;background:rgba(255,255,255,.18)}
+.fh .fh-f div+div :is(dt,dd){grid-column:4}
+.fh .fh-f dt{font-size:14px;font-weight:400;line-height:20px;color:#9D9DA4}
+.fh .fh-f dd{margin-top:4px;font-size:16px;font-weight:600;line-height:24px;color:#F2F2F2;white-space:nowrap}
+@media (min-width:861px){.fh+*.fh-n{padding-top:56px!important}}
 @media (prefers-reduced-motion:no-preference){.fh h1 .l>span{animation:fhr 1.2s var(--d,0s) cubic-bezier(.22,.7,.2,1) both}.fh .fh-pill i{animation:fhp 2.4s ease-in-out infinite}@keyframes fhr{from{transform:translateY(105%)}}@keyframes fhp{50%{opacity:.4}}}
 @media (max-width:860px){
-.fh{--H:clamp(702px,87svh,810px);--pt:560px;--k:clamp(.74px,.19vw,1.1px);--fs:min(38px,10.4vw)}
-.fh .fh-bg{width:calc(1000*var(--k))!important;height:calc(1200*var(--k))!important;left:calc(50% - var(--cx)*var(--k))!important;top:calc(var(--pt) - 772*var(--k))!important}
+.fh{--H:clamp(590px,70svh,660px);--pt:420px;--k:clamp(.74px,.19vw,1.1px);--fs:min(38px,10.4vw)}
+.fh .fh-bg{width:calc(1000*var(--k))!important;height:calc(var(--ht,1200)*var(--k))!important;left:calc(50% - var(--cx)*var(--k))!important;top:calc(var(--pt) - 772*var(--k))!important}
 .fh .fh-sh{background:linear-gradient(180deg,rgba(3,3,4,.3) 0,rgba(3,3,4,0) 400px)}
 .fh .fh-in{width:calc(100% - 32px);height:auto;display:block;padding:106px 0 0}
 .fh .fh-pill{margin-bottom:24px;padding:7px 14px}
 .fh .fh-pill b,.fh .fh-pill a{margin-left:10px;padding-left:10px}
 .fh .fh-p{max-width:none}
-.fh .fh-f{margin-top:38px;grid-template-columns:1fr 1fr;gap:16px 0}
-.fh .fh-f div:nth-child(even){padding-left:20px}
-.fh .fh-f dd{white-space:normal;font-size:14px}
+.fh .fh-f{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;padding:26px 16px 28px}
+.fh .fh-f div+div{display:block}
+.fh .fh-f div+div::before{content:none}
+.fh .fh-f dt{font-size:13px}
+.fh .fh-f dd{white-space:normal;font-size:14px;line-height:20px}
 .fh+*.fh-n{padding-top:40px!important}
 }
-@media (max-width:374px){.fh{--pt:588px;--H:clamp(732px,87svh,810px)}}
+@media (max-width:374px){.fh{--pt:448px;--H:clamp(618px,70svh,660px)}}
 @media (min-width:861px){.fh .fh-bg{--ih:max(var(--H),100vw/2.8);height:var(--ih);width:auto;top:0;left:clamp(100vw - var(--ih)*2.8195,var(--tr) + 76px - var(--ih)*1.2265,0px)}.fh .fh-pill{background:rgba(26,26,29,.82)}}
-@media (max-width:860px){.fh{--pt:600px;--H:clamp(732px,89svh,830px)}}
-@media (max-width:374px){.fh{--pt:624px;--H:clamp(756px,89svh,830px)}}
+@media (max-width:860px){.fh{--pt:440px}}
+@media (max-width:374px){.fh{--pt:464px}}
 </style>
 </body>
 </html>

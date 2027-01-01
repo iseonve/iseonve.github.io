@@ -146,23 +146,18 @@
 <a href="#handoff"><b>07</b><span>Handoff</span></a>
 </nav>
 <section class="ch cs" id="overview" data-step="overview">
-<div class="cs-hero">
-<div class="hcard">
-<picture style="display:contents"><source media="(max-width:860px)" srcset="img/cs01/hero-m.webp?v=5f645658"><img class="hbg" src="img/cs01/hero-tall-b.webp?v=5c8f0acb" width="3800" height="1584" alt="" decoding="async"></picture>
-<div class="hin">
-<div class="hone"><span class="hstatus"><i></i>개인정보 보호 ON</span><span class="hl">ChatGPT 기능 제안</span></div>
-<h1 class="hh"><span class="ln"><span style="--d:1s">AI 속 내 <em>개인정보,</em></span></span><span class="ln"><span style="--d:1.15s"><em>내가</em> 컨트롤합니다.</span></span></h1>
-<p class="hp">AI에 질문을 쓰다 보면 이름이나 회사 이름 같은 개인정보가 함께 들어갑니다. 보내기 전에 개인정보를 확인하고, 처리 방법을 직접 고를 수 있는 기능을 기획했습니다.</p>
-<dl class="facts">
-<div><dt>키워드</dt><dd>개인정보 보호 · 사용자 선택권</dd></div>
-<div><dt>프로젝트 유형</dt><dd>UX/UI 콘셉트</dd></div>
-<div><dt>과정</dt><dd>Double Diamond</dd></div>
-<div><dt>참여자</dt><dd>인터뷰 4명 · <span style="white-space:nowrap">사용성 테스트 5명</span></dd></div>
-</dl>
+<header class="fh" id="fh" style="--fa:#5ACDA0;--fr:90,205,160;--cx:492;--ht:1174">
+<div class="fh-ph">
+<picture><source media="(max-width:860px)" srcset="img/cs01/hero-m.webp?v=5f645658"><img class="fh-bg" src="img/cs01/hero-tall-b.webp?v=5c8f0acb" width="3800" height="1584" alt="" decoding="async" fetchpriority="high"></picture><span class="fh-sh" aria-hidden="true"></span>
+<div class="fh-in">
+<div class="fh-pill"><span><i></i>개인정보 보호 ON</span><b>ChatGPT 기능 제안</b></div>
+<h1><span class="l"><span style="--d:.1s">AI 속 내 <em>개인정보,</em></span></span><span class="l"><span style="--d:.22s"><em>내가</em> 컨트롤합니다.</span></span></h1>
+<p class="fh-p">AI에 질문을 쓰다 보면 이름이나 회사 이름 같은 개인정보가 함께 들어갑니다. 보내기 전에 개인정보를 확인하고, 처리 방법을 직접 고를 수 있는 기능을 기획했습니다.</p>
 </div>
 </div>
-</div>
-<div class="cs-ov">
+<dl class="fh-f"><div><dt>키워드</dt><dd>개인정보 보호&nbsp;· 사용자 선택권</dd></div><div><dt>프로젝트 유형</dt><dd>UX/UI 콘셉트</dd></div><div><dt>과정</dt><dd>Double Diamond</dd></div><div><dt>참여자</dt><dd>인터뷰 4명&nbsp;· <span style="white-space:nowrap">사용성 테스트 5명</span></dd></div></dl>
+</header>
+<div class="cs-ov fh-n">
 <p class="chap"><b>01</b>Overview</p>
 <h2 class="ovh"><i-l>어떤 개인정보를 보낼지,</i-l> <i-l><em>사용자가</em> 직접 정합니다.</i-l></h2>
 <p class="ovp"><i-l>AI에 질문을 쓰다 보면 이름, 연락처, 회사 이름 같은 개인정보가 함께 들어갑니다.</i-l> <i-l>사용자는 불안해하면서도, 더 정확한 답을 얻기 위해 결국 이 정보를 입력합니다.</i-l> <i-l>하지만 AI는 어떤 정보가 들어갔는지, 어떻게 쓰이는지 알려 주지 않아 혼자 판단해야 합니다.</i-l></p>
@@ -707,7 +702,7 @@ const targets=[...document.querySelectorAll("[data-rv],.bxf,.rsflow,.rszoom,.htr
 if(reduce||!("IntersectionObserver" in window)){targets.forEach(t=>t.classList.add("in"));return;}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);if(e.target.closest(".pqs8")){document.querySelectorAll(".pqs8 li,.pqs8 [data-rv]").forEach(x=>{x.classList.add("in");io.unobserve(x);});}if(e.target.closest(".krow")){document.querySelectorAll(".krow [data-rv],.krow .kin,.krow .kpp li").forEach(x=>{x.classList.add("in");io.unobserve(x);});}if(e.target.matches(".plist ol,.dd,.plist li")){document.querySelectorAll(".plist ol,.dd,.plist li").forEach(x=>{x.classList.add("in");io.unobserve(x);});}}}),{rootMargin:"0px 0px -32% 0px",threshold:0});
 targets.forEach(t=>io.observe(t));
-requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>document.querySelector(".hcard").classList.add("in"),80)));
+requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>document.querySelector(".hcard")?.classList.add("in"),80)));
 setTimeout(()=>{const b=document.querySelector(".cs .hbg");b&&b.classList.add("settled");},2600);
 /* hero parallax + reading progress */
 const bg=document.querySelector(".cs .hbg"),prog=$("prog");let tick=false;
@@ -1487,39 +1482,54 @@ html body .cs-hero .hcard .hin .hone .hstatus.hstatus.hstatus{font-size:14px;lin
 const m=()=>{const p=l.querySelector(".me"),h=l.querySelector(".hln");l.style.setProperty("--my",(p.offsetTop+12-h.offsetTop)+"px")};m();addEventListener("resize",m);document.fonts&&document.fonts.ready.then(m);
 if(!("IntersectionObserver" in window)){l.classList.add("in");return}
 const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){l.classList.add("in");o.disconnect()}},{threshold:.25});o.observe(l)})()</script>
-<style id="hero-best">
-/* 2027-01-01: 첫 화면. 사진은 화면의 78%라 아래에 Overview가 보이고, 글은 모두 사진 안에.
-   위계: 제목 > 설명 > 항목 이름(굵고 밝게) > 항목 값(보통, 흐리게). 제목과 설명이 한 덩어리, 알약은 살짝 위 */
-html body .cs-hero .hcard .hin .hone{background:rgba(26,26,29,.6);margin:0 0 25px}
-html body .cs-hero .hcard .hin .hone .hstatus.hstatus.hstatus{font-size:13px;font-weight:500;line-height:20px;color:#9D9DA4}
-html body .cs-hero .hcard .hin .hone .hl{font-size:13px;line-height:14px;color:#8A8A92}
-html body .cs-hero .hcard .hh.hh.hh{margin:0!important;font-weight:700;color:#fff}
-html body .cs-hero .hcard .hp.hp.hp.hp{margin:14px 0 0!important;max-width:400px;font-size:16px;font-weight:400;line-height:1.65;color:var(--c-p,#ABABB2)}
-html body .cs-hero .facts.facts.facts.facts dt{display:block;padding:0;background:none;font-size:14px;line-height:20px;font-weight:700;letter-spacing:0;color:var(--c-t,#F2F2F2);margin:0}
-html body .cs-hero .facts.facts.facts.facts dd{font-size:var(--s-d,14px);line-height:20px;font-weight:400;color:var(--c-v,#ABABB2);margin:4px 0 0!important}
-html body .cs-hero .facts.facts.facts.facts div{border:0!important}
-@media (min-width:861px){
- html body .cs-hero.cs-hero.cs-hero{--H:clamp(612px,calc(var(--hv,78)*1svh),1016px);--g:var(--gt,clamp(40px,7svh,72px))}
- html body .cs-hero .hcard .hin.hin.hin.hin{padding:calc(65px + var(--g)) 0 16px!important;justify-content:center}
- html body .cs-hero .hcard .hbg.hbg.hbg.hbg.hbg{--ih:max(var(--H)*1.02,100vw/2.18);left:clamp(100vw - var(--ih)*2.399,var(--tr) + 176px - var(--ih)*1.0436,0px)}
- html body .cs-hero .facts.facts.facts.facts{position:static;width:auto;margin:var(--g) 0 0;display:grid;grid-template-columns:auto auto;gap:20px 48px}
- html body .cs-hero .facts.facts.facts.facts div,html body .cs-hero .facts.facts.facts.facts div:nth-child(even){margin:0;padding:0}
- html body .cs-hero+.cs-ov{padding-top:64px!important}
-}
+<style id="ko-font">/* 한글이 든 글은 Pretendard로: 영어, 숫자, 문장부호까지 같은 글꼴 */
+html body :is(.hyp,.hyp *,.rsg .rsu,.kmg,.sbh dt,.sbf span,.tag,.cs thead th){font-family:"PretendardCS","Pretendard",sans-serif}</style>
+<style id="first">
+/* 첫 화면 (네 페이지 같은 틀). 사진 높이는 SENSE 값, 글은 사진 안, 키워드 네 가지는 사진 바로 아래 띠에 한 줄.
+   위계: 제목 > 설명 > 키워드 값 > 키워드 이름, 알약. 세로선은 앞 글의 끝과 다음 글의 시작 사이 정가운데 */
+.fh{position:relative;background:#030304;color:#F2F2F2;text-align:left;font-family:"PretendardCS","Pretendard Variable","Pretendard",-apple-system,system-ui,sans-serif;word-break:keep-all;--H:clamp(540px,76svh,max(780px,34vw));--fs:clamp(40px,min(5.4vw,8.5svh),56px);--tr:calc(max(32px,50vw - 600px) + var(--fs)*7.35)}
+.fh :is(h1,p,dl,dt,dd){margin:0;padding:0;background:none}
+.fh .fh-ph{position:relative;height:var(--H);overflow:hidden}
+.fh picture{display:contents}
+.fh .fh-bg{position:absolute;display:block;max-width:none;margin:0;border:0;border-radius:0}
+.fh .fh-sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,3,4,.6) 0%,rgba(3,3,4,.38) 30%,rgba(3,3,4,0) 50%),linear-gradient(180deg,rgba(3,3,4,.55) 0,rgba(3,3,4,.25) 104px,rgba(3,3,4,0) 190px)}
+.fh .fh-in{position:relative;z-index:2;width:min(1200px,100% - 64px);margin:0 auto;height:100%;box-sizing:border-box;padding:102px 0 16px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.fh .fh-pill{display:inline-flex;align-items:center;max-width:100%;margin:0 0 25px;padding:7px 15px 7px 14px;border-radius:999px;background:rgba(26,26,29,.6);white-space:nowrap}
+.fh .fh-pill span{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:500;line-height:20px;color:#9D9DA4}
+.fh .fh-pill i{width:7px;height:7px;border-radius:50%;background:var(--fa);box-shadow:0 0 7px 1px rgba(var(--fr),.6)}
+.fh .fh-pill b,.fh .fh-pill a{margin-left:12px;padding-left:12px;border-left:1px solid rgba(255,255,255,.18);font-size:13px;font-weight:400;line-height:14px;color:#8A8A92;text-decoration:none}
+.fh .fh-pill a:hover{color:#F2F2F2}
+.fh h1{font-size:var(--fs);font-weight:700;line-height:1.2;letter-spacing:-.015em;color:#fff}
+.fh h1 em{font-style:normal;color:var(--fa)}
+.fh h1 .l{display:block;overflow:hidden}
+.fh h1 .l>span{display:inline-block}
+.fh .fh-p{margin-top:14px;max-width:400px;font-size:16px;font-weight:400;line-height:1.65;color:#ABABB2}
+.fh .fh-f{display:flex;padding:28px max(32px,50% - 600px);background:var(--fb,#131315)}
+.fh .fh-f div{flex:none}
+.fh .fh-f div+div{flex:1 1 auto;display:grid;grid-template-columns:1fr 1px 1fr auto}
+.fh .fh-f div+div::before{content:"";grid-area:1/2/3/3;align-self:center;height:40px;background:rgba(255,255,255,.18)}
+.fh .fh-f div+div :is(dt,dd){grid-column:4}
+.fh .fh-f dt{font-size:14px;font-weight:400;line-height:20px;color:#9D9DA4}
+.fh .fh-f dd{margin-top:4px;font-size:16px;font-weight:600;line-height:24px;color:#F2F2F2;white-space:nowrap}
+@media (min-width:861px){.fh+*.fh-n{padding-top:56px!important}}
+@media (prefers-reduced-motion:no-preference){.fh h1 .l>span{animation:fhr 1.2s var(--d,0s) cubic-bezier(.22,.7,.2,1) both}.fh .fh-pill i{animation:fhp 2.4s ease-in-out infinite}@keyframes fhr{from{transform:translateY(105%)}}@keyframes fhp{50%{opacity:.4}}}
 @media (max-width:860px){
- html body .cs-hero .facts.facts.facts.facts dd{font-size:14px}
- html body .cs-hero.cs-hero.cs-hero{--H:clamp(702px,87svh,810px);--pt:560px;--k:clamp(.74px,.19vw,1.1px);height:var(--H)}
- html body .cs-hero .hcard.hcard.hcard.hcard{position:static;display:block;height:auto!important;overflow:visible}
- html body .cs-hero .hcard .hbg.hbg.hbg.hbg.hbg{position:absolute;aspect-ratio:auto;width:calc(1000*var(--k));height:calc(1174*var(--k));left:calc(50% - 492*var(--k));top:calc(var(--pt) - 772*var(--k));bottom:auto;clip-path:none;max-width:none}
- html body .cs-hero .hcard .hin.hin.hin.hin{padding:106px 0 0!important}
- html body .cs-hero .hcard .hin .hone{display:inline-flex;padding:7px 14px;margin-bottom:24px;border-radius:999px;background:rgba(26,26,29,.6)}
- html body .cs-hero .hcard .hin .hone .hstatus.hstatus.hstatus{padding:0;background:none}
- html body .cs-hero .hcard .hin .hone .hl{display:inline;margin:0 0 0 10px;padding:0 0 0 10px;border-left:1px solid rgba(255,255,255,.18)}
- html body .cs-hero .hcard .hp.hp.hp.hp{max-width:none}
- html body .cs-hero .facts.facts.facts.facts{position:relative;z-index:4;width:100%;margin:0;padding:38px 0 0;gap:16px 0}
- html body .cs-hero+.cs-ov{padding-top:40px!important}
+.fh{--H:clamp(590px,70svh,660px);--pt:420px;--k:clamp(.74px,.19vw,1.1px);--fs:min(38px,10.4vw)}
+.fh .fh-bg{width:calc(1000*var(--k))!important;height:calc(var(--ht,1200)*var(--k))!important;left:calc(50% - var(--cx)*var(--k))!important;top:calc(var(--pt) - 772*var(--k))!important}
+.fh .fh-sh{background:linear-gradient(180deg,rgba(3,3,4,.3) 0,rgba(3,3,4,0) 400px)}
+.fh .fh-in{width:calc(100% - 32px);height:auto;display:block;padding:106px 0 0}
+.fh .fh-pill{margin-bottom:24px;padding:7px 14px}
+.fh .fh-pill b,.fh .fh-pill a{margin-left:10px;padding-left:10px}
+.fh .fh-p{max-width:none}
+.fh .fh-f{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;padding:26px 16px 28px}
+.fh .fh-f div+div{display:block}
+.fh .fh-f div+div::before{content:none}
+.fh .fh-f dt{font-size:13px}
+.fh .fh-f dd{white-space:normal;font-size:14px;line-height:20px}
+.fh+*.fh-n{padding-top:40px!important}
 }
-@media (max-width:374px){html body .cs-hero.cs-hero.cs-hero{--pt:588px;--H:clamp(732px,87svh,810px)}}
+@media (max-width:374px){.fh{--pt:448px;--H:clamp(618px,70svh,660px)}}
+@media (min-width:861px){.fh .fh-bg{--ih:max(var(--H)*1.02,100vw/2.18);height:var(--ih);width:auto;bottom:0;left:clamp(100vw - var(--ih)*2.399,var(--tr) + 176px - var(--ih)*1.0436,0px)}}
 </style>
 </body>
 </html>
