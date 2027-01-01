@@ -1,6 +1,6 @@
 /* 네 프로젝트 페이지 맨 아래 Next project: 제목은 메인의 Selected work 와 같은 글자, 바탕은 가이드의 짙은 회색, 폭은 본문과 같은 1200 */
 .nxp,.nxp *{box-sizing:border-box}
-.nxp{position:relative;background:#1A1A1D;color:#F2F2F2;padding:72px 32px 96px;text-align:left}
+.nxp{position:relative;background:#2B2B30;color:#F2F2F2;padding:72px 32px 96px;text-align:left}
 .nxp .nx1-t,.nxp a.nx1{display:block;width:min(1200px,100%);margin-left:auto;margin-right:auto}
 .nxp .nx1-t{margin-top:0;margin-bottom:28px;padding:0;text-indent:-.05em;font:100 clamp(56px,8.4vw,128px)/1.2 "Inter","Inter Tight","Pretendard Variable","Pretendard",sans-serif;letter-spacing:-.055em;text-transform:uppercase;white-space:nowrap;color:#F2F2F2}
 .nxp a.nx1{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:32px;padding:20px;background:#0A0A0C;border:1px solid rgba(255,255,255,.12);color:#F2F2F2;text-decoration:none;transition:border-color .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease}
@@ -21,7 +21,7 @@
 .nxp a.nx1:focus-visible{border-color:var(--c);outline:2px solid #F2F2F2;outline-offset:6px}
 @media (max-width:760px){
  .nxp{padding:56px 16px 64px}
- .nxp .nx1-t{margin-bottom:20px;font-size:min(56px,13.4vw)}
+ .nxp .nx1-t{margin-bottom:20px;font-size:min(56px,12.8vw)}
  .nxp a.nx1{display:block;padding:14px 14px 16px}
  .nxp .nx1-l{padding:0 2px 12px}
  .nxp .nx1-i img{filter:none}
