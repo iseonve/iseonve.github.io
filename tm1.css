@@ -1507,4 +1507,7 @@ body .pv,body .tap{display:none!important}
 :root:not(#a):not(#b):not(#c) body .ch .dvS .sklg i.nb.o{background:#4A4A52!important}
 :root:not(#a):not(#b):not(#c) body .ch .dvS .skc.s>p .nb{color:#D69A6A!important}
 :root:not(#a):not(#b):not(#c) body .ch .dvS .skc.o>p .nb{color:#9D9DA4!important}
+:root:not(#a):not(#b):not(#c) body .ch .rsg details[open] summary{margin-bottom:0!important}
+:root:not(#a):not(#b):not(#c) body .ch .rsg details li i{height:10px!important;border-radius:5px!important;background:linear-gradient(90deg,var(--ac-line) calc(var(--w)*100%),#2B2B30 0)!important}
+:root:not(#a):not(#b):not(#c) body .ch .rsg details li span{color:#D5D5DA!important}
 }

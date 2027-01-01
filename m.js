@@ -12,3 +12,6 @@ addEventListener("keydown",e=>{if(e.key==="Escape")close();});addEventListener("
 const c=()=>{if(innerWidth>760)return;const b=t.querySelector('[aria-selected="true"]');if(!b)return;const a=t.getBoundingClientRect(),r=b.getBoundingClientRect();t.scrollLeft+=r.left-a.left-(a.width-r.width)/2;};
 c();addEventListener("load",c);if(document.fonts)document.fonts.ready.then(c);
 new MutationObserver(c).observe(t,{subtree:true,attributes:true,attributeFilter:["aria-selected"]});})();
+
+/* 폰에서만: 하위 그룹을 펼친 채로 보여 줌 (글이 누르는 뒤에 숨지 않게) */
+(()=>{if(innerWidth<=760)document.querySelectorAll(".rsg details").forEach(d=>d.open=true);})();
