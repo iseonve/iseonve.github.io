@@ -202,7 +202,7 @@
 <div class="hcard obj">
 <img class="hbg" src="./img/sense/hero-wide.webp" width="3468" height="1230" alt="" decoding="async"><span class="hshade" aria-hidden="true"></span>
 <div class="hin">
-<div class="hone"><span class="hstatus"><i></i>지금 조금 힘드신가요?</span><span class="hl">웨어러블 연동 이동 지원 서비스 · UX 리서치 프로젝트</span></div>
+<div class="hone"><span class="hstatus"><i></i>지금 조금 힘드신가요?</span><span class="hl">웨어러블 연동 이동 지원 서비스</span></div>
 <h1 class="hh"><span class="ln"><span style="--d:1s">벗어날 수 없다면,</span></span><span class="ln"><span style="--d:1.15s"><em class="p">자극</em>을 낮춥니다.</span></span></h1>
 <p class="hp">만원 지하철처럼 피할 수 없는 순간을 청각 · 멀미 · 안정 세&nbsp;가지 모드로 돕습니다. 화면을 보기 어려울 땐 이어폰과 워치로 조절합니다.</p>
 </div>
@@ -210,7 +210,7 @@
 <dl class="facts">
 <div><dt>키워드</dt><dd>감각 부담 · 개인화 대응</dd></div>
 <div><dt>기기</dt><dd>스마트워치 · 이어폰 · 폰</dd></div>
-<div><dt>리서치</dt><dd>선행연구 · 사례 · 인터뷰 2명 · UT 5명</dd></div>
+<div><dt>UX 리서치</dt><dd>선행연구 · 사례 · 인터뷰 2명 · UT 5명</dd></div>
 <div><dt>과정</dt><dd>Double Diamond</dd></div>
 </dl>
 </div>
@@ -3653,18 +3653,23 @@ html body .cs-hero .hcard .hin .hone .hstatus.hstatus.hstatus{position:static;tr
 }
 </style>
 <style id="hero-low">
-/* 2027-01-01: 첫 화면 높이를 낮춰 다음 구역이 보이게, 둥근 박스는 34, 네 가지 정보는 설명 글 바로 아래에 */
-.hone{padding:7px 15px 7px 14px;margin-bottom:24px}
+/* 2027-01-01: 첫 화면을 두 덩어리로. 하나는 박스와 제목과 설명(사진 위), 하나는 네 가지 정보(사진 아래 한 줄) */
+.hone{padding:7px 15px 7px 14px;margin-bottom:4px}
 html body .cs-hero .hcard .hin .hone .hstatus.hstatus.hstatus{font-size:14px;line-height:20px;gap:9px}
 .hone .hstatus i.i,.hone .hstatus i{width:7px!important;height:7px!important;box-shadow:0 0 7px 1px rgba(var(--ac-rgb),.6)!important}
 .hone .hl{margin-left:12px;padding-left:12px;font-size:13px;line-height:14px}
 @media (min-width:861px){
- html body .cs-hero.cs-hero{--H:clamp(660px,80svh,max(820px,36vw));--fb:max(44px,calc((var(--H) - 590px)/2))}
+ html body .cs-hero.cs-hero{--H:clamp(540px,76svh,max(780px,34vw))}
  html body .cs-hero .hcard.hcard.hcard{--H:inherit}
- html body .cs-hero .hcard .hin.hin.hin{padding:118px 0 calc(var(--fb) + 174px)!important;justify-content:flex-end}
- html body .cs-hero .facts.facts.facts{bottom:var(--fb);display:grid;grid-template-columns:auto auto;justify-content:start;gap:22px var(--fg);padding:0 0 0 max(32px,50% - 600px);background:none}
+ html body .cs-hero .hcard .hin.hin.hin{padding:102px 0 0!important;justify-content:center}
+ html body .cs-hero .hcard .hp.hp{margin-top:16px!important}
+ html body .cs-hero .facts.facts.facts{position:static;width:min(1200px,100% - 64px);margin:0 auto;padding:44px 0 0;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:28px 0;background:none}
  html body .cs-hero .facts.facts.facts dt{line-height:20px;margin:0}
- html body .cs-hero .facts.facts.facts dd{line-height:24px;margin:4px 0 0}
+ html body .cs-hero .facts.facts.facts dd{line-height:24px;margin:4px 0 0!important;white-space:nowrap}
+ html body .cs-hero .facts.facts.facts div+div{padding-left:32px}
+}
+@media (min-width:861px) and (max-width:1060px){
+ html body .cs-hero .facts.facts.facts{grid-template-columns:repeat(2,1fr)}
  html body .cs-hero .facts.facts.facts div:nth-child(odd){padding-left:0;border-left:0!important}
 }
 @media (max-width:860px){
