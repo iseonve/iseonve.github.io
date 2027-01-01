@@ -1158,5 +1158,5 @@ a.forEach(function(x){near.observe(x);on.observe(x)})})();
 /* 2027-01-01: 이유(소개, 연표, 필요, 방향) 다음에 화면(페스티벌, 프로모션, 기업) */
 @media (min-width:901px){.dcards.dcards{grid-template-columns:repeat(3,1fr)}}
 </style>
-</body>
+<script>/* test */(function(){var q=new URLSearchParams(location.search),n=+q.get('f');if(!n)return;addEventListener('load',function(){setTimeout(function(){var x=document.querySelectorAll('.fst-s')[n-1];document.querySelectorAll('.fst-s').forEach(function(e){e.classList.add('run','in')});document.querySelectorAll('[data-r]').forEach(function(e){e.classList.add('in')});var p=q.get('p'),t=q.get('t');x.getAnimations({subtree:true}).forEach(function(a){if(a.animationName!=='fstroll')return;a.pause();var d=a.effect.getTiming().duration;a.currentTime=p?d*p:t*1000});x.scrollIntoView({block:'center',behavior:'instant'});setTimeout(function(){x.scrollIntoView({block:'center',behavior:'instant'})},900)},900)})})()</script></body>
 </html>
