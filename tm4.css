@@ -40,4 +40,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root:not(#a):not(#b) body #event .fcs+.th{font-size:22px!important;line-height:1.38!important;font-weight:700!important;letter-spacing:-.02em!important;color:#F2F2F2!important;margin-top:64px!important}
 :root:not(#a):not(#b) body #event .ev2{margin-top:24px!important}
 :root:not(#a):not(#b) body #event .ev4 b{font-size:16px!important;line-height:1.5!important;font-weight:600!important;letter-spacing:-.01em!important;color:#F2F2F2!important;font-size:15px!important}
+:root:not(#a):not(#b) body .ovw .ovn ol>li{font-size:22px!important}
+:root:not(#a):not(#b) body .ovw .ovn li:not(.on) b{transform:scale(.74)!important}
 }

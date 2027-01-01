@@ -711,5 +711,5 @@ body .mlg{display:none!important}
 :root:not(#a):not(#b) body .ch .jour .jf{gap:0!important}
 :root:not(#a):not(#b) body .ch .jour .jf::before{width:44px!important}
 :root:not(#a):not(#b) body .ch .jour .jf svg{margin:0 6px 0 -2px!important}
-:root:not(#a):not(#b) body .ch .jour .jf.o svg{box-shadow:none!important;background:none!important;border-radius:0!important;animation:none!important}
+:root:not(#a):not(#b) body .ch .jour .jf.o svg{box-shadow:none!important;background:none!important;fill:#1A1A1D!important;border-radius:0!important;animation:none!important}
 }

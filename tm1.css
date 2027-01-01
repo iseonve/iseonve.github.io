@@ -710,7 +710,7 @@ body .mlg{display:none!important}
 :root:not(#a):not(#b) body .ch .jour .jf{gap:0!important}
 :root:not(#a):not(#b) body .ch .jour .jf::before{width:44px!important}
 :root:not(#a):not(#b) body .ch .jour .jf svg{margin:0 6px 0 -2px!important}
-:root:not(#a):not(#b) body .ch .jour .jf.o svg{box-shadow:none!important;background:none!important;border-radius:0!important;animation:none!important}
+:root:not(#a):not(#b) body .ch .jour .jf.o svg{box-shadow:none!important;background:none!important;fill:#1A1A1D!important;border-radius:0!important;animation:none!important}
 :root:not(#a):not(#b) body .fh{--w:172vw!important;--ar:1.1736!important;--sx:.5!important;--sy:.645!important;--pt:342px!important}
 :root:not(#a):not(#b) body .stage .phone{max-width:220px!important}
 :root:not(#a):not(#b) body .ch .cs.dvC .dwrap,:root:not(#a):not(#b) body .ch .cs.dvG .dwrap,:root:not(#a):not(#b) body .ch .cs.dvM .dwrap,:root:not(#a):not(#b) body .ch .cs.dvF .dwrap,:root:not(#a):not(#b) body .ch .cs.dvU .dwrap,:root:not(#a):not(#b) body .ch .cs.dvP .dwrap,:root:not(#a):not(#b) body .ch .cs.rvw2 .dwrap,:root:not(#a):not(#b) body .ch .cs.dfk .dwrap{padding-top:64px!important}
