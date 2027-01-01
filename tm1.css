@@ -118,5 +118,6 @@ body .mvp,body .mmx,body .mfl,body .mwf,body .mia{display:none!important}
 :root:not(#a):not(#b) body .ch ul.fcs ol li::before{content:counter(f)!important;color:var(--ac-2)!important;font-weight:600!important}
 :root:not(#a):not(#b) body .ch ul.fcs img{display:block!important;width:200px!important;height:auto!important;margin:24px auto 0!important}
 :root:not(#a):not(#b) body .nxp{margin-top:0!important}
+:root:not(#a):not(#b) body .ch .cs-ov,:root:not(#a):not(#b) body .ch .cs,:root:not(#a):not(#b) body .cs-ov,:root:not(#a):not(#b) body .ch .dwrap,:root:not(#a):not(#b) body .ch .cs-proc{text-align:left!important}
 :root:not(#a):not(#b) body .fh{--w:172vw!important;--ar:1.1736!important;--sx:.5!important;--sy:.645!important;--pt:342px!important}
 }
