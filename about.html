@@ -445,68 +445,69 @@ html body .pz-line b{left:-6px;width:13px;height:13px;margin-top:-6px;border-rad
 @media (min-width:761px){html body#top #p2{width:max-content!important}html body#top .s1t{width:max-content}}
 @media (max-width:760px){html:root body#top :is(.bd,.s1t .bd,#p2){font-size:16px}html:root body#top .h0 .s0,html:root body#top .stp span{font-size:16px}html:root body#top .tlb div{font-size:12px}html:root body#top .tlb span{font-size:12px}.stp .fg{--u:11px;margin-bottom:24px}.trk>.stp{margin-top:60px}}
 /* ==== 휴대폰 (760 이하) ====
-   사이트의 모바일 가이드와 같은 값: 좌우 20, 구역 사이 96, 부분 사이 64, 제목과 내용 24. 이름 18(700) / 본문 16(1.65) / 설명 15(1.6) / 라벨 13(500).
+   사이트의 모바일 가이드와 같은 값: 좌우 20, 구역 사이 120, 부분 사이 80, 제목과 글 24, 글과 사진 40, 사진끼리 16, 사진과 이름 16, 다음 사진까지 40. 이름 18(700) / 본문 16(1.7) / 설명 15(1.6) / 라벨 13(500).
    큰 영어 제목은 이 페이지의 모양: 첫 제목 15vw(375에서 56), 구역 제목 12.8vw(375에서 48).
    PC의 긴 선과 꺾인 선은 쓰지 않는다 */
 @media (max-width:760px){
 :root{--g:20px;--gi:20px;--cap:#9D9DA4}
 .mh,.mh.s:not(.op){left:20px;right:20px;border-bottom-color:transparent}
 .dn-l,.bl{display:none!important}
-.trk{padding:0 20px;grid-template-columns:1fr 1fr;gap:0 12px}
+.trk{padding:0 20px;grid-template-columns:1fr 1fr;gap:0 16px}
 /* 첫 화면 */
 html:root body#top .h0{padding-top:92px;margin-bottom:0}
 html:root body#top .h0 .e0{font-size:13px;font-weight:500}
-html:root body#top .h0 .t1{margin:12px 0 14px -.05em;font-size:clamp(44px,15vw,84px);line-height:1.06}
+html:root body#top .h0 .t1{margin:20px 0 22px -.05em;font-size:clamp(44px,15vw,84px);line-height:1.14}
 .t1 .r>span:not(.k)+.k::before{content:"\A";white-space:pre}
 html:root body#top .h0 .s0{font-size:min(18px,4.9vw);line-height:1.5}
-html:root body#top .h0 .pill{margin-top:2px;padding:15px 0;border:0;font-size:13px;font-weight:500;color:#BDBDC3}html:root body#top .h0 .pill i{margin-left:10px}
-.fly{--u:21px;width:100%;height:clamp(112px,calc(100vh - 500px),176px);height:clamp(112px,calc(100svh - 500px),176px);margin:-30px 0 18px}
+html:root body#top .h0 .pill{margin-top:16px;padding:15px 0;border:0;font-size:13px;font-weight:500;color:#BDBDC3}html:root body#top .h0 .pill i{margin-left:10px}
+.fly{--u:21px;width:100%;height:112px;margin:25px 0 40px}
 /* 사진과 글 */
 html body #s1b{margin-top:0}
-#s1a{margin-top:12px}
-html:root body#top #p2{margin-top:18px;line-height:1.65!important;color:#BDBDC3}
-.trk>h2.s2,.trk>h2.s3,html:root body#top .trk>h2#hw{margin:96px 0 0}
+#s1a{margin-top:16px}
+html:root body#top #p2{margin-top:40px;line-height:1.7!important;color:#BDBDC3}
+.trk>h2.s2,.trk>h2.s3,html:root body#top .trk>h2#hw{margin:120px 0 0}
 html:root body#top :is(h2.hd.s2,h2.hd.s3),html:root body#top .pz h2.pz-t.pz-t{font-size:clamp(42px,12.8vw,64px)!important;line-height:1.1!important}
-.trk>p.s2{margin-top:24px}html body#top .bd:has(.wl){line-height:1.65!important}.wl{margin-top:14px;color:#F2F2F2}
-.trk>.ph.s2{margin-top:24px;aspect-ratio:1/1}
-.trk>.xp{margin-top:20px}.trk>.ph.s2+.xp{grid-column:1/-1;margin-top:12px}
+.trk>p.s2{margin-top:24px}html body#top .bd:has(.wl){line-height:1.7!important}.wl{margin-top:20px;color:#F2F2F2}
+.trk>.ph.s2{margin-top:40px;aspect-ratio:1/1}
+.trk>.xp{margin-top:40px}.trk>.ph.s2+.xp{grid-column:1/-1;margin-top:16px}
 html body .xp>div{height:auto;aspect-ratio:4/5}html body .ph.s2+.xp>div{aspect-ratio:4/3}
-html:root body#top .xp figcaption{margin-top:10px;font-size:13px!important;font-weight:500;line-height:1.4;color:var(--cap);white-space:nowrap}
+html:root body#top .xp figcaption{margin-top:16px;font-size:13px!important;font-weight:500;line-height:1.4;color:var(--cap);white-space:nowrap}
 /* How I work: 그림과 글을 한 줄에 */
-html:root body#top .trk>.stp{display:grid;grid-template-columns:76px 1fr;column-gap:20px;align-items:center;margin-top:36px}
-html:root body#top .trk>h2#hw+.stp{margin-top:28px}
+html:root body#top .trk>.stp{display:grid;grid-template-columns:76px 1fr;column-gap:20px;align-items:center;margin-top:40px}
+html:root body#top .trk>h2#hw+.stp{margin-top:40px}
 .stp .fg{--u:11px;grid-row:1/3;margin:0}
 html:root body#top .stp b{align-self:end;margin:0;font-size:18px;font-weight:700;line-height:1.3}
-html:root body#top .stp span{align-self:start;margin-top:6px;max-width:none;font-size:16px;line-height:1.65;color:#BDBDC3}
+html:root body#top .stp span{align-self:start;margin-top:10px;max-width:none;font-size:16px;line-height:1.7;color:#BDBDC3}
 /* 사진 네 장: 한 장씩 크게, 이름과 설명은 바로 아래 */
-html:root body#top #tabs{display:grid;grid-template-columns:1fr;margin-top:64px!important;padding:0 20px}
+html:root body#top #tabs{display:grid;grid-template-columns:1fr;margin-top:80px!important;padding:0 20px}
 #tabs .tg{display:contents}
 #tabs .tb{height:auto;aspect-ratio:3/2}#tabs .tb img{filter:none}
 #tabs .fi{opacity:1;transform:none}
-html:root body#top #tabs .tlb div{margin:12px 0 36px;padding:0;border:0;font-size:18px;font-weight:700;line-height:1.3;color:#F2F2F2}
+html:root body#top #tabs .tlb div{margin:16px 0 40px;padding:0;border:0;font-size:18px;font-weight:700;line-height:1.3;color:#F2F2F2}
 html:root body#top #tabs .tlb div:last-child{margin-bottom:0}
-html:root body#top #tabs .tlb span{margin-top:4px;opacity:1;font-size:15px;font-weight:400;line-height:1.6;color:var(--cap)}
+html:root body#top #tabs .tlb span{margin-top:8px;opacity:1;font-size:15px;font-weight:400;line-height:1.6;color:var(--cap)}
 #tabs :is(.tb,.tlb div):nth-child(1){order:1}#tabs :is(.tb,.tlb div):nth-child(2){order:2}#tabs :is(.tb,.tlb div):nth-child(3){order:3}#tabs :is(.tb,.tlb div):nth-child(4){order:4}
 /* When I pause: 제목, 사진, 이름이 모두 같은 왼쪽 선에서 시작한다. 지금 몇 번째인지는 이름 옆 네모로 */
-html body .pz{margin-top:12px}
-html:root body#top .pz-v{--pt:160px;--ph:min(calc(150vw - 60px),calc(100vh - 226px))}
+html body .pz{margin-top:32px}
+html:root body#top .pz-v{--pt:168px;--ph:min(calc(150vw - 60px),calc(100vh - 242px))}
 html:root body#top :is(.pz-t,.pz-cap,.pz-frame){left:20px}
 html:root body#top .pz .pz-t{top:88px}
 html:root body#top .pz-frame{right:20px;width:auto;top:var(--pt);height:var(--ph)}
-html:root body#top .pz-cap{top:calc(var(--pt) + var(--ph) + 14px);font-size:13px;line-height:18px;font-weight:500;color:var(--cap)}
-html:root body#top .pz-line{left:auto;right:20px;top:calc(var(--pt) + var(--ph) + 20px);bottom:auto;width:auto;height:auto;display:flex;gap:6px;background:none;z-index:2}
+html:root body#top .pz-cap{top:calc(var(--pt) + var(--ph) + 16px);font-size:13px;line-height:18px;font-weight:500;color:var(--cap)}
+html:root body#top .pz-line{left:auto;right:20px;top:calc(var(--pt) + var(--ph) + 22px);bottom:auto;width:auto;height:auto;display:flex;gap:6px;background:none;z-index:2}
 html:root body#top .pz-line i{position:static;width:7px;height:7px;background:#55555c;transition:background .4s}html:root body#top .pz-line i.on{background:#f0699f}
 html:root body#top .pz-line b{display:none}
 html:root body#top .pz-bgs::after{background:linear-gradient(#030304,rgba(3,3,4,.35) 16%,rgba(3,3,4,.15) 50%,rgba(3,3,4,.35) 74%,#030304 94%)!important}
 /* 푸터 */
-html:root body#top .fx{padding:44px 20px 0}
+html:root body#top .fx{padding:64px 20px 0}
+html:root body#top .fx-h{padding-bottom:24px}html:root body#top .fx-m{padding:48px 0 80px}html:root body#top .fx-s{margin-bottom:24px}html:root body#top .fx-l small{margin-top:8px}
 html:root body#top :is(.fx-h,.fx-s){font-size:13px}
 html:root body#top .fx-big{font-size:clamp(32px,10.4vw,56px)}
-html:root body#top .fx-l a{padding:20px 0}
+html:root body#top .fx-l a{padding:28px 0}
 html:root body#top .fx-l strong{font-size:14px}html:root body#top :is(.fx-l small,.fx-b){font-size:13px}
 html:root body#top .fx-b{letter-spacing:.08em}
 }
-@supports (height:100svh){@media (max-width:760px){html:root body#top .pz-v{--ph:min(calc(150vw - 60px),calc(100svh - 226px))}}}
+@supports (height:100svh){@media (max-width:760px){html:root body#top .pz-v{--ph:min(calc(150vw - 60px),calc(100svh - 242px))}}}
 </style>
 <link rel="stylesheet" href="nav.css?v=21">
 <link rel="stylesheet" href="cursor.css?v=1">
