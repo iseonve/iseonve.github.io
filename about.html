@@ -566,9 +566,9 @@ function first(q){
   /* 분홍 네모: 흩어진 자리에서 선 끝으로 가서, 선을 그리며 내려간다 */
   const {u,w,m}=G,x0=FLY[K][0]*u,y0=FLY[K][1]*u+Math.sin((performance.now()-t0i)/1100)*(RM?0:5)*(1-c(pan/.1)),g=c(pan/.22),p=path.getPointAtLength(LEN*v);
   if(p.x>1280+w/m){k.style.opacity=0;return;}
-  k.style.opacity=1;let x=x0,y=y0;
-  if(g>0){const e=sm(g);x=lerp(x0,p.x*m-G.fx-w/2,e);y=lerp(y0,p.y*m+D-G.fy-w/2,e);}
-  k.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`;
+  k.style.opacity=1;let x=x0,y=y0,z=1;
+  if(g>0){const e=sm(g);x=lerp(x0,p.x*m-G.fx-w/2,e);y=lerp(y0,p.y*m+D-G.fy-w/2,e);z=lerp(1,Math.min(1,13/w),e);}
+  k.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${z.toFixed(3)})`;
 }
 
 /* scroll: sideways onto screen 2, then down. eased toward the scroll */
