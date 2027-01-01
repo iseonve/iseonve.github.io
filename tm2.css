@@ -1157,4 +1157,7 @@ body .pv,body .tap{display:none!important}
 :root:not(#a):not(#b):not(#c) body .ch .aff .sn:nth-of-type(even){background:#1F1F23!important}
 :root:not(#a):not(#b):not(#c) body .ch .t3l li.x .cnt::after{display:inline!important;content:"· 1명 멈춤"!important;color:#E5A0A0!important;font-weight:600!important}
 :root:not(#a):not(#b):not(#c) body .ch .mbox .mp i{box-shadow:none!important}
+:root:not(#a):not(#b):not(#c) body .ch .stg4 ul li{display:inline-block!important;margin:0 5px 0 0!important}
+:root:not(#a):not(#b):not(#c) body .ch .stg4 ul li+li::before{content:none!important}
+:root:not(#a):not(#b):not(#c) body .ch .stg4 ul li:not(:last-child)::after{content:" ·"!important}
 }
