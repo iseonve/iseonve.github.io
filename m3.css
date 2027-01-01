@@ -60,4 +60,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root:not(#a):not(#b) body .ximp#main-banner .ximp-txt.ximp-txt{padding-left:0!important;padding-right:0!important;margin-left:20px!important;margin-right:20px!important}
 :root:not(#a):not(#b) body .ov3+.sec.sec{padding-top:36px!important}
 :root:not(#a):not(#b) body .dir.dir{margin-top:64px!important}
+:root:not(#a):not(#b) body .ximp#main-banner .ximp-txt.ximp-txt{left:0!important;right:0!important}
 }

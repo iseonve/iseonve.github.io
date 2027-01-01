@@ -143,6 +143,8 @@ body .mlg{display:none!important}
 :root:not(#a):not(#b) body .ch .fhmw.fhmw [data-rv],:root:not(#a):not(#b) body .ch .fhmw.fhmw .kb,:root:not(#a):not(#b) body .ch .fhmw.fhmw .doc{opacity:1!important;transform:none!important}
 :root:not(#a):not(#b) body .ch .zh.zh{font-size:13px!important}
 :root:not(#a):not(#b) body main>.ch:last-of-type.ch{padding-bottom:64px!important}
+:root:not(#a):not(#b) body .ch .zh.zh{color:var(--ac-2)!important;margin:10px 0 0!important}
+:root:not(#a):not(#b) body .ch ul.fcs img:not(.wimg){border-radius:16px!important}
 :root:not(#a):not(#b) body .fh{--w:max(500px,133.4vw)!important;--ar:1.2!important;--sx:.49!important;--sy:.56!important}
 :root:not(#a):not(#b) body .ch .stage .swch{display:none!important}
 :root:not(#a):not(#b) body .sfc{display:block!important;margin:0!important;padding:0!important}
@@ -354,7 +356,7 @@ body .mlg{display:none!important}
 :root:not(#a):not(#b) body .ch .hmws small{display:block!important;font-size:13px!important;line-height:1.55!important;font-weight:500!important;letter-spacing:0!important;color:#9D9DA4!important;color:var(--ac-2)!important}
 :root:not(#a):not(#b) body .ch .hmws b{display:block!important;font-size:18px!important;line-height:1.45!important;font-weight:700!important;letter-spacing:-.015em!important;color:#F2F2F2!important;margin:4px 0 0!important;text-wrap:pretty!important}
 :root:not(#a):not(#b) body .ch .hmws p{margin:10px 0 0!important;font-size:13px!important;line-height:1.55!important;font-weight:500!important;letter-spacing:0!important;color:#9D9DA4!important}
-:root:not(#a):not(#b) body .ch .hmws p span+span::before{content:" · "!important}
+:root:not(#a):not(#b) body .ch .hmws p span+span::before{content:"\00a0· "!important}
 :root:not(#a):not(#b) body .ch .hmw4,:root:not(#a):not(#b) body .ch .hmw4 :where(:not(svg,svg *)),:root:not(#a):not(#b) body .ch .hmw4 :where(:not(svg,svg *))::before,:root:not(#a):not(#b) body .ch .hmw4 :where(:not(svg,svg *))::after,:root:not(#a):not(#b) body .ch .hmw4::before,:root:not(#a):not(#b) body .ch .hmw4::after{all:revert!important}
 :root:not(#a):not(#b) body .ch .hmw4{background:#1A1A1D!important;border-radius:16px!important;padding:20px!important;background:#131315!important;margin:12px 0 0!important;display:block!important}
 :root:not(#a):not(#b) body .ch .hmw4 .tg{font-size:13px!important;line-height:1.55!important;font-weight:500!important;letter-spacing:0!important;color:#9D9DA4!important;margin-right:8px!important}
@@ -560,7 +562,7 @@ body .mlg{display:none!important}
 :root:not(#a):not(#b) body .ch .mrow .mv:empty{display:none!important}
 :root:not(#a):not(#b) body .ch .mrow .mch{font-size:15px!important;line-height:1.6!important;font-weight:400!important;letter-spacing:-.01em!important;color:#9D9DA4!important;color:#F2F2F2!important}
 :root:not(#a):not(#b) body .ch .mrow .mch i{font-style:normal!important}
-:root:not(#a):not(#b) body .ch .mrow .mch i+i::before{content:" · "!important}
+:root:not(#a):not(#b) body .ch .mrow .mch i+i::before{content:"\00a0· "!important}
 :root:not(#a):not(#b) body .ch .t3l,:root:not(#a):not(#b) body .ch .t3l :where(:not(svg,svg *)),:root:not(#a):not(#b) body .ch .t3l :where(:not(svg,svg *))::before,:root:not(#a):not(#b) body .ch .t3l :where(:not(svg,svg *))::after,:root:not(#a):not(#b) body .ch .t3l::before,:root:not(#a):not(#b) body .ch .t3l::after{all:revert!important}
 :root:not(#a):not(#b) body .ch .t3l{list-style:none!important;margin:20px 0 0!important;padding:0!important}
 :root:not(#a):not(#b) body .ch .t3l li{position:relative!important;padding:0 0 22px 28px!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important}
@@ -701,4 +703,14 @@ body .mlg{display:none!important}
 :root:not(#a):not(#b) body #test .ba.ba .ov.lab3{white-space:nowrap!important;letter-spacing:-.04em!important;font-size:8px!important}
 :root:not(#a):not(#b) body #test .ba.ba .ov.lab3 b{font-size:8px!important;padding:2px 6px!important;white-space:nowrap!important}
 :root:not(#a):not(#b) body #test .ba.ba .ov.lab3 span{font-size:8px!important;white-space:nowrap!important}
+:root:not(#a):not(#b) body .ch .sbm .sbh span{opacity:1!important}
+:root:not(#a):not(#b) body #develop .dlg i{width:12px!important;height:12px!important;box-sizing:border-box!important}
+:root:not(#a):not(#b) body #develop .dlg .c2{background:#4A3A7C!important;border:1.5px solid var(--ac-2)!important;box-shadow:none!important}
+:root:not(#a):not(#b) body #develop .dlg .c3{background:#030304!important;border:1.5px solid #F2F2F2!important;box-shadow:none!important}
+:root:not(#a):not(#b) body .sxc .sxp .ax text:last-child{text-anchor:end!important}
+:root:not(#a):not(#b) body .ch .jour .jf{gap:0!important}
+:root:not(#a):not(#b) body .ch .jour .jf::before{width:44px!important}
+:root:not(#a):not(#b) body .ch .jour .jf svg{margin:0 6px 0 -2px!important}
+:root:not(#a):not(#b) body .ch .jour .jf.o svg{box-shadow:none!important;background:none!important;fill:#1A1A1D!important;border-radius:0!important;animation:none!important}
+:root:not(#a):not(#b) body .ch .jour .jf,:root:not(#a):not(#b) body .ch .jour .jth b,:root:not(#a):not(#b) body .ch .jour .jpn p,:root:not(#a):not(#b) body .ch .jour .jhp p{box-shadow:0 -1px 0 #1A1A1D!important}
 }
