@@ -1489,15 +1489,14 @@ if(!("IntersectionObserver" in window)){l.classList.add("in");return}
 const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){l.classList.add("in");o.disconnect()}},{threshold:.25});o.observe(l)})()</script>
 <style id="hero-best">
 /* 2027-01-01: 첫 화면. 사진은 화면의 78%라 아래에 Overview가 보이고, 글은 모두 사진 안에.
-   위계: 제목 > 항목 값 > 설명 > 항목 이름. 제목과 설명이 한 덩어리, 알약은 살짝 위 */
+   위계: 제목 > 설명 > 항목 이름(굵고 밝게) > 항목 값(보통, 흐리게). 제목과 설명이 한 덩어리, 알약은 살짝 위 */
 html body .cs-hero .hcard .hin .hone{background:rgba(26,26,29,.6);margin:0 0 25px}
 html body .cs-hero .hcard .hin .hone .hstatus.hstatus.hstatus{font-size:13px;font-weight:500;line-height:20px;color:#9D9DA4}
 html body .cs-hero .hcard .hin .hone .hl{font-size:13px;line-height:14px;color:#8A8A92}
 html body .cs-hero .hcard .hh.hh.hh{margin:0!important;font-weight:700;color:#fff}
 html body .cs-hero .hcard .hp.hp.hp.hp{margin:14px 0 0!important;max-width:400px;font-size:16px;font-weight:400;line-height:1.65;color:var(--c-p,#ABABB2)}
-html body .cs-hero .facts.facts.facts.facts dt{display:table;padding:3px 8px;border-radius:4px;background:var(--c-b,#2B2B30);font-size:12px;line-height:18px;font-weight:500;color:var(--c-t,#BDBDC3);margin:0}
-html[data-l="dash"] body .cs-hero .facts.facts.facts.facts dt{padding:0;background:none;color:#9D9DA4}html[data-l="dash"] body .cs-hero .facts.facts.facts.facts dt::before{content:"- "}html[data-l="dash"] body .cs-hero .facts.facts.facts.facts dd{margin-top:2px!important}
-html body .cs-hero .facts.facts.facts.facts dd{font-size:var(--s-d,16px);line-height:20px;font-weight:var(--w-d,600);color:#F2F2F2;margin:8px 0 0!important}
+html body .cs-hero .facts.facts.facts.facts dt{display:block;padding:0;background:none;font-size:14px;line-height:20px;font-weight:700;letter-spacing:0;color:var(--c-t,#F2F2F2);margin:0}
+html body .cs-hero .facts.facts.facts.facts dd{font-size:var(--s-d,14px);line-height:20px;font-weight:400;color:var(--c-v,#ABABB2);margin:4px 0 0!important}
 html body .cs-hero .facts.facts.facts.facts div{border:0!important}
 @media (min-width:861px){
  html body .cs-hero.cs-hero.cs-hero{--H:clamp(612px,calc(var(--hv,78)*1svh),1016px);--g:var(--gt,clamp(40px,7svh,72px))}
