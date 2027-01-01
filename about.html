@@ -392,7 +392,7 @@ html body .pz-line{left:calc(var(--g) + var(--s)*2 - var(--g)/2)}html body .pz-f
 @media (min-width:761px) and (max-width:1099px){.pz-v{--fw:calc(var(--s)*1.5 - var(--gp))}}
 @media (min-width:761px) and (max-width:1099px) and (orientation:portrait){.pz-v{--fw:calc(var(--s)*2 - var(--gp))}}
 @media (max-width:760px){:root{--g:18px}.trk{padding-left:18px;padding-right:18px}html:root body#top .ft{grid-template-columns:1fr}
-html:root body#top .pz-v{--ph:min(calc(150vw - 54px),calc(100vh - 210px))}html:root body#top :is(.pz-t,.pz-cap,.pz-frame){left:18px}html:root body#top .pz-frame{right:18px;width:auto}
+html:root body#top .pz-v{--ph:min(calc(150vw - 54px),calc(100vh - 218px));--pt:max(140px,calc(50vh - var(--ph)/2))}html:root body#top :is(.pz-t,.pz-cap,.pz-frame){left:18px}html:root body#top .pz-frame{right:18px;width:auto}
 html:root body#top .pz-line{left:9px}html:root body#top .pz-line i{left:-4px;width:9px}html:root body#top .pz-line b{left:-4px;width:9px;height:9px;margin-top:-4px}}
 /* 헤더: 내려가도 그대로 보인다. 120px 넘으면 높이 72(휴대폰 60)의 어두운 띠. 메인, 프로젝트 페이지와 같은 값 */
 html{scroll-padding-top:72px}@media (max-width:760px){html{scroll-padding-top:60px}}
@@ -403,7 +403,8 @@ html{scroll-padding-top:72px}@media (max-width:760px){html{scroll-padding-top:60
 @media (prefers-reduced-motion:reduce){.mh,.mh::before{transition:none}}
 .mbr{display:none}@media (max-width:760px){.mbr{display:inline}#hw{scroll-margin-top:28px}}
 /* 구역 사이 간격 */
-html body .pz{margin-top:80px}@media (max-width:760px){html body .pz{margin-top:50px}}
+html body .pz{margin-top:160px}html:root body#top .pz h2.pz-t.pz-t{font-size:66px!important}@media (max-width:1099px){html:root body#top .pz h2.pz-t.pz-t{font-size:47px!important}}
+@media (max-width:760px){html body .pz{margin-top:118px}html:root body#top .pz .pz-t{top:calc(var(--pt) - 64px)}}
 .dn-l{height:calc(240px + var(--dx,0px))}
 @media (min-width:761px) and (orientation:portrait){.dn-l{height:170px}}
 @media (max-width:760px){.dn-l{height:210px}
