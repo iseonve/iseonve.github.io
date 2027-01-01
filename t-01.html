@@ -132,7 +132,7 @@
 <style id="toc-room">@media (max-width:1379px){.toc{display:none!important}}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200&amp;display=swap">
 <link rel="stylesheet" href="next12.css?v=e6abea38">
 <meta name="format-detection" content="telephone=no">
-<link rel="stylesheet" href="tm1.css?v=3350ed64">
+<link rel="stylesheet" href="tm1.css?v=1fabf3f6">
 <meta name="robots" content="noindex">
 </head>
 <body>
@@ -159,7 +159,7 @@
 <p class="fh-p"><span class="s">AI에 질문을 쓰다 보면 이름이나 회사 이름 같은 개인정보가 함께 들어갑니다.</span> <span class="s">보내기 전에 개인정보를 확인하고, 처리 방법을 직접 고를 수 있는 기능을 기획했습니다.</span></p>
 </div>
 </div>
-<dl class="fh-f"><div><dt>키워드</dt><dd>개인정보 보호&nbsp;· 사용자 선택권</dd></div><div><dt>프로젝트 유형</dt><dd>UX/UI 콘셉트</dd></div><div><dt>과정</dt><dd>Double Diamond</dd></div><div><dt>참여자</dt><dd>인터뷰 4명&nbsp;· <span style="white-space:nowrap">사용성 테스트 5명</span></dd></div></dl>
+<dl class="fh-f"><div><dt>키워드</dt><dd>개인정보 보호&nbsp;· 사용자 선택권</dd></div><div><dt>프로젝트 유형</dt><dd>UX/UI 콘셉트</dd></div><div><dt>과정</dt><dd>Double Diamond</dd></div><div><dt>참여자</dt><dd>인터뷰 4명&nbsp;· <span style="white-space:nowrap!important">사용성 테스트 5명</span></dd></div></dl>
 </header>
 <div class="cs-ov fh-n">
 <p class="chap"><b>01</b>Overview</p>
@@ -455,7 +455,7 @@
 <div class="dwrap">
 <p class="kick2 g">Prototype</p>
 <h3 class="th">프로토타입</h3>
-<p class="dp sm">화면 11개를 한 흐름으로 이었습니다. 개인정보 <span style="white-space:nowrap">감지(1-3)에서</span> ‘전체 가리기’⁠와 ‘항목별 확인’ 두 갈래로 나뉩니다.</p>
+<p class="dp sm">화면 11개를 한 흐름으로 이었습니다. 개인정보 <span style="white-space:nowrap!important">감지(1-3)에서</span> ‘전체 가리기’⁠와 ‘항목별 확인’ 두 갈래로 나뉩니다.</p>
 <div class="wfx"><div class="wf" id="wf">
 <svg class="wfl" id="wfl" aria-hidden="true"></svg>
 <span class="wfr" style="grid-row:1">01 개인정보 감지</span><span class="wfr" style="grid-row:2">02 항목별 처리</span><span class="wfr" style="grid-row:3">03 전후 비교</span>
@@ -798,7 +798,7 @@ const S=[
 const esc=t=>t.replace(/\[제안\]/g,'<span class="tag prop">제안</span>');
 function show(k,anim){const x=S[k];[...tabs.children].forEach((b,i)=>{b.setAttribute("aria-selected",String(i===k));b.tabIndex=i===k?0:-1;});
 page.innerHTML=`<dl class="sbh"><dt>프로젝트</dt><dd>${P}</dd><dt>화면 ID</dt><dd>${x.id}</dd><dt>화면명</dt><dd>${x.name}</dd><dt>버전</dt><dd>${VER}</dd><dt class="pthl">경로</dt><dd class="pth">${x.path}</dd></dl>
-<div class="sbb"><div class="sbcv"><figure class="sbshot"><img src="img/cs01/dv/${x.img}.webp?v=2" alt="${x.id} ${x.name} 화면">${x.mk.map((m,j)=>m[0]<50?`<span class="mkl L" style="top:${m[1]}%;--x:7"><i>${j+1}</i></span>`:`<span class="mkl R" style="top:${m[1]}%;--x:93"><i>${j+1}</i></span>`).join("")}</figure></div>
+<div class="sbb"><div class="sbcv"><figure class="sbshot"><img src="img/cs01/dv/${x.img}.webp?v=2" alt="${x.id} ${x.name} 화면">${x.mk.map((m,j)=>m[0]<50?`<span class="mkl L" style="top:${m[1]}%!important;--x:7"><i>${j+1}</i></span>`:`<span class="mkl R" style="top:${m[1]}%!important;--x:93"><i>${j+1}</i></span>`).join("")}</figure></div>
 <div class="sbd"><h4>DESCRIPTION</h4><ol>${x.d.map((d,j)=>`<li><i>${j+1}</i><div><b>${d[0]}</b><ul>${d[1].map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div></li>`).join("")}</ol></div></div>
 <div class="sbf"><span>${P} · 화면설계서 ${VER} · 작성 김이서</span><span>${k+1} / ${S.length}</span></div>`;
 if(anim){page.classList.remove("swap");void page.offsetWidth;page.classList.add("swap");}}

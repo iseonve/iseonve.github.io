@@ -75,7 +75,7 @@ body .mlg{display:none!important}
 :root:not(#a):not(#b) body .plist ol b{display:block!important;font-size:18px!important;line-height:1.45!important;font-weight:700!important;letter-spacing:-.015em!important;color:#F2F2F2!important}
 :root:not(#a):not(#b) body .plist ol span{display:block!important;font-size:15px!important;line-height:1.6!important;font-weight:400!important;letter-spacing:-.01em!important;color:#9D9DA4!important;margin-top:2px!important}
 :root:not(#a):not(#b) body .cs-proc .dd.dd.dd{margin:32px 0 0!important;padding:24px 12px!important;background:#1A1A1D!important;border:0!important;border-radius:16px!important;width:auto!important;max-width:none!important}
-:root:not(#a):not(#b) body .cs-proc .dd.dd .ddv :is(.cap text,.sp,.pillt,.lab .n,.cap .s){font-size:14px!important;letter-spacing:-.02em!important}
+:root:not(#a):not(#b) body .cs-proc .dd.dd .ddv :is(.cap text,.sp,.pillt,.lab .n,.cap .s){font-size:14.8px!important;letter-spacing:-.02em!important}
 :root:not(#a):not(#b) body .cs-proc .dd.dd .ddv .lab text{font-size:16px!important}
 :root:not(#a):not(#b) body .nb{font-size:13px!important;line-height:1.55!important;font-weight:500!important;letter-spacing:0!important;color:#9D9DA4!important;font-style:normal!important}
 :root:not(#a):not(#b) body .mvp h4{font-size:18px!important;line-height:1.45!important;font-weight:700!important;letter-spacing:-.015em!important;color:#F2F2F2!important;margin:0 0 4px!important}
@@ -141,6 +141,8 @@ body .mlg{display:none!important}
 :root:not(#a):not(#b) body .zh{text-align:left!important}
 :root:not(#a):not(#b) body .mfl .q{opacity:1!important}
 :root:not(#a):not(#b) body .ch .fhmw.fhmw [data-rv],:root:not(#a):not(#b) body .ch .fhmw.fhmw .kb,:root:not(#a):not(#b) body .ch .fhmw.fhmw .doc{opacity:1!important;transform:none!important}
+:root:not(#a):not(#b) body .ch .zh.zh{font-size:13px!important}
+:root:not(#a):not(#b) body main>.ch:last-of-type.ch{padding-bottom:64px!important}
 :root:not(#a):not(#b) body .ch .stage .swch{display:none!important}
 :root:not(#a):not(#b) body .sfc{display:block!important;margin:0!important;padding:0!important}
 :root:not(#a):not(#b) body .ch .sfc .sfa.sfa{display:block!important;background:none!important;border:0!important;border-radius:0!important;padding:64px 0 0!important;margin:0!important;box-shadow:none!important}
