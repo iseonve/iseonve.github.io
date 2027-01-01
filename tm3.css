@@ -20,5 +20,40 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root:not(#a):not(#b) body .fh .fh-f dt{font-size:13px!important;line-height:24px!important;color:#9D9DA4!important}
 :root:not(#a):not(#b) body .fh .fh-f dd{margin:0!important;font-size:15px!important;line-height:24px!important;letter-spacing:-.015em!important;font-weight:600!important;color:#F2F2F2!important;text-wrap:pretty!important}
 :root:not(#a):not(#b) body #ix-hd{left:20px!important;right:20px!important;--hx:20px!important}
-:root:not(#a):not(#b) body .fh{--w:max(500px,133.4vw)!important;--ar:1.2!important;--sx:.6251!important;--sy:.575!important}
+:root:not(#a):not(#b) body .nxp.nxp{padding:56px 20px 64px!important}
+:root:not(#a):not(#b) body .nxp .nx1-t{font-size:36px!important;margin:0 0 44px!important}
+:root:not(#a):not(#b) body .nxp a.nx1{padding:16px!important}
+:root:not(#a):not(#b) body .nxp .nx1-n{font-size:28px!important}
+:root:not(#a):not(#b) body .nxp .nx1-l>span+span,:root:not(#a):not(#b) body .nxp .nx1-g{font-size:13px!important}
+:root:not(#a):not(#b) body .nxp .nx1-d{font-size:15px!important;line-height:1.6!important;font-weight:400!important;letter-spacing:-.01em!important;color:#9D9DA4!important}
+:root:not(#a):not(#b) body .fh{--w:max(378px,101vw)!important;--ar:1.622!important;--sx:.5!important;--sy:.535!important}
+:root:not(#a):not(#b) body .page .badge,:root:not(#a):not(#b) body .cin-pill.cin-pill span,:root:not(#a):not(#b) body .kw-rows.kw-rows b,:root:not(#a):not(#b) body .ximp-hint.ximp-hint,:root:not(#a):not(#b) body .xcat-chips.xcat-chips span,:root:not(#a):not(#b) body .fst-t.fst-t em,:root:not(#a):not(#b) body .tl.tl .thd span,:root:not(#a):not(#b) body .tl.tl .thd i{font-size:13px!important}
+:root:not(#a):not(#b) body .ov3.ov3{padding:40px 20px 0!important}
+:root:not(#a):not(#b) body .ov3-card.ov3-card{padding-left:20px!important;padding-right:20px!important;padding-bottom:28px!important}
+:root:not(#a):not(#b) body .ov3-card .note{font-size:15px!important;line-height:1.6!important;font-weight:400!important;letter-spacing:-.01em!important;color:#9D9DA4!important}
+:root:not(#a):not(#b) body .sec.sec,:root:not(#a):not(#b) body .ov3+.sec.sec{padding-top:96px!important;margin-left:20px!important;margin-right:20px!important;width:auto!important;max-width:none!important}
+:root:not(#a):not(#b) body .tl.tl .yr b{font-size:15px!important}
+:root:not(#a):not(#b) body .tl.tl .thd span{letter-spacing:-.04em!important}
+:root:not(#a):not(#b) body .cin.cin{padding-top:96px!important;padding-bottom:0!important}
+:root:not(#a):not(#b) body .cin .cin-txt.cin-txt,:root:not(#a):not(#b) body .dir .w.w{margin-left:20px!important;margin-right:20px!important;padding-left:0!important;padding-right:0!important;width:auto!important;max-width:none!important}
+:root:not(#a):not(#b) body .cin .cin-stage.cin-stage{margin-top:32px!important}
+:root:not(#a):not(#b) body .cin .c5.c5{margin:28px 20px 0!important}
+:root:not(#a):not(#b) body .dir.dir{padding-top:96px!important;padding-bottom:0!important}
+:root:not(#a):not(#b) body .page h2 i-l,:root:not(#a):not(#b) body .page h3 i-l{text-wrap:balance!important}
+:root:not(#a):not(#b) body .dir .hd i-l{text-wrap:wrap!important}
+:root:not(#a):not(#b) body .dcards.dcards{margin-top:24px!important;gap:12px!important}
+:root:not(#a):not(#b) body .dcards .dcard.dcard{display:block!important;height:auto!important;min-height:0!important;padding:20px!important;border-radius:16px!important}
+:root:not(#a):not(#b) body .dcard.dcard h3{font-size:13px!important;line-height:1.55!important;font-weight:500!important;letter-spacing:0!important;color:#9D9DA4!important;letter-spacing:.02em!important}
+:root:not(#a):not(#b) body .dcard.dcard b{font-size:18px!important;line-height:1.45!important;font-weight:700!important;letter-spacing:-.015em!important;color:#F2F2F2!important;margin:6px 0 4px!important}
+:root:not(#a):not(#b) body .dcard.dcard p{font-size:15px!important;line-height:1.6!important;font-weight:400!important;letter-spacing:-.01em!important;color:#9D9DA4!important}
+:root:not(#a):not(#b) body .page .gw2 b{font-size:40px!important}
+:root:not(#a):not(#b) body .fst.ximp#festival{width:auto!important;max-width:none!important;margin:0 20px!important;padding-top:0!important}
+:root:not(#a):not(#b) body #festival .gw2{margin-top:72px!important;left:auto!important;right:auto!important}
+:root:not(#a):not(#b) body .ximp .gw2,:root:not(#a):not(#b) body .xcat .gw2{left:20px!important;right:20px!important;width:auto!important}
+:root:not(#a):not(#b) body .fst-t.fst-t h4{font-size:22px!important;line-height:1.38!important;font-weight:700!important;letter-spacing:-.02em!important;color:#F2F2F2!important;margin-top:4px!important}
+:root:not(#a):not(#b) body .fst-t.fst-t span{font-size:15px!important;line-height:1.6!important;font-weight:400!important;letter-spacing:-.01em!important;color:#9D9DA4!important;margin-top:4px!important}
+:root:not(#a):not(#b) body .ximp .ximp-txt.ximp-txt,:root:not(#a):not(#b) body .xcat .xcat-txt.xcat-txt,:root:not(#a):not(#b) body .xcat .xcat-txt2.xcat-txt2{padding-left:20px!important;padding-right:20px!important}
+:root:not(#a):not(#b) body #festival .ximp-txt.ximp-txt{padding:0!important}
+:root:not(#a):not(#b) body .xcat .xcat-all{margin-left:20px!important;margin-right:20px!important}
+:root:not(#a):not(#b) body .xcat figcaption{font-size:15px!important;line-height:1.6!important;font-weight:400!important;letter-spacing:-.01em!important;color:#9D9DA4!important;color:#F2F2F2!important}
 }

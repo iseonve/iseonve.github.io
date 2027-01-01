@@ -20,6 +20,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root:not(#a):not(#b) body .fh .fh-f dt{font-size:13px!important;line-height:24px!important;color:#9D9DA4!important}
 :root:not(#a):not(#b) body .fh .fh-f dd{margin:0!important;font-size:15px!important;line-height:24px!important;letter-spacing:-.015em!important;font-weight:600!important;color:#F2F2F2!important;text-wrap:pretty!important}
 :root:not(#a):not(#b) body #ix-hd{left:20px!important;right:20px!important;--hx:20px!important}
+:root:not(#a):not(#b) body .nxp.nxp{padding:56px 20px 64px!important}
+:root:not(#a):not(#b) body .nxp .nx1-t{font-size:36px!important;margin:0 0 44px!important}
+:root:not(#a):not(#b) body .nxp a.nx1{padding:16px!important}
+:root:not(#a):not(#b) body .nxp .nx1-n{font-size:28px!important}
+:root:not(#a):not(#b) body .nxp .nx1-l>span+span,:root:not(#a):not(#b) body .nxp .nx1-g{font-size:13px!important}
+:root:not(#a):not(#b) body .nxp .nx1-d{font-size:15px!important;line-height:1.6!important;font-weight:400!important;letter-spacing:-.01em!important;color:#9D9DA4!important}
 :root:not(#a):not(#b) body .fh{--w:max(378px,101vw)!important;--ar:1.622!important;--sx:.5!important;--sy:.535!important}
 :root:not(#a):not(#b) body .js .fh+.ovw.ovw{margin-top:0!important}
 }
