@@ -65,4 +65,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root:not(#a):not(#b) body .ov3+.sec.sec{padding-top:64px!important}
 :root:not(#a):not(#b) body .dir.dir{margin-top:96px!important}
 :root:not(#a):not(#b) body .ximp#main-banner .ximp-txt.ximp-txt{left:0!important;right:0!important}
+:root:not(#a):not(#b) body .xcat .xcat-all + .xcat-all{margin-top:80px!important}
+:root:not(#a):not(#b) body .xcat .xcat-all .xcat-grid{row-gap:40px!important}
+:root:not(#a):not(#b) body .xcat .xcat-all figcaption{margin-top:16px!important}
 }
