@@ -18,5 +18,6 @@
 :root:not(#a):not(#b) body .fh .fh-f div::before{content:none!important}
 :root:not(#a):not(#b) body .fh .fh-f dt{font-size:13px!important;line-height:24px!important;color:#9D9DA4!important}
 :root:not(#a):not(#b) body .fh .fh-f dd{margin:0!important;font-size:15px!important;line-height:24px!important;letter-spacing:-.015em!important;font-weight:600!important;color:#F2F2F2!important;text-wrap:pretty!important}
+:root:not(#a):not(#b) body #ix-hd{left:20px!important;right:20px!important;--hx:20px!important}
 :root:not(#a):not(#b) body .fh{--w:max(500px,133.4vw)!important;--ar:1.2!important;--sx:.6251!important;--sy:.575!important}
 }
