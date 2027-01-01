@@ -108,8 +108,8 @@ a{color:inherit;text-decoration:none}
 .pz-nav li{display:flex;align-items:center;gap:10px;transition:color .4s}
 .pz-nav li i{display:block;width:12px;height:1px;background:currentColor;transition:width .4s}
 .pz-nav li.on{color:#ededed}.pz-nav li.on i{width:28px;background:var(--ac)}
-.pz-line{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(rgba(237,237,237,0),rgba(237,237,237,.35) 28%,rgba(237,237,237,.35) 85%,rgba(237,237,237,0));z-index:1}
-.pz-line i{position:absolute;left:-6px;width:13px;height:1px;background:rgba(237,237,237,.6)}
+.pz-line{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(rgba(237,237,237,0),#ededed 80px,#ededed calc(100% - 80px),rgba(237,237,237,0));z-index:1}
+.pz-line i{position:absolute;left:-6px;width:13px;height:1px;background:#ededed}
 .pz-line b{position:absolute;left:-3px;top:18%;width:7px;height:7px;border-radius:50%;background:var(--ac);transition:top .6s cubic-bezier(.2,.8,.2,1)}
 .pz-frame{position:absolute;left:calc(50% + 48px);top:50%;transform:translateY(-50%);height:min(62vh,550px);aspect-ratio:2/3;z-index:2}
 .pz-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:blur(8px);transform:scale(1.03);transition:opacity .8s,filter .8s,transform 1s cubic-bezier(.2,.8,.2,1)}
@@ -349,7 +349,7 @@ body.lock{overflow:hidden}main,.ft{transition:opacity .35s}body.lock :is(main,.f
 .fly{position:relative;top:auto;right:auto;margin:48px 0 0 auto}
 .stp .fg{--u:14px;position:relative;left:auto;bottom:auto;margin-bottom:22px}.trk>.stp{margin-top:44px}.trk>h2.s3{margin-bottom:0}
 }
-@media (min-width:761px) and (max-width:1099px){.trk::after{content:"";position:absolute;left:calc(100vw + var(--W) - var(--g));top:calc(107.2% + 50px - 3.07vw);width:1px;height:100vh;margin-left:-.5px;background:rgba(237,237,237,.48)}}
+@media (min-width:761px) and (max-width:1099px){.trk::after{content:"";position:absolute;left:calc(100vw + var(--W) - var(--g));top:calc(107.2% + 50px - 3.07vw);width:1px;height:100vh;margin-left:-1px;background:#ededed}}
 @media (prefers-reduced-motion:reduce){.fly i{animation:none}.fg i{transition:none}}
 </style>
 <style id="type-main">
@@ -404,8 +404,8 @@ html{scroll-padding-top:72px}@media (max-width:760px){html{scroll-padding-top:60
 @media (prefers-reduced-motion:reduce){.mh,.mh::before{transition:none}}
 .mbr{display:none}@media (max-width:760px){.mbr{display:inline}#hw{scroll-margin-top:28px}}
 /* 구역 사이 간격 */
-.bl{display:block;width:100vw;height:77px;margin-top:220px}html body .pz{margin-top:107px}html:root body#top .pz h2.pz-t.pz-t{font-size:66px!important}@media (max-width:1099px){html:root body#top .pz h2.pz-t.pz-t{font-size:47px!important}}
-@media (max-width:760px){.bl{height:45px;margin-top:144px}html body .pz{margin-top:78px}.trk>h2#hw{margin-top:120px}html:root body#top .pz .pz-t{top:calc(var(--pt) - 64px)}}
+.bl{display:block;width:100vw;height:77px;margin-top:220px}html body .pz{margin-top:167px}html:root body#top .pz h2.pz-t.pz-t{font-size:66px!important}@media (max-width:1099px){html:root body#top .pz h2.pz-t.pz-t{font-size:47px!important}}
+@media (max-width:760px){.bl{height:45px;margin-top:144px}html body .pz{margin-top:114px}.trk>h2#hw{margin-top:120px}html:root body#top .pz .pz-t{top:calc(var(--pt) - 64px)}}
 .wl{display:block;margin-top:16px;color:#ededed}@media (max-width:1099px){html body#top .bd:has(.wl){line-height:1.6!important}.wl{margin-top:10px}}@media (max-width:760px){html body #p2{margin-top:18px}html body#top .bd:has(.wl){line-height:1.75!important}.wl{margin-top:16px}}
 .dn-l{height:calc(300px + var(--dx,0px))}
 @media (min-width:761px) and (orientation:portrait){.dn-l{height:230px}}
@@ -443,11 +443,11 @@ html body .pz-line b{left:-6px;width:13px;height:13px;margin-top:-6px;border-rad
  <div class="usv">
   <div class="trk" id="trk">
    <svg viewBox="0 0 2560 1640" class="lsv" aria-hidden="true">
-    <path id="xl" d="M 400 330 L 520 330 L 642 452 L 760 452 L 1260 452 L 1296 488 L 1296 1414 L 1336 1454 L 2440 1454 L 2480 1494 L 2480 1760" fill="none" stroke="#ededed" stroke-width="0.7" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-    <g class="st" data-i="0"><line x1="1400" y1="1447" x2="1400" y2="1461" stroke="#ededed" stroke-width="0.7"/><rect x="1396" y="1450" width="8" height="8" fill="#ededed"/></g>
-    <g class="st" data-i="1"><line x1="1700" y1="1447" x2="1700" y2="1461" stroke="#ededed" stroke-width="0.7"/><rect x="1696" y="1450" width="8" height="8" fill="#ededed"/></g>
-    <g class="st" data-i="2"><line x1="2000" y1="1447" x2="2000" y2="1461" stroke="#ededed" stroke-width="0.7"/><rect x="1996" y="1450" width="8" height="8" fill="#ededed"/></g>
-    <g class="st" data-i="3"><line x1="2300" y1="1447" x2="2300" y2="1461" stroke="#ededed" stroke-width="0.7"/><rect x="2296" y="1450" width="8" height="8" fill="#f0699f"/></g>
+    <path id="xl" d="M 400 330 L 520 330 L 642 452 L 760 452 L 1260 452 L 1296 488 L 1296 1414 L 1336 1454 L 2440 1454 L 2480 1494 L 2480 1760" fill="none" stroke="#ededed" style="stroke-width:var(--lw,.7)" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <g class="st" data-i="0"><line x1="1400" y1="1447" x2="1400" y2="1461" stroke="#ededed" style="stroke-width:var(--lw,.7)"/><rect x="1396" y="1450" width="8" height="8" fill="#ededed"/></g>
+    <g class="st" data-i="1"><line x1="1700" y1="1447" x2="1700" y2="1461" stroke="#ededed" style="stroke-width:var(--lw,.7)"/><rect x="1696" y="1450" width="8" height="8" fill="#ededed"/></g>
+    <g class="st" data-i="2"><line x1="2000" y1="1447" x2="2000" y2="1461" stroke="#ededed" style="stroke-width:var(--lw,.7)"/><rect x="1996" y="1450" width="8" height="8" fill="#ededed"/></g>
+    <g class="st" data-i="3"><line x1="2300" y1="1447" x2="2300" y2="1461" stroke="#ededed" style="stroke-width:var(--lw,.7)"/><rect x="2296" y="1450" width="8" height="8" fill="#f0699f"/></g>
    </svg>
 
    <div class="h0" id="h0">
@@ -479,7 +479,7 @@ html body .pz-line b{left:-6px;width:13px;height:13px;margin-top:-6px;border-rad
 </div>
 
 <div class="lo">
- <svg class="dn-l" id="dn" viewBox="0 0 1280 240" preserveAspectRatio="none" style="display:block;width:100vw" aria-hidden="true"><path d="M 1200 0 L 1200 140 L 1170 170 L 32 170" fill="none" stroke="#ededed" stroke-width="0.8" vector-effect="non-scaling-stroke"/><line x1="32" y1="164" x2="32" y2="176" stroke="#ededed" stroke-width="0.8" vector-effect="non-scaling-stroke"/></svg>
+ <svg class="dn-l" id="dn" viewBox="0 0 1280 240" preserveAspectRatio="none" style="display:block;width:100vw" aria-hidden="true"><path d="M 1200 0 L 1200 140 L 1170 170 L 32 170" fill="none" stroke="#ededed" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="32" y1="164" x2="32" y2="176" stroke="#ededed" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
 
 
 
@@ -495,7 +495,7 @@ html body .pz-line b{left:-6px;width:13px;height:13px;margin-top:-6px;border-rad
   <div class="tg tlb"><div class="on">01 · 리서치<span>인터뷰로 멈춘 곳을 듣습니다</span></div><div>02 · 스케치<span>멈춘 곳을 지나갈 길을 그립니다</span></div><div>03 · 시안<span>여러 개 펼쳐 놓고 고릅니다</span></div><div>04 · 프로토타입<span>끝까지 가는지 흐름으로 확인합니다</span></div></div>
  </div>
 
- <svg class="bl" id="bl" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="rgba(237,237,237,.5)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+ <svg class="bl" id="bl" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#ededed" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
 
  <section class="pz" id="pz">
   <div class="pz-v">
@@ -584,12 +584,13 @@ const ST=$$(".st"),DN=()=>(50-.0307*innerWidth)*1280/innerWidth,XHf=()=>Math.min
 function route(){
   const {m,fx,fy,dot}=G,x=(fx+dot[0]+G.u*.3)/m,y=(fy+dot[1]-Dpx())/m,X=c((x+34-694)/40)*40+694;
   /* 세로선은 바깥선(56, 휴대폰 18)을 지나고, 선이 감싸는 것은 그 안쪽 선(gi)에서 시작하고 끝난다. 네 단계는 넷째 글의 끝이 오른쪽 안쪽 선에 닿게 고르게 벌린다 */
-  const W=document.documentElement.clientWidth,g=PH.matches?18:56,gi=parseFloat(getComputedStyle($("#hwx")).width),n=24/m,Lx=1280+g/m,Rx=1280+(W-g)/m,f=v=>v.toFixed(1),Y=1454+DN();
+  const W=document.documentElement.clientWidth,g=PH.matches?18:56,gi=parseFloat(getComputedStyle($("#hwx")).width),n=24/m,Lx=1280+(g+.5)/m,Rx=1280+(W-g-.5)/m,f=v=>v.toFixed(3),px=v=>(Math.round(v*m)+.5)/m,Y=px(1454+DN()),H4=px(452),Xp=px(X);
+  trk.style.setProperty("--lw",(1/m).toFixed(4));
   const rg=document.createRange();rg.selectNodeContents($$(".stp span")[3]);const w4=rg.getBoundingClientRect().width,st=(W-2*gi-w4)/3;
   trk.style.setProperty("--st",st.toFixed(1)+"px");
-  path.setAttribute("d",`M ${f(x)} ${f(y)} L ${f(X-16)} ${f(y)} L ${X} ${f(y+16)} L ${X} ${452-(760-X)} L 760 452 L ${f(Lx-36)} 452 L ${f(Lx)} 488 L ${f(Lx)} ${f(Y-n)} L ${f(Lx+n)} ${f(Y)} L ${f(Rx-n)} ${f(Y)} L ${f(Rx)} ${f(Y+n)} L ${f(Rx)} ${f(Y+306)}`);
-  ST.forEach((e,i)=>e.setAttribute("transform",`translate(${f(1280+(gi+i*st)/m+4-(1400+300*i))} ${f(DN())})`));
-  {const d=$("#dn"),vw=innerWidth;d.style.setProperty("--dx",PH.matches?"0px":(Math.max(0,XHf()-innerHeight/m-Yhw())*m).toFixed(1)+"px");const H=Math.round(d.getBoundingClientRect().height),R=W-g;d.setAttribute("viewBox",`0 0 ${vw} ${H}`);d.children[0].setAttribute("d",`M ${R} 0 L ${R} ${H-94} L ${R-24} ${H-70} L ${g} ${H-70}`);const t=d.children[1];t.setAttribute("x1",g);t.setAttribute("x2",g);t.setAttribute("y1",H-76);t.setAttribute("y2",H-64);}
+  path.setAttribute("d",`M ${f(x)} ${f(y)} L ${f(Xp-16)} ${f(y)} L ${f(Xp)} ${f(y+16)} L ${f(Xp)} ${f(H4-(760-Xp))} L 760 ${f(H4)} L ${f(Lx-36)} ${f(H4)} L ${f(Lx)} ${f(H4+36)} L ${f(Lx)} ${f(Y-n)} L ${f(Lx+n)} ${f(Y)} L ${f(Rx-n)} ${f(Y)} L ${f(Rx)} ${f(Y+n)} L ${f(Rx)} ${f(Y+306)}`);
+  ST.forEach((e,i)=>e.setAttribute("transform",`translate(${f(1280+(gi+i*st)/m+4-(1400+300*i))} ${f(Y-1454)})`));
+  {const d=$("#dn"),vw=innerWidth;d.style.setProperty("--dx",PH.matches?"0px":(Math.max(0,XHf()-innerHeight/m-Yhw())*m).toFixed(1)+"px");const H=Math.round(d.getBoundingClientRect().height),R=W-g-.5,Hb=H-69.5;d.setAttribute("viewBox",`0 0 ${vw} ${H}`);d.children[0].setAttribute("d",`M ${R} 0 L ${R} ${Hb-24} L ${R-24} ${Hb} L ${g} ${Hb}`);const t=d.children[1];t.setAttribute("x1",g+.5);t.setAttribute("x2",g+.5);t.setAttribute("y1",Hb-6);t.setAttribute("y2",Hb+6);}
   /* 꺾인 선: 둘째 칸에서 시작해 넷째 칸에서 꺾여 오른쪽 끝으로 나간다 */
   {const b=$("#bl"),H=b.clientHeight-1,s=(W-2*g+24)/4,a=PH.matches?g+(W-2*g)*.25:g+s,e=PH.matches?g+(W-2*g)*.75:g+3*s;b.setAttribute("viewBox",`0 0 ${innerWidth} ${H+1}`);b.children[0].setAttribute("d",`M ${f(a)} ${H+.5} L ${f(e-H*1.42)} ${H+.5} L ${f(e)} .5 L ${innerWidth} .5`);}
   LEN=path.getTotalLength();let a=0,b=LEN*.5;for(let i=0;i<22;i++){const t=(a+b)/2;path.getPointAtLength(t).x<759.5?a=t:b=t;}XS=a/LEN;
@@ -631,7 +632,7 @@ pill.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();if(PH.m
   const vw=innerWidth,vh=innerHeight,vpU=vh*XW/2/vw;
   XH=XHf();
   const camX=1280*sm(c((sp-.015)/.53)),camY=Math.max(0,Math.min(XH-vpU,Yhw()))*sm(c((sp-.56)/.42));
-  trk.style.transform=`translate(${-(camX/1280)*100}vw,${panY-Epx()*sm(c(sp/.5))-(camY*vw*2)/XW}px)`;
+  trk.style.transform=`translate(${-(camX/1280)*100}vw,${Math.round((panY-Epx()*sm(c(sp/.5))-(camY*vw*2)/XW)*devicePixelRatio)/devicePixelRatio}px)`;
   if(!s2&&camX>240){s2=true;S2.forEach((e,i)=>T(()=>e.classList.add("on"),i*90));}
   const n=sp>.94?5:camY>420+DN()?Math.min(5,Math.floor((camY-420-DN())/80)+1):0;
   if(n>s3){s3=n;S3[0].classList.toggle("on",s3>=1);for(let i=0;i<4;i++){const on=s3>=2+i;ST[i].classList.toggle("on",on);S3[i+1].classList.toggle("on",on);if(on)fig(i);}}
