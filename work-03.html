@@ -681,12 +681,13 @@ html body .hdr.hs .hnow b,html body .hdr.hs.lt .hnow b{color:#F2F2F2!important}
   body:not(.ix-menu):not(.ix-scrolled) #ix-hd.ix-photo { border-bottom-color: rgba(255,255,255,.24) !important; }
   body:not(.ix-menu) #ix-hd.ix-red .logo b { color: #FFC9CE; text-shadow: none; }
 </style>
-<link rel="stylesheet" href="nav.css?v=21">
+<link rel="stylesheet" href="nav.css?v=22">
 <link rel="stylesheet" href="hd.css?v=0f2375bc">
 <link rel="stylesheet" href="cursor.css?v=1">
 <style id="toc-room">@media (max-width:1379px){.toc{display:none!important}}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200&amp;display=swap">
 <link rel="stylesheet" href="next12.css?v=e6abea38">
-<link rel="stylesheet" href="m3.css?v=9cd6304f">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="m3.css?v=2fcda174">
 </head>
 <body>
 <header id="ix-hd" class="ix-photo"><div class="brand"><a class="logo" href="index.html" aria-label="iseo Kim, home"><b>i</b>seo Kim</a><span class="ix-role">Project 03<i>/</i>Lotte Web</span></div><div class="ix-hr"><span class="ix-place">Seoul / KR</span><button type="button" id="ix-mb" aria-expanded="false" aria-controls="ix-menu"><span class="ix-mt">Menu</span><span class="ix-mc" aria-hidden="true"></span></button></div></header>
@@ -917,8 +918,8 @@ html body .hdr.hs .hnow,html body .hdr.hs.lt .hnow{color:#9D9DA4!important}html 
   menu.innerHTML = '<div class="ix-mgrid"><ul class="ix-mlist">' +
     [['index.html#works', '01', 'Work'], ['about.html', '02', 'About'], ['index.html#contact', '03', 'Contact']].map(function (m) { return '<li><a href="' + m[0] + '"><span>' + m[1] + '</span>' + m[2] + '</a></li>'; }).join('') +
     '</ul><div class="ix-mside"><div><p class="ix-mlab">Projects</p>' +
-    P.map(function (p) { return '<a href="' + p.file + '">' + p.name + '<small>' + p.kind + ' ↗</small></a>'; }).join('') +
-    '</div><div><p class="ix-mlab">Say hello</p><a href="mailto:iseonve@gmail.com">iseonve@gmail.com<small>↗</small></a><a href="about.html">More about me<small>↗</small></a></div></div></div>';
+    P.map(function (p) { return '<a href="' + p.file + '">' + p.name + '<small>' + p.kind + ' ↗︎</small></a>'; }).join('') +
+    '</div><div><p class="ix-mlab">Say hello</p><a href="mailto:iseonve@gmail.com">iseonve@gmail.com<small>↗︎</small></a><a href="about.html">More about me<small>↗︎</small></a></div></div></div>';
   document.body.appendChild(menu);
   function setMenu(on) { document.body.classList.toggle('ix-menu', on); mb.setAttribute('aria-expanded', on ? 'true' : 'false'); mb.querySelector('.ix-mt').textContent = on ? 'Close' : 'Menu'; }
   mb.addEventListener('click', function () { setMenu(!document.body.classList.contains('ix-menu')); });
