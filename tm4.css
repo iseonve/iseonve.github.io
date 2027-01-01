@@ -1,4 +1,5 @@
 /* 폰 전용 (가로 760 이하). 만든 곳: 모바일 가이드. PC에는 영향 없음 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 @media (max-width:760px){
 :root:not(#a):not(#b) body #ix-hd.ix-photo,:root:not(#a):not(#b) body #ix-hd{border-bottom-color:transparent!important}

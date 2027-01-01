@@ -1,5 +1,7 @@
 /* 폰 전용 (가로 760 이하). 만든 곳: 모바일 가이드. PC에는 영향 없음 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body .mvp,body .mmx,body .mfl,body .mwf,body .mia{display:none!important}
+body .zh{display:none!important}
 body .mlg{display:none!important}
 @media (max-width:760px){
 :root:not(#a):not(#b) body #ix-hd.ix-photo,:root:not(#a):not(#b) body #ix-hd{border-bottom-color:transparent!important}
@@ -120,6 +122,14 @@ body .mlg{display:none!important}
 :root:not(#a):not(#b) body .ch ul.fcs img{display:block!important;width:200px!important;height:auto!important;margin:24px auto 0!important}
 :root:not(#a):not(#b) body .nxp{margin-top:0!important}
 :root:not(#a):not(#b) body .ch .cs-ov,:root:not(#a):not(#b) body .ch .cs,:root:not(#a):not(#b) body .cs-ov,:root:not(#a):not(#b) body .ch .dwrap,:root:not(#a):not(#b) body .ch .cs-proc{text-align:left!important}
+:root:not(#a):not(#b) body main,:root:not(#a):not(#b) body main.folder,:root:not(#a):not(#b) body .ch,:root:not(#a):not(#b) body .ch .cs,:root:not(#a):not(#b) body .ch .cs-ov,:root:not(#a):not(#b) body .ch .dwrap,:root:not(#a):not(#b) body .ch .cs-proc,:root:not(#a):not(#b) body .cs-proc .pin.pin.pin,:root:not(#a):not(#b) body section.sgy,:root:not(#a):not(#b) body .ch .prw,:root:not(#a):not(#b) body .ch .bnd{background:#030304!important}
+:root:not(#a):not(#b) body .ch .bnd::before,:root:not(#a):not(#b) body .ch .bnd::after,:root:not(#a):not(#b) body .ch .prw::before,:root:not(#a):not(#b) body .ch .prw::after{content:none!important}
+:root:not(#a):not(#b) body .toc{display:none!important}
+:root:not(#a):not(#b) body .zb{display:block!important;position:fixed!important;inset:0!important;z-index:99999!important;background:#030304!important;overflow:auto!important;-webkit-overflow-scrolling:touch!important}
+:root:not(#a):not(#b) body .zb img{display:block!important;width:var(--zw,1100px)!important;max-width:none!important;height:auto!important;margin:72px 20px 40px!important;border-radius:12px!important;background:#fff!important}
+:root:not(#a):not(#b) body .zb button{position:fixed!important;right:16px!important;top:14px!important;height:44px!important;padding:0 18px!important;border:0!important;border-radius:22px!important;background:#2B2B30!important;color:#F2F2F2!important;font:600 15px/44px inherit!important;font-family:inherit!important;z-index:2!important}
+:root:not(#a):not(#b) body .zb p{position:fixed!important;left:20px!important;top:14px!important;margin:0!important;font-size:15px!important;line-height:1.6!important;font-weight:400!important;letter-spacing:-.01em!important;color:#9D9DA4!important;line-height:44px!important;z-index:2!important}
+:root:not(#a):not(#b) body .zh{display:block!important;font-size:13px!important;line-height:1.55!important;font-weight:500!important;letter-spacing:0!important;color:#9D9DA4!important;color:var(--ac-2)!important;margin:10px 0 0!important}
 :root:not(#a):not(#b) body .fh{--w:max(500px,133.4vw)!important;--ar:1.2!important;--sx:.49!important;--sy:.56!important}
 :root:not(#a):not(#b) body .ch .stage .swch{display:none!important}
 :root:not(#a):not(#b) body .sfc{display:block!important;margin:0!important;padding:0!important}
@@ -661,4 +671,16 @@ body .mlg{display:none!important}
 :root:not(#a):not(#b) body .sxc .mlg span{display:flex!important;align-items:center!important;gap:6px!important}
 :root:not(#a):not(#b) body .sxc .mlg i{width:18px!important;border-top:2px solid var(--ac)!important}
 :root:not(#a):not(#b) body .sxc .mlg i.d{border-top:2px dashed #77777E!important}
+:root:not(#a):not(#b) body .ch .mrow .vbar i[style*="15%"]{width:15%!important}
+:root:not(#a):not(#b) body .ch .mrow .vbar i[style*="30%"]{width:30%!important}
+:root:not(#a):not(#b) body .ch .mrow .vbar i[style*="40%"]{width:40%!important}
+:root:not(#a):not(#b) body .ch .dcg .dch .ext circle{r:24px!important}
+:root:not(#a):not(#b) body #test .ba.ba .bap,:root:not(#a):not(#b) body #test .ba.ba .bap figure,:root:not(#a):not(#b) body #test .ba.ba .bap figure:first-child,:root:not(#a):not(#b) body #test .ba.ba .bap .tg0,:root:not(#a):not(#b) body #test .ba.ba .bap .tg1{all:revert!important}
+:root:not(#a):not(#b) body #test .ba.ba .bap figure::before,:root:not(#a):not(#b) body #test .ba.ba .bap figure::after,:root:not(#a):not(#b) body #test .ba.ba .bap::before,:root:not(#a):not(#b) body #test .ba.ba .bap::after{content:none!important}
+:root:not(#a):not(#b) body #test .ba.ba .bap{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important;margin:16px 0 0!important}
+:root:not(#a):not(#b) body #test .ba.ba .bap figure,:root:not(#a):not(#b) body #test .ba.ba .bap figure:first-child{margin:0!important;min-width:0!important;display:block!important;text-align:left!important}
+:root:not(#a):not(#b) body #test .ba.ba .bap .tg0,:root:not(#a):not(#b) body #test .ba.ba .bap .tg1{display:block!important;font-size:13px!important;line-height:1.55!important;font-weight:500!important;letter-spacing:0!important;color:#9D9DA4!important;margin:0 0 8px!important}
+:root:not(#a):not(#b) body #test .ba.ba .bap .tg1{color:var(--ac-2)!important}
+:root:not(#a):not(#b) body #test .ba.ba .bap .scw{width:100%!important;max-width:none!important;margin:0!important;position:relative!important}
+:root:not(#a):not(#b) body .ch .sbtabs button{height:44px!important;border-radius:22px!important}
 }

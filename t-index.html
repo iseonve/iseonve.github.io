@@ -938,7 +938,8 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
 <link rel="stylesheet" href="nav.css?v=21">
 <link rel="stylesheet" href="hd.css?v=0f2375bc">
 <link rel="stylesheet" href="cursor.css?v=1">
-<link rel="stylesheet" href="tm5.css?v=10f5f266">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="tm5.css?v=3e91883d">
 <meta name="robots" content="noindex">
 </head>
 <body>
@@ -996,10 +997,10 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
     var foot = document.querySelector('footer.foot');
     if (foot && !document.getElementById('ix-foot')) {
       var ft = document.createElement('div'); ft.id = 'ix-foot';
-      var arr = '<span class="ix-ar">↗</span>';
+      var arr = '<span class="ix-ar">↗︎</span>';
       ft.innerHTML = '<div class="ix-fh"><span><b>//03</b>&nbsp;&nbsp;Contact</span><span class="ix-fc">Open to UI/UX roles and collaborations.</span><span>Seoul / KR</span></div>' +
         '<div class="ix-mail"><div><p class="ix-say">Start a conversation</p><a class="ix-big" href="mailto:iseonve@gmail.com">iseonve@gmail.com</a></div>' +
-        '<a class="ix-circ" href="mailto:iseonve@gmail.com" aria-label="Send an email">↗</a></div>' +
+        '<a class="ix-circ" href="mailto:iseonve@gmail.com" aria-label="Send an email">↗︎</a></div>' +
         '<div class="ix-links">' +
         '<a href="https://iseonve.github.io/about.html"><span class="ix-ic">i</span><span><strong>About me</strong><small>Profile / Story</small></span>' + arr + '</a>' +
         '<a href="#" class="ix-totop"><span class="ix-ic">↑</span><span><strong>Back to top</strong><small>Intro / Works</small></span>' + arr + '</a></div>';
@@ -1040,7 +1041,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
       var steps = '<ol class="ix-steps">' + STEPS.map(function (r, i) { return '<li><span class="ix-sn">0' + (i + 1) + '</span><strong>' + r[0] + '</strong><span>' + r[1] + '</span></li>'; }).join('') + '</ol>';
       var who = '<div class="ix-tx"><p class="ix-lab"><b>?</b> Who</p><p>' + WHO + '</p></div>';
       var how = '<div class="ix-tx"><p class="ix-lab"><b>!</b> How</p><p>' + HOW + '</p></div>';
-      var more = '<a class="ix-more" href="https://iseonve.github.io/about.html">More about me <span>↗</span></a>';
+      var more = '<a class="ix-more" href="https://iseonve.github.io/about.html">More about me <span>↗︎</span></a>';
       var top = '<div class="ix-top ix-mono"><span><b>//02</b>&nbsp; About me</span><span>Who / How / Spec</span></div>';
       var html;
       var photo = '<img class="ix-ph" src="img/about/laptop.webp?v=772405d4" alt="노트북 앞에 앉은 김이서" loading="lazy">';
@@ -1245,8 +1246,8 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
       menu.innerHTML = '<div class="ix-mgrid"><ul class="ix-mlist">' +
         [['ix-works', '01', 'Work'], ['about', '02', 'About'], ['foot', '03', 'Contact']].map(function (m) { return '<li><a ' + (m[0] === 'about' ? 'href="about.html"' : 'href="#" data-t="' + m[0] + '"') + '><span>' + m[1] + '</span>' + m[2] + '</a></li>'; }).join('') +
         '</ul><div class="ix-mside"><div><p class="ix-mlab">Projects</p>' +
-        [['work-01.html', 'AI Privacy', 'Concept'], ['work-02.html', 'SENSE', 'UX research'], ['work-03.html', 'Lotte Web', 'Web'], ['work-04.html', 'Land-it', 'Web']].map(function (m) { return '<a href="' + m[0] + '">' + m[1] + '<small>' + m[2] + ' ↗</small></a>'; }).join('') +
-        '</div><div><p class="ix-mlab">Say hello</p><a href="mailto:iseonve@gmail.com">iseonve@gmail.com<small>↗</small></a><a href="https://iseonve.github.io/about.html">More about me<small>↗</small></a></div></div></div>';
+        [['work-01.html', 'AI Privacy', 'Concept'], ['work-02.html', 'SENSE', 'UX research'], ['work-03.html', 'Lotte Web', 'Web'], ['work-04.html', 'Land-it', 'Web']].map(function (m) { return '<a href="' + m[0] + '">' + m[1] + '<small>' + m[2] + ' ↗︎</small></a>'; }).join('') +
+        '</div><div><p class="ix-mlab">Say hello</p><a href="mailto:iseonve@gmail.com">iseonve@gmail.com<small>↗︎</small></a><a href="https://iseonve.github.io/about.html">More about me<small>↗︎</small></a></div></div></div>';
       document.body.appendChild(menu);
       var mb = hr.querySelector('#ix-mb');
       function setMenu(on) { document.body.classList.toggle('ix-menu', on); mb.setAttribute('aria-expanded', on ? 'true' : 'false'); mb.querySelector('.ix-mt').textContent = on ? 'Close' : 'Menu'; }
@@ -1270,7 +1271,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   (function cursor() {
     if (!document.body) { requestAnimationFrame(cursor); return; }
     var c = document.createElement('div'); c.id = 'ix-cursor'; c.setAttribute('aria-hidden', 'true');
-    c.innerHTML = '<span class="ix-cr"><b>VIEW ↗</b></span><span class="ix-cd"></span>';
+    c.innerHTML = '<span class="ix-cr"><b>VIEW ↗︎</b></span><span class="ix-cd"></span>';
     document.body.appendChild(c);
     var dot = c.querySelector('.ix-cd'), ring = c.querySelector('.ix-cr');
     var mx = -100, my = -100, rx = -100, ry = -100;
