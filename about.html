@@ -374,13 +374,19 @@ html:root body#top .ft .hlogo{font-size:24px!important;font-weight:400;letter-sp
 /* How I work 그림은 작게 */
 .fg{--u:10px;--u:round(.95vw,1px);bottom:calc(100% + 6.8vw)}.fg i{width:calc(var(--u) - 1px);height:calc(var(--u) - 1px)}
 /* 인터뷰 사진: 내려오는 선의 왼쪽 */
-@media (min-width:761px){html body #s1b{left:13.28%!important;top:20.12%!important;width:auto!important;aspect-ratio:.7275;height:clamp(200px,calc(100vh - 25.8vw - 40px),24vw)!important}}
+@media (min-width:761px){html body #s1b{--h:clamp(260px,calc(100vh - 190px),42vw);left:calc(var(--lx,54vw) - 74px - var(--h)*.74)!important;top:max(105px,calc(50vh - var(--h)/2 + 10px))!important;width:calc(var(--h)*.74)!important;height:var(--h)!important}html body #s1b img{object-position:50% 0}}
+@media (min-width:761px) and (orientation:portrait){html body #s1b{top:90px!important}}
 /* 영어 제목의 핵심 단어: 첫 제목의 GET STUCK.과 같은 핑크 */
 html:root body#top h2 .pk{color:#f0699f!important;-webkit-text-fill-color:#f0699f!important;font-weight:200!important;letter-spacing:inherit;text-shadow:0 0 28px rgba(240,105,159,.5)}
 @media (min-width:761px) and (max-width:1100px){.stp .fg{bottom:calc(100% + 6vw)}#hw{margin-top:-2vw}}
 /* 휴대폰 When I pause: 제목이 사진에 가리지 않게 */
 @media (max-width:760px){html:root body#top .pz-v{--ph:min(calc(150vw - 90px),calc(100vh - 210px));--pt:max(132px,calc(50vh - var(--ph) / 2))}html:root body#top .pz-t{left:40px;top:calc(var(--pt) - 56px)}html:root body#top .pz-frame{top:var(--pt);transform:none;aspect-ratio:auto;height:var(--ph)}html:root body#top .pz-cap{bottom:auto;top:calc(var(--pt) + var(--ph) + 14px)}}
 @media (min-width:1101px){#hw{margin-top:.6vw}}
+/* 구역 사이 간격 */
+.dn-l{height:240px}html:root body#top .brg{margin-top:150px;margin-bottom:28px;min-height:164px}.brg-l{height:clamp(70px,7vw,104px)}
+@media (min-width:761px) and (orientation:portrait){.dn-l{height:170px}}
+@media (max-width:760px){.dn-l{height:210px}html:root body#top .brg{margin-top:110px;margin-bottom:0;min-height:120px}.brg-l{height:64px}
+.us{height:auto!important}html body #s1b{aspect-ratio:4/5}html body #s1b img{object-position:50% 0!important}}
 /* When I pause: 선을 따라 내려오는 네모 (첫 화면 핑크 네모와 같게) */
 html body .pz-line b{left:-6px;width:13px;height:13px;margin-top:-6px;border-radius:0;background:#f0699f;box-shadow:0 0 8px rgba(240,105,159,.5)}
 @media (min-width:1800px){html:root body#top .stp span{font-size:18px}}
@@ -429,7 +435,7 @@ html body .pz-line b{left:-6px;width:13px;height:13px;margin-top:-6px;border-rad
    </div>
    <div class="s1t"><p class="bd fd" id="p1">화면을 그리기 전에 먼저 이야기를 듣고,<br>사용자가 어디서 멈추는지 찾습니다.</p></div><p class="bd fd" id="p2" style="left:29.69%;bottom:74.82%;width:18%">그렇게 찾은 멈춘 순간을,<br>끝까지 지나갈 수 있는 화면으로 잇습니다.</p>
    <div class="ph fd s1p" id="s1a" style="left:29.69%;top:10.6%;width:10.6%;height:9.65%"><img src="img/about/s1a.webp" alt="사용성 테스트를 기록하는 김이서"></div>
-   <div class="ph fd s1p" id="s1b" style="left:13.28%;top:24.39%;width:7.54%;height:17.68%"><img src="img/about/s1b.webp" alt="인터뷰하는 김이서"></div>
+   <div class="ph fd s1p" id="s1b" style="left:13.28%;top:24.39%;width:7.54%;height:17.68%"><img src="img/about/s1b-2.webp" alt="인터뷰하는 김이서"></div>
 
    <h2 class="hd fd s2" style="left:52.031%;top:12.195%">Who <span class="pk">I am</span></h2>
    <p class="bd fd s2" style="left:52.031%;top:17.683%;width:25%;line-height:1.75">화면을 그리기 전에 먼저 사람들의 이야기를 듣습니다.<br>들은 이야기를 잘게 나누어, 사용자가 멈추는 곳을 찾습니다.<br>갈 수 있는 길을 여러 개 그려&nbsp;보고, 끊긴 곳을 다시 잇습니다.</p>
@@ -448,7 +454,7 @@ html body .pz-line b{left:-6px;width:13px;height:13px;margin-top:-6px;border-rad
 </div>
 
 <div class="lo">
- <svg height="170" viewBox="0 0 1280 170" preserveAspectRatio="none" style="display:block;width:100vw" aria-hidden="true"><path d="M 1200 0 L 1200 70 L 1170 100 L 32 100" fill="none" stroke="#ededed" stroke-width="0.8" vector-effect="non-scaling-stroke"/><line x1="32" y1="94" x2="32" y2="106" stroke="#ededed" stroke-width="0.8" vector-effect="non-scaling-stroke"/></svg>
+ <svg class="dn-l" viewBox="0 0 1280 240" preserveAspectRatio="none" style="display:block;width:100vw" aria-hidden="true"><path d="M 1200 0 L 1200 140 L 1170 170 L 32 170" fill="none" stroke="#ededed" stroke-width="0.8" vector-effect="non-scaling-stroke"/><line x1="32" y1="164" x2="32" y2="176" stroke="#ededed" stroke-width="0.8" vector-effect="non-scaling-stroke"/></svg>
 
 
 
@@ -464,7 +470,7 @@ html body .pz-line b{left:-6px;width:13px;height:13px;margin-top:-6px;border-rad
   <div class="tg tlb"><div class="on">01 · 리서치<span>인터뷰로 멈춘 곳을 듣습니다</span></div><div>02 · 스케치<span>멈춘 곳을 지나갈 길을 그립니다</span></div><div>03 · 시안<span>여러 개 펼쳐 놓고 고릅니다</span></div><div>04 · 프로토타입<span>끝까지 가는지 흐름으로 확인합니다</span></div></div>
  </div>
 
- <div class="sc io brg" style="margin-top:220px">
+ <div class="sc io brg">
   <h2 class="fi brg-h">At work, I find the <span class="pk">pause.</span><br>Off work, I take one.</h2>
   <svg class="brg-l" viewBox="0 0 1278 191" preserveAspectRatio="none" aria-hidden="true"><path d="M0.9 190.2 L760 190.2 L949 1.2 L1278 1.2" fill="none" stroke="rgba(237,237,237,.5)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
  </div>
@@ -553,6 +559,7 @@ const Dpx=()=>innerHeight-30,Epx=()=>{const e=(innerHeight-innerWidth*.62)/2;ret
 /* 긴 선: 마침표 옆에서 시작해 사진 옆으로 내려가 원래 길로 이어진다 */
 function route(){
   const {m,fx,fy,dot}=G,x=(fx+dot[0]+G.u*.3)/m,y=(fy+dot[1]-Dpx())/m,X=c((x+34-694)/40)*40+694;
+  trk.style.setProperty("--lx",X*m+"px");
   path.setAttribute("d",`M ${x.toFixed(1)} ${y.toFixed(1)} L ${(X-16).toFixed(1)} ${y.toFixed(1)} L ${X} ${(y+16).toFixed(1)} L ${X} ${452-(760-X)} L 760 452 L 1260 452 L 1296 488 L 1296 1414 L 1336 1454 L 2440 1454 L 2480 1494 L 2480 1760`);
   LEN=path.getTotalLength();let a=0,b=LEN*.5;for(let i=0;i<22;i++){const t=(a+b)/2;path.getPointAtLength(t).x<759.5?a=t:b=t;}XS=a/LEN;
 }
