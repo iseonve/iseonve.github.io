@@ -10,7 +10,12 @@ function grab(f){const w=f.contentWindow,D=w.document,out={};const vis=new Map()
   out[id]=a});return out}
 const cnt=(h,n)=>{let c=0,i=0;while((i=h.indexOf(n,i))>-1){c++;i+=n.length}return c};
 const path=e=>{const r=[];while(e&&!e.matches("section.ch,nav.nxp")&&r.length<5){r.push(e.tagName.toLowerCase()+(e.classList.length?"."+[...e.classList].slice(0,2).join("."):""));e=e.parentElement}return r.reverse().join(" ")};
-addEventListener("load",async()=>{const [p,m]=await Promise.all([mk(P,1440,900),mk(M,W,812)]);const a=grab(p),b=grab(m),L=[];let miss=0,few=0;
+const H=async()=>{const [p,m]=await Promise.all([mk(M,1440,900),mk(M,W,812)]);const L=[];
+ const g=f=>{const w=f.contentWindow,D=w.document,o=[];const V=e=>{while(e&&e!==D.body){const c=w.getComputedStyle(e);if(c.display==="none"||c.visibility==="hidden"||(!e.closest("svg")&&parseFloat(c.fontSize)<2))return false;e=e.parentElement}return true};
+ D.querySelectorAll("section.ch").forEach(s=>{const t=D.createTreeWalker(s,4);let n;while(n=t.nextNode()){const x=N(n.data);if(x&&!/^(SCRIPT|STYLE|TITLE|DESC)$/i.test(n.parentElement.tagName)&&!n.parentElement.closest(".stb,.mvp"))o.push([x,V(n.parentElement),path(n.parentElement),s.id])}});return o};
+ const a=g(p),b=g(m);L.push(`PC ${a.length} 폰 ${b.length}`);let l="";a.forEach((x,i)=>{const y=b[i];if(!y||y[0]!==x[0]){return}if(x[1]&&!y[1]){const k=x[3]+" "+x[2].split(" ").slice(0,4).join(" ");if(k!==l){L.push("\n["+k+"] ");l=k}L[L.length-1]+=x[0]+" | "}});
+ document.querySelectorAll("iframe").forEach(f=>f.remove());document.getElementById("o").textContent=L.join("")};
+addEventListener("load",async()=>{if(q.get("g"))return H();const [p,m]=await Promise.all([mk(P,1440,900),mk(M,W,812)]);const a=grab(p),b=grab(m),L=[];let miss=0,few=0;
  for(const id in a){const J=(b[id]||[]).map(x=>x[0]).join(""),JP=a[id].map(x=>x[0]).join(""),seen=new Set;L.push(`## ${id}  PC 글 ${a[id].length}조각 ${JP.length}자 / 폰 ${(b[id]||[]).length}조각 ${J.length}자`);
   for(const [x,e] of a[id]){if(seen.has(x))continue;seen.add(x);const c=cnt(J,x),d=cnt(JP,x);if(!c){miss++;L.push(`  없음: ${x}   <${path(e)}>`)}else if(c<d&&x.length>1){few++;if(q.get("f"))L.push(`  적음 ${c}<${d}: ${x}   <${path(e)}>`)}}}
  document.querySelectorAll("iframe").forEach(f=>f.remove());document.getElementById("o").textContent=`${P} → ${M} (${W})  빠진 글 ${miss}개, 횟수가 적은 글 ${few}개\n`+L.join("\n")},{once:true});
