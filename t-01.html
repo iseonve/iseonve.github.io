@@ -1460,24 +1460,21 @@ html body .cs-hero .hcard .hin .hone .hstatus.hstatus.hstatus{position:static;tr
 @media (prefers-reduced-motion:reduce){.js .hyl .hln{clip-path:none;transition:none}}
 </style>
 <style id="hero-low">
-/* 2027-01-01: 첫 화면을 두 덩어리로. 하나는 박스와 제목과 설명(사진 위), 하나는 네 가지 정보(사진 아래 한 줄) */
+/* 2027-01-01: 사진이 첫 화면을 채우고, 글은 한 덩어리, 네 가지 정보는 사진 맨 아래 얇은 한 줄 */
 .hone{padding:7px 15px 7px 14px;margin-bottom:4px}
 html body .cs-hero .hcard .hin .hone .hstatus.hstatus.hstatus{font-size:14px;line-height:20px;gap:9px}
 .hone .hstatus i.i,.hone .hstatus i{width:7px!important;height:7px!important;box-shadow:0 0 7px 1px rgba(var(--ac-rgb),.6)!important}
 .hone .hl{margin-left:12px;padding-left:12px;font-size:13px;line-height:14px}
 @media (min-width:861px){
- html body .cs-hero.cs-hero{--H:clamp(540px,76svh,max(780px,34vw))}
+ html body .cs-hero.cs-hero{--H:clamp(600px,100svh - 60px,1016px)}
  html body .cs-hero .hcard.hcard.hcard{--H:inherit}
- html body .cs-hero .hcard .hin.hin.hin{padding:102px 0 0!important;justify-content:center}
+ html body .cs-hero .hcard .hbg.hbg.hbg.hbg{--ih:max(var(--H)*1.02,100vw/2.18);left:clamp(100vw - var(--ih)*2.399,var(--tr) + 160px - var(--ih)*1.0436,0px)}
+ html body .cs-hero .hcard .hin.hin.hin{padding:102px 0 84px!important;justify-content:center}
  html body .cs-hero .hcard .hp.hp{margin-top:16px!important}
- html body .cs-hero .facts.facts.facts{position:static;width:min(1200px,100% - 64px);margin:0 auto;padding:44px 0 0;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:28px 0;background:none}
- html body .cs-hero .facts.facts.facts dt{line-height:20px;margin:0}
- html body .cs-hero .facts.facts.facts dd{line-height:24px;margin:4px 0 0!important;white-space:nowrap}
- html body .cs-hero .facts.facts.facts div+div{padding-left:32px}
-}
-@media (min-width:861px) and (max-width:1060px){
- html body .cs-hero .facts.facts.facts{grid-template-columns:repeat(2,1fr)}
- html body .cs-hero .facts.facts.facts div:nth-child(odd){padding-left:0;border-left:0!important}
+ html body .cs-hero .facts.facts.facts{position:absolute;left:0;right:0;bottom:36px;width:min(1200px,100% - 64px);margin:0 auto;padding:0;display:flex;justify-content:flex-start;gap:0;background:none}
+ html body .cs-hero .facts.facts.facts dt{font-size:13px;line-height:20px;margin:0}
+ html body .cs-hero .facts.facts.facts dd{font-size:14px;line-height:22px;margin:2px 0 0!important;white-space:nowrap}
+ html body .cs-hero .facts.facts.facts div+div{margin-left:20px;padding-left:20px}
 }
 @media (max-width:860px){
  html body .cs-hero .hcard .hin .hone .hstatus.hstatus.hstatus{padding:7px 15px 7px 14px}
