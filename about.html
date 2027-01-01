@@ -372,21 +372,22 @@ html:root body#top .ft a{font-family:"JetBrains Mono","Pretendard",monospace;fon
 html:root body#top .ft a:not([href^=mailto]){text-transform:uppercase}
 html:root body#top .ft .hlogo{font-size:24px!important;font-weight:400;letter-spacing:0}
 /* How I work 그림은 작게 */
-.fg{--u:10px;--u:round(.68vw,1px);bottom:calc(100% + 5.2vw)}.fg i{width:calc(var(--u) - 1px);height:calc(var(--u) - 1px)}
+.fg{--u:10px;--u:round(.95vw,1px);bottom:calc(100% + 5.2vw)}.fg i{width:calc(var(--u) - 1px);height:calc(var(--u) - 1px)}
 /* 인터뷰 사진: 내려오는 선의 왼쪽 */
 @media (min-width:761px){html body #s1b{left:13.28%!important;top:20.12%!important;width:auto!important;aspect-ratio:.7275;height:clamp(200px,calc(100vh - 25.8vw - 40px),24vw)!important}}
 /* 영어 제목의 핵심 단어: 첫 제목의 GET STUCK.과 같은 핑크 */
 html:root body#top h2 .pk{color:#f0699f!important;-webkit-text-fill-color:#f0699f!important;font-weight:200!important;letter-spacing:inherit;text-shadow:0 0 28px rgba(240,105,159,.5)}
-@media (min-width:761px) and (max-width:1100px){.stp .fg{bottom:calc(100% + 4.2vw)}#hw{margin-top:-1.4vw}}
+@media (min-width:761px) and (max-width:1100px){.stp .fg{bottom:calc(100% + 4.2vw)}#hw{margin-top:-4vw}}
 /* 휴대폰 When I pause: 제목이 사진에 가리지 않게 */
 @media (max-width:760px){html:root body#top .pz-v{--ph:min(calc(150vw - 90px),calc(100vh - 210px));--pt:max(132px,calc(50vh - var(--ph) / 2))}html:root body#top .pz-t{left:40px;top:calc(var(--pt) - 56px)}html:root body#top .pz-frame{top:var(--pt);transform:none;aspect-ratio:auto;height:var(--ph)}html:root body#top .pz-cap{bottom:auto;top:calc(var(--pt) + var(--ph) + 14px)}}
+@media (min-width:1101px){#hw{margin-top:-1.6vw}}
 /* When I pause: 선을 따라 내려오는 네모 (첫 화면 핑크 네모와 같게) */
 html body .pz-line b{left:-6px;width:13px;height:13px;margin-top:-6px;border-radius:0;background:#f0699f;box-shadow:0 0 8px rgba(240,105,159,.5)}
 @media (min-width:1800px){html:root body#top .stp span{font-size:18px}}
 @media (max-width:1399px){html:root body#top .stp span{font-size:14px}}
-@media (max-width:1099px){html:root body#top :is(.bd,.s1t .bd,#p2){font-size:14px}html:root body#top :is(h2.hd.s2,h2.hd.s3,h2.pz-t){font-size:40px!important}.fg{--u:8px}}
+@media (max-width:1099px){html:root body#top :is(.bd,.s1t .bd,#p2){font-size:14px}html:root body#top :is(h2.hd.s2,h2.hd.s3,h2.pz-t){font-size:40px!important}.fg{--u:11px}}
 @media (min-width:761px){html body#top #p2{width:max-content!important}html body#top .s1t{width:max-content}}
-@media (max-width:760px){html:root body#top :is(.bd,.s1t .bd,#p2){font-size:16px}html:root body#top h2.fi.brg-h{font-size:24px!important}html:root body#top .h0 .s0,html:root body#top .stp span{font-size:16px}html:root body#top .tlb div{font-size:12px}html:root body#top .tlb span{font-size:12px}.stp .fg{--u:8px;margin-bottom:16px}}
+@media (max-width:760px){html:root body#top :is(.bd,.s1t .bd,#p2){font-size:16px}html:root body#top h2.fi.brg-h{font-size:24px!important}html:root body#top .h0 .s0,html:root body#top .stp span{font-size:16px}html:root body#top .tlb div{font-size:12px}html:root body#top .tlb span{font-size:12px}.stp .fg{--u:11px;margin-bottom:18px}}
 </style>
 <link rel="stylesheet" href="nav.css?v=21">
 <link rel="stylesheet" href="cursor.css?v=1">
@@ -492,7 +493,7 @@ html body .pz-line b{left:-6px;width:13px;height:13px;margin-top:-6px;border-rad
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const XW=2560,XH=1700;
+const XW=2560;let XH=1625;/* How I work 줄이 화면 아래쪽에 오도록 끝나는 자리 */
 const us=$("#us"),trk=$("#trk"),path=$("#xl");
 const P1=$("#p1"),P2=$("#p2");
 const T=(f,ms)=>setTimeout(f,RM?0:ms);
@@ -503,10 +504,10 @@ const PH=matchMedia("(max-width:760px)"),h0=$("#h0"),e0=$("#e0"),t1=$("#t1"),s0=
 fly.innerHTML=FLY.map((p,i)=>i===K?'<i class="k"></i>':`<i style="--c:${i<4?"#96969c":i<12?"#707076":"#4e4e54"};animation-delay:${-(i*37%70)/10}s"></i>`).join("");
 const Q=[...fly.children],OP=FLY.map((p,i)=>i===K?1:.35+p[0]/13*.6),C=$$(".c",t1);
 /* 네 단계 그림: 흩어짐, 묶음, 한 칸 빈 판, 완성. 앞 단계 모양에서 제 모양으로 한 번만 움직인다 */
-const GR=[...Array(24)].map((_,i)=>[i%4,i/4|0]),LO=[[3,2.05],[.05,4],[4.95,1],[2.1,0],[0,.95],[5.95,3.05],[4,4.05],[1.05,2],[3.95,0],[2,3.95],[6,5],[0,3],[5,3.95],[2.95,5],[1,4.95],[5.05,0],[2,1.95],[4.05,3],[0,5],[5.95,1.95],[1,.05],[3.05,3.05],[4.95,5],[3,1.05]];
+const GR=[...Array(24)].map((_,i)=>[i%4,i/4|0]),LO=GR.map((g,i)=>i===K?[1,5]:(j=>j<20?[j%5,1+(j/5|0)]:[j%5,4])(i<K?i:i-1));
 const PI=GR.map((g,i)=>i===K?[5.6,5]:i<4?[i%2,(i/2|0)-.2]:i<12?[2.6+(i-4)%3,((i-4)/3|0)-.2]:(j=>[j%4,3+(j/4|0)])(i<K?i-12:i-13)),HO=GR.map((g,i)=>i===K?[5.6,5]:g);
 const SH=[LO.map(p=>[3+(p[0]-3)*.35,2.5+(p[1]-2.5)*.35]),LO,PI,HO,GR],FG=$$(".fg");let nextAt=0;
-FG.forEach(g=>g.innerHTML=GR.map((_,i)=>i===K?'<i class="k"></i>':`<i style="--c:${i<4?"#96969c":i<12?"#707076":"#4e4e54"}"></i>`).join(""));
+FG.forEach((g,f)=>g.innerHTML=GR.map((_,i)=>i===K?'<i class="k"></i>':`<i style="--c:${i<(f?4:5)?"#96969c":i<(f?12:16)?"#707076":"#4e4e54"}"></i>`).join(""));
 const put=(g,n)=>SH[n].forEach((p,i)=>{const e=g.children[i].style;e.setProperty("--x",p[0]);e.setProperty("--y",p[1]);e.setProperty("--t",(n===4?0:(i*7%24)*.015)+"s");});
 FG.forEach((g,i)=>put(g,RM?i+1:i));
 function fig(i){const g=FG[i];if(RM||g.dataset.on)return;g.dataset.on=1;const at=Math.max(performance.now()+350,nextAt);nextAt=at+650;setTimeout(()=>put(g,i+1),at-performance.now()+(i===3?500:0));}
@@ -585,6 +586,7 @@ pill.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();if(PH.m
   {const tq=sp>.05?1:qr;qq=RM?tq:qq+(tq-qq)*.3;if(Math.abs(tq-qq)<.0008)qq=tq;first(qq);}
   {const tp=qq>.97?pr:0;sp+=(tp-sp)*.1;if(Math.abs(tp-sp)<.0005)sp=tp;}
   const vw=innerWidth,vh=innerHeight,vpU=vh*XW/2/vw;
+  XH=Math.min(1660,Math.max(1500,1390+332800/vw));
   const camX=1280*sm(c((sp-.015)/.53)),camY=Math.max(0,XH-vpU)*sm(c((sp-.56)/.42));
   trk.style.transform=`translate(${-(camX/1280)*100}vw,${panY-Epx()*sm(c(sp/.5))-(camY*vw*2)/XW}px)`;
   if(!s2&&camX>240){s2=true;S2.forEach((e,i)=>T(()=>e.classList.add("on"),i*90));}
