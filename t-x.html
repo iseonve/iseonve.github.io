@@ -4,7 +4,7 @@ const q=new URLSearchParams(location.search),P=q.get("q"),M=q.get("m")||P,A=q.ge
 const mk=(u,w,h)=>new Promise(r=>{const f=document.createElement("iframe");f.width=w;f.height=h;f.inert=true;f.setAttribute("aria-hidden","true");f.src=u+"?a="+A;f.onload=()=>setTimeout(()=>r(f),4500);document.body.append(f)});
 const N=s=>s.replace(/[\s\u2060\u200b\ufe0e\ufe0f\u00a0]/g,"");
 function grab(f){const w=f.contentWindow,D=w.document,out={};const vis=new Map();
- const V=e=>{if(!e||e===D.body)return true;if(vis.has(e))return vis.get(e);const c=w.getComputedStyle(e);let v=c.display!=="none"&&c.visibility!=="hidden"&&V(e.parentElement);if(v&&!e.closest("svg")){if(c.clip==="rect(0px, 0px, 0px, 0px)"||c.clipPath==="inset(50%)"||parseFloat(c.fontSize)<2)v=false}vis.set(e,v);return v};
+ const V=e=>{if(!e||e===D.body)return true;if(vis.has(e))return vis.get(e);const c=w.getComputedStyle(e);let v=c.display!=="none"&&c.visibility!=="hidden"&&V(e.parentElement);if(v&&!e.closest("svg")){if(c.clip==="rect(0px, 0px, 0px, 0px)"||c.clipPath==="inset(50%)"||parseFloat(c.fontSize)<2)v=false}if(v&&parseFloat(c.opacity)<.05&&w.innerWidth<700&&!e.closest(".stb"))v=false;vis.set(e,v);return v};
  D.querySelectorAll("main section.ch, section.ch, nav.nxp").forEach((s,k)=>{const a=[],id=s.id||"next";
   const t=D.createTreeWalker(s,5);let n;while(n=t.nextNode()){if(n.nodeType===3){const x=N(n.data);if(x&&!/^(SCRIPT|STYLE|TITLE|DESC|DEFS)$/i.test(n.parentElement.tagName)&&V(n.parentElement))a.push([x,n.parentElement])}else if(!n.closest("svg"))for(const p of["::before","::after"]){const c=w.getComputedStyle(n,p).content;if(c&&c[0]==='"'&&V(n)&&w.getComputedStyle(n,p).display!=="none"){const x=N(c.slice(1,-1));if(x)a.push([x,n])}}}
   out[id]=a});return out}

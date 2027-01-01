@@ -1156,4 +1156,5 @@ body .pv,body .tap{display:none!important}
 :root:not(#a):not(#b):not(#c) body .ch .pin7>ul li.nxt7 b{font-size:16px!important;white-space:nowrap!important;letter-spacing:-.03em!important}
 :root:not(#a):not(#b):not(#c) body .ch .aff .sn:nth-of-type(even){background:#1F1F23!important}
 :root:not(#a):not(#b):not(#c) body .ch .t3l li.x .cnt::after{display:inline!important;content:"· 1명 멈춤"!important;color:#E5A0A0!important;font-weight:600!important}
+:root:not(#a):not(#b):not(#c) body .ch .mbox .mp i{box-shadow:none!important}
 }

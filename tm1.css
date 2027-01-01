@@ -1283,7 +1283,7 @@ body .pv,body .tap{display:none!important}
 :root:not(#a):not(#b):not(#c) body .ch .dcards .dcard:nth-child(1) .dkm{width:128px!important;height:128px!important;border-radius:50%!important;flex:none!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#fff!important;background:radial-gradient(closest-side,#1A1A1D 81%,transparent 82%),conic-gradient(var(--ac) 82%,#33333A 0)!important}
 :root:not(#a):not(#b):not(#c) body .ch .dcards .dcard:nth-child(1) .dkm em{color:#fff!important}
 :root:not(#a):not(#b):not(#c) body .ch .dcards .dcard:nth-child(2) .dfv{flex-wrap:wrap!important;gap:12px 14px!important}
-:root:not(#a):not(#b):not(#c) body .ch .dcards .dcard:nth-child(2) .dfv::after{content:""!important;flex:0 0 100%!important;height:62px!important;background:linear-gradient(var(--ac),var(--ac)) 0 0/100% 28px no-repeat,linear-gradient(90deg,var(--ac) 88.9%,transparent 0) 0 34px/100% 28px no-repeat!important;-webkit-mask:linear-gradient(90deg,#000 82%,transparent 0) 0 0/11.11% 100%!important;mask:linear-gradient(90deg,#000 82%,transparent 0) 0 0/11.11% 100%!important}
+:root:not(#a):not(#b):not(#c) body .ch .dcards .dcard:nth-child(2) .dfv::after{content:""!important;flex:0 0 100%!important;height:62px!important;background:linear-gradient(90deg,var(--ac) 98.4%,transparent 0) 0 0/100% 28px no-repeat,linear-gradient(90deg,var(--ac) 88.9%,transparent 0) 0 34px/100% 28px no-repeat!important;-webkit-mask:linear-gradient(90deg,#000 82%,transparent 0) 0 0/11.11% 100%!important;mask:linear-gradient(90deg,#000 82%,transparent 0) 0 0/11.11% 100%!important}
 :root:not(#a):not(#b):not(#c) body .ch .dcards .ddn2{grid-template-columns:1fr 1fr!important;gap:10px!important;margin:20px 0 0!important}
 :root:not(#a):not(#b):not(#c) body .ch .dcards .ddn2 span{flex-direction:column!important;align-items:flex-start!important;background:#26262B!important;border-radius:12px!important;padding:16px!important;gap:4px!important}
 :root:not(#a):not(#b):not(#c) body .ch .dcards .ddn2 svg{width:26px!important;height:26px!important;color:var(--ac-2)!important;margin:0 0 6px!important}
@@ -1494,4 +1494,7 @@ body .pv,body .tap{display:none!important}
 :root:not(#a):not(#b):not(#c) body .ch .htbl td:nth-child(3){background:var(--ac-bg)!important;color:#fff!important}
 :root:not(#a):not(#b):not(#c) body .ch .htbl td:nth-child(2) code,:root:not(#a):not(#b):not(#c) body .ch .htbl td:nth-child(3) code{font-size:18px!important;line-height:1.45!important;font-weight:700!important;letter-spacing:-.015em!important;color:#F2F2F2!important;letter-spacing:0!important}
 :root:not(#a):not(#b):not(#c) body .ch .htbl .tag{display:inline-block!important;margin-left:8px!important;background:none!important;padding:0!important;border:0!important}
+:root:not(#a):not(#b):not(#c) body .ch .khead>div:nth-child(1n){grid-column:auto!important}
+:root:not(#a):not(#b):not(#c) body .ch .mbox .mp i{box-shadow:none!important}
+:root:not(#a):not(#b):not(#c) body .ch .hyp .hyc br{display:inline!important}
 }
