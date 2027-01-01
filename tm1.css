@@ -1013,7 +1013,7 @@ body .mlg{display:none!important}
 :root:not(#a):not(#b) body .ch .htbl .tag{grid-column:2!important;font-size:13px!important;line-height:1.55!important;font-weight:500!important;letter-spacing:0!important;color:#9D9DA4!important;color:var(--ac-2)!important}
 :root:not(#a):not(#b) body .ch .dh em,:root:not(#a):not(#b) body .ch .fhmw em,:root:not(#a):not(#b) body .ch .hq code{white-space:nowrap!important}
 :root:not(#a):not(#b) body .ch .dstats dd{font-size:15px!important;line-height:1.6!important;font-weight:400!important;letter-spacing:-.01em!important;color:#9D9DA4!important;color:#9D9DA4!important}
-:root:not(#a):not(#b) body .ch .dstats dd .cnt{font-size:40px!important;line-height:1.1!important;font-weight:700!important;letter-spacing:-.02em!important;color:var(--ac,#F2F2F2)!important;color:#F2F2F2!important}
+:root:not(#a):not(#b) body .ch .dstats dd .cnt,:root:not(#a):not(#b) body .ch .dstats dd span{font-size:40px!important;line-height:1.1!important;font-weight:700!important;letter-spacing:-.02em!important;color:var(--ac,#F2F2F2)!important;color:#F2F2F2!important}
 :root:not(#a):not(#b) body .ch .dlt .dtr.dth{display:none!important}
 :root:not(#a):not(#b) body .ch .htbl td:nth-child(n+2){display:block!important;position:relative!important;padding-left:104px!important}
 :root:not(#a):not(#b) body .ch .htbl td:nth-child(n+2)::before{position:absolute!important;left:0!important;top:4px!important}
