@@ -9,7 +9,7 @@ await new Promise(r=>{f.onload=r;f.src=p+'?fc='+Date.now()});await new Promise(r
 const d=f.contentDocument,win=f.contentWindow;await d.fonts.ready;const have=new Set([...d.fonts].map(x=>x.family.replace(/["']/g,'')));fams=[...have].join(', ');
 const ref=have.has('PretendardCS')?'PretendardCS':have.has('Pretendard Variable')?'Pretendard Variable':'Pretendard';const cx=d.createElement('canvas').getContext('2d');
 const J=[];const t=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);let n;
-while(n=t.nextNode()){const e=n.parentElement;if(!e||/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|TITLE|DESC)$/i.test(e.tagName)||!H.test(n.data))continue;if(!e.getClientRects().length)continue;const c=win.getComputedStyle(e);if(c.visibility==='hidden'&&!e.closest('.ix-m,#ix-menu'))0;J.push([e,c,n.data.trim(),''])}
+while(n=t.nextNode()){const e=n.parentElement;if(!e||/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|TITLE|DESC)$/i.test(e.tagName)||!H.test(n.data))continue;const hid=!e.getClientRects().length;if(hid&&/index|about/.test(p))continue;const c=win.getComputedStyle(e);if(c.visibility==='hidden'&&!e.closest('.ix-m,#ix-menu'))0;J.push([e,c,n.data.trim(),hid?' (숨김)':''])}
 for(const e of d.body.querySelectorAll('*'))for(const ps of['::before','::after']){const c=win.getComputedStyle(e,ps);if(H.test(c.content)&&e.getClientRects().length)J.push([e,c,c.content,ps])}
 for(const[e,c,s,ps]of J){const fam=c.fontFamily.split(',').map(x=>x.trim().replace(/["']/g,''));const px=parseFloat(c.fontSize),ls=c.letterSpacing==='normal'?0:parseFloat(c.letterSpacing)/px;
 const han=(s.match(/[가-힣]/g)||['가']).join('').slice(0,20);const F=x=>`${c.fontStyle} ${c.fontWeight} 100px ${x}`;

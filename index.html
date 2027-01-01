@@ -898,6 +898,8 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
   html body #ix-ab.ix-vj .ix-jp { font-weight: 400 !important; }
   /* 모노 라벨 안의 한글은 프리텐다드로 (시스템 폰트로 바뀌지 않게) */
   html body .ix-mono, html body .ix-tags, html body #ix-ab .ix-jl span, html body #ix-ab span { font-family: 'JetBrains Mono', 'Pretendard Variable', Pretendard, sans-serif !important; }
+  /* 첫 화면 한글 한 줄(물음표를 느낌표로 …): 대체 글꼴로 나오던 것을 프리텐다드로 */
+  html body p.tl, html body p.tl * { font-family: 'Pretendard Variable', Pretendard, sans-serif !important; }
   /* 카드 아래 한글 줄: 프리텐다드, 영문용으로 벌린 자간은 0으로. 크기와 색은 그대로 */
   html body #ix-works .ix-tags.ix-mono { font-family: 'Pretendard Variable', Pretendard, sans-serif !important; letter-spacing: 0 !important; }
 </style>
