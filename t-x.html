@@ -13,5 +13,5 @@ const path=e=>{const r=[];while(e&&!e.matches("section.ch,nav.nxp")&&r.length<5)
 addEventListener("load",async()=>{const [p,m]=await Promise.all([mk(P,1440,900),mk(M,W,812)]);const a=grab(p),b=grab(m),L=[];let miss=0,few=0;
  for(const id in a){const J=(b[id]||[]).map(x=>x[0]).join(""),JP=a[id].map(x=>x[0]).join(""),seen=new Set;L.push(`## ${id}  PC 글 ${a[id].length}조각 ${JP.length}자 / 폰 ${(b[id]||[]).length}조각 ${J.length}자`);
   for(const [x,e] of a[id]){if(seen.has(x))continue;seen.add(x);const c=cnt(J,x),d=cnt(JP,x);if(!c){miss++;L.push(`  없음: ${x}   <${path(e)}>`)}else if(c<d&&x.length>1){few++;if(q.get("f"))L.push(`  적음 ${c}<${d}: ${x}   <${path(e)}>`)}}}
- document.getElementById("o").textContent=`${P} → ${M} (${W})  빠진 글 ${miss}개, 횟수가 적은 글 ${few}개\n`+L.join("\n")},{once:true});
+ document.querySelectorAll("iframe").forEach(f=>f.remove());document.getElementById("o").textContent=`${P} → ${M} (${W})  빠진 글 ${miss}개, 횟수가 적은 글 ${few}개\n`+L.join("\n")},{once:true});
 </script>
