@@ -1,5 +1,5 @@
 /* 폰에서만: 손 스케치를 누르면 크게 보기 */
-(()=>{const S='.c8 img,.skc img,.vtw li img,[data-z] img';let box=null;
+(()=>{const S='.c8 img,.c8p img,.skc img,.vtw li img,[data-z] img';let box=null;
 const close=()=>{if(box){box.remove();box=null;document.documentElement.style.overflow="";}};
 document.addEventListener("click",e=>{if(innerWidth>760)return;const im=e.target.closest(S);if(!im||box)return;
 box=document.createElement("div");box.className="zb";box.setAttribute("role","dialog");box.setAttribute("aria-label","크게 보기");
