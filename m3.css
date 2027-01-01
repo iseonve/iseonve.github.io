@@ -4,7 +4,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:760px){
 :root:not(#a):not(#b) body #ix-hd.ix-photo,:root:not(#a):not(#b) body #ix-hd{border-bottom-color:transparent!important}
 :root:not(#a):not(#b) body .fh{--H:clamp(500px,84svh,586px)!important;--pt:330px!important;--h:calc(var(--w)*var(--ar))!important;--k:1px!important}
-:root:not(#a):not(#b) body .fh .fh-bg.fh-bg{width:var(--w)!important;height:var(--h)!important;left:calc(50vw - var(--w)*var(--sx))!important;top:min(0px,max(var(--pt) - var(--h)*var(--sy),var(--H) - var(--h)))!important}
+:root:not(#a):not(#b) body .fh .fh-bg.fh-bg{object-fit:cover!important;width:var(--w)!important;height:var(--h)!important;left:calc(50vw - var(--w)*var(--sx))!important;top:min(0px,max(var(--pt) - var(--h)*var(--sy),var(--H) - var(--h)))!important}
 :root:not(#a):not(#b) body .fh .fh-sh{background:linear-gradient(180deg,rgba(3,3,4,.5) 0,rgba(3,3,4,.28) 250px,rgba(3,3,4,0) 360px)!important}
 :root:not(#a):not(#b) body .fh .fh-in{width:auto!important;margin:0 20px!important;padding:84px 0 0!important}
 :root:not(#a):not(#b) body .fh .fh-pill{margin:0 0 20px!important;padding:5px 12px!important;background:rgba(43,43,48,.72)!important}
@@ -26,7 +26,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root:not(#a):not(#b) body .nxp .nx1-n{font-size:28px!important}
 :root:not(#a):not(#b) body .nxp .nx1-l>span+span,:root:not(#a):not(#b) body .nxp .nx1-g{font-size:13px!important}
 :root:not(#a):not(#b) body .nxp .nx1-d{font-size:15px!important;line-height:1.6!important;font-weight:400!important;letter-spacing:-.01em!important;color:#9D9DA4!important}
-:root:not(#a):not(#b) body .fh{--w:max(378px,101vw)!important;--ar:1.622!important;--sx:.5!important;--sy:.535!important}
+:root:not(#a):not(#b) body .fh{--w:max(500px,133.4vw)!important;--ar:1.2!important;--sx:.6251!important;--sy:.575!important}
 :root:not(#a):not(#b) body .page .badge,:root:not(#a):not(#b) body .cin-pill.cin-pill span,:root:not(#a):not(#b) body .kw-rows.kw-rows b,:root:not(#a):not(#b) body .ximp-hint.ximp-hint,:root:not(#a):not(#b) body .xcat-chips.xcat-chips span,:root:not(#a):not(#b) body .fst-t.fst-t em,:root:not(#a):not(#b) body .tl.tl .thd span,:root:not(#a):not(#b) body .tl.tl .thd i{font-size:13px!important}
 :root:not(#a):not(#b) body .ov3.ov3{padding:40px 20px 0!important}
 :root:not(#a):not(#b) body .ov3-card.ov3-card{padding-left:20px!important;padding-right:20px!important;padding-bottom:28px!important}

@@ -6,7 +6,7 @@ body .mlg{display:none!important}
 @media (max-width:760px){
 :root:not(#a):not(#b) body #ix-hd.ix-photo,:root:not(#a):not(#b) body #ix-hd{border-bottom-color:transparent!important}
 :root:not(#a):not(#b) body .fh{--H:clamp(500px,84svh,586px)!important;--pt:330px!important;--h:calc(var(--w)*var(--ar))!important;--k:1px!important}
-:root:not(#a):not(#b) body .fh .fh-bg.fh-bg{width:var(--w)!important;height:var(--h)!important;left:calc(50vw - var(--w)*var(--sx))!important;top:min(0px,max(var(--pt) - var(--h)*var(--sy),var(--H) - var(--h)))!important}
+:root:not(#a):not(#b) body .fh .fh-bg.fh-bg{object-fit:cover!important;width:var(--w)!important;height:var(--h)!important;left:calc(50vw - var(--w)*var(--sx))!important;top:min(0px,max(var(--pt) - var(--h)*var(--sy),var(--H) - var(--h)))!important}
 :root:not(#a):not(#b) body .fh .fh-sh{background:linear-gradient(180deg,rgba(3,3,4,.5) 0,rgba(3,3,4,.28) 250px,rgba(3,3,4,0) 360px)!important}
 :root:not(#a):not(#b) body .fh .fh-in{width:auto!important;margin:0 20px!important;padding:84px 0 0!important}
 :root:not(#a):not(#b) body .fh .fh-pill{margin:0 0 20px!important;padding:5px 12px!important;background:rgba(43,43,48,.72)!important}
