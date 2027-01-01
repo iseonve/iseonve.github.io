@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>con</title><body style="margin:0;background:#333;color:#fff;font:16px monospace"><pre id="o">…</pre><iframe id="f" width="1440" height="900" style="border:0;transform:scale(.5);transform-origin:0 0"></iframe><script>
+const L=[];let n=0;addEventListener("message",e=>{if(e.data&&e.data.k){L.push(e.data.k+" "+e.data.m);show()}});
+function show(){document.getElementById("o").textContent="errors: "+L.length+"  scrolled: "+n+"\n"+L.join("\n")}
+(async()=>{const p=new URLSearchParams(location.search).get("p");let h=await(await fetch(p,{cache:"reload"})).text();
+const s='<script>(()=>{const P=(k,m)=>parent.postMessage({k,m:String(m).slice(0,300)},"*");addEventListener("error",e=>P("error",e.message||(e.target&&(e.target.src||e.target.href))),true);addEventListener("unhandledrejection",e=>P("reject",e.reason));const c=console.error;console.error=(...a)=>{P("console",a.join(" "));c(...a)};const w=console.warn;console.warn=(...a)=>{P("warn",a.join(" "));w(...a)}})()<\/script>';
+h=h.replace(/<head[^>]*>/i,m=>m+s);const f=document.getElementById("f");f.srcdoc=h;f.onload=async()=>{const w=f.contentWindow;show();await new Promise(r=>setTimeout(r,2500));for(let i=0;i<26;i++){w.scrollBy({top:450,behavior:"instant"});n=Math.round(w.scrollY);show();await new Promise(r=>setTimeout(r,180))}}})();
+</script>
