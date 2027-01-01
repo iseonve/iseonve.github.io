@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>font</title>
+<style>body{margin:0;background:#fff;color:#111;font:12px/1.45 Arial}table{border-collapse:collapse}td{border:1px solid #ccc;padding:2px 6px;vertical-align:top;max-width:520px}iframe{position:fixed;left:0;top:0;width:1440px;height:900px;opacity:0;pointer-events:none}</style>
+<div id="o">wait</div><script>
+const q=new URLSearchParams(location.search),p=q.get('p')||'index.html';const f=document.createElement('iframe');f.src=p+'?a='+Date.now();document.body.append(f);
+f.onload=()=>setTimeout(()=>{const d=f.contentDocument,w=f.contentWindow,have=new Set([...d.fonts].map(x=>x.family.replace(/["']/g,'')));const g=new Map();
+const t=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);let n;while(n=t.nextNode()){const s=n.data.trim();if(!/[가-힣]/.test(s))continue;const e=n.parentElement;if(!e||/SCRIPT|STYLE|NOSCRIPT/.test(e.tagName))continue;const c=w.getComputedStyle(e);if(c.display==='none')continue;
+const fam=c.fontFamily.split(',').map(x=>x.trim().replace(/["']/g,''));const px=parseFloat(c.fontSize),ls=c.letterSpacing==='normal'?0:parseFloat(c.letterSpacing)/px;
+const first=fam[0],ko=fam.find(x=>have.has(x)&&/Pretendard/i.test(x))||'SYSTEM';const mixed=/[A-Za-z0-9·,.\/]/.test(s);
+const bad=[];if(ko==='SYSTEM')bad.push('한글=시스템');if(/mono|doto/i.test(first))bad.push('모노 먼저');else if(mixed&&!/^Pretendard/i.test(first))bad.push('영문 먼저:'+first);else if(mixed&&first==='Pretendard'&&have.has('PretendardCS'))bad.push('영문·부호=다른 글꼴');else if(mixed&&/^Pretendard/.test(first)&&!have.has(first)&&!have.has('PretendardCS'))bad.push('첫 글꼴 없음');if(ls>.02)bad.push('자간 '+ls.toFixed(2)+'em');
+const k=e.tagName.toLowerCase()+'.'+(e.getAttribute('class')||'')+' < '+(e.parentElement.getAttribute('class')||e.parentElement.id||e.parentElement.tagName)+'|'+first+'|'+ko+'|'+ls.toFixed(3)+'|'+px;const r=g.get(k)||{n:0,s:s.slice(0,46),bad};r.n++;g.set(k,r)}
+const R=[...g].filter(([k,r])=>q.get('all')||r.bad.length);document.getElementById('o').innerHTML='<b>'+p+'</b> fonts: '+[...have].join(', ')+' / groups '+g.size+', shown '+R.length+'<table>'+R.map(([k,r])=>'<tr><td>'+r.bad.join(' · ')+'<td>'+r.n+'<td>'+r.s.replace(/</g,'&lt;')+'<td>'+k).join('')+'</table>'},+(q.get('w')||5000))
+</script>
