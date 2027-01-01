@@ -1,6 +1,7 @@
 /* 폰 전용 (가로 760 이하). 만든 곳: 모바일 가이드. PC에는 영향 없음 */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body .mvp,body .mmx,body .mfl,body .mwf,body .mia{display:none!important}
+body .fcs picture{display:contents!important}
 body .zh{display:none!important}
 body .mkp{display:none!important}
 body .mlg{display:none!important}
@@ -130,7 +131,7 @@ body .mlg{display:none!important}
 :root:not(#a):not(#b) body .ch ul.fcs ol{list-style:none!important;counter-reset:f!important;margin:20px 0 0!important;padding:0!important}
 :root:not(#a):not(#b) body .ch ul.fcs ol li{counter-increment:f!important;display:grid!important;grid-template-columns:22px minmax(0,1fr)!important;font-size:15px!important;line-height:1.65!important;font-weight:400!important;letter-spacing:-.01em!important;color:#9D9DA4!important;color:#BDBDC3!important;padding:7px 0!important}
 :root:not(#a):not(#b) body .ch ul.fcs ol li::before{content:counter(f)!important;color:var(--ac-2)!important;font-weight:600!important}
-:root:not(#a):not(#b) body .ch ul.fcs img{display:block!important;width:200px!important;height:auto!important;margin:24px auto 0!important}
+:root:not(#a):not(#b) body .ch ul.fcs img{display:block!important;width:100%!important;height:auto!important;margin:28px 0 0!important;padding:0!important;aspect-ratio:auto!important;object-fit:contain!important}
 :root:not(#a):not(#b) body .nxp{margin-top:0!important}
 :root:not(#a):not(#b) body .ch .cs-ov,:root:not(#a):not(#b) body .ch .cs,:root:not(#a):not(#b) body .cs-ov,:root:not(#a):not(#b) body .ch .dwrap,:root:not(#a):not(#b) body .ch .cs-proc{text-align:left!important}
 :root:not(#a):not(#b) body main,:root:not(#a):not(#b) body main.folder,:root:not(#a):not(#b) body .ch,:root:not(#a):not(#b) body .ch .cs,:root:not(#a):not(#b) body .ch .cs-ov,:root:not(#a):not(#b) body .ch .dwrap,:root:not(#a):not(#b) body .ch .cs-proc,:root:not(#a):not(#b) body .cs-proc .pin.pin.pin,:root:not(#a):not(#b) body section.sgy,:root:not(#a):not(#b) body .ch .prw,:root:not(#a):not(#b) body .ch .bnd{background:#030304!important}
@@ -150,6 +151,7 @@ body .mlg{display:none!important}
 :root:not(#a):not(#b) body main>.ch:last-of-type.ch{padding-bottom:88px!important}
 :root:not(#a):not(#b) body .ch .zh.zh{color:var(--ac-2)!important;margin:16px 0 0!important}
 :root:not(#a):not(#b) body .ch ul.fcs img:not(.wimg){border-radius:16px!important}
+:root:not(#a):not(#b) body .mfl .br span{margin-top:0!important}
 :root:not(#a):not(#b) body .fh{--bw:max(534px,142vw)!important;--bar:1.2!important;--sx:.49!important;--sy:.56!important}
 :root:not(#a):not(#b) body .ch .stage .swch{display:none!important}
 :root:not(#a):not(#b) body .sfc{display:block!important;margin:0!important;padding:0!important}
@@ -731,4 +733,8 @@ body .mlg{display:none!important}
 :root:not(#a):not(#b) body .ch .jour .jf,:root:not(#a):not(#b) body .ch .jour .jth b,:root:not(#a):not(#b) body .ch .jour .jpn p,:root:not(#a):not(#b) body .ch .jour .jhp p{box-shadow:0 -1px 0 #1A1A1D!important}
 :root:not(#a):not(#b) body .ch .stg4 ul,:root:not(#a):not(#b) body .ch .pin7>ul p,:root:not(#a):not(#b) body .ch .pcard .p5l small,:root:not(#a):not(#b) body .ch .pmt span,:root:not(#a):not(#b) body .ch .cno2 p,:root:not(#a):not(#b) body .ch .dca p,:root:not(#a):not(#b) body .ch .cov .tp,:root:not(#a):not(#b) body .ch .rsflow span,:root:not(#a):not(#b) body .ch .vmapl li b,:root:not(#a):not(#b) body .ch .sbp .sbd ul{margin-top:6px!important}
 :root:not(#a):not(#b) body .ch .pmt b,:root:not(#a):not(#b) body .ch .sbp .sbd ul li+li{margin-top:4px!important}
+:root:not(#a):not(#b) body .ch .cviz .cvhd small,:root:not(#a):not(#b) body .ch .rvl span+*{margin-top:8px!important}
+:root:not(#a):not(#b) body .ch .rvl span{margin-bottom:8px!important}
+:root:not(#a):not(#b) body .ch .ia-c ul ul{margin-top:4px!important}
+:root:not(#a):not(#b) body .ch .u2g small,:root:not(#a):not(#b) body .ch .u5p .ag,:root:not(#a):not(#b) body .ch .mcard>p,:root:not(#a):not(#b) body .ch .u3k span{margin-top:6px!important}
 }
