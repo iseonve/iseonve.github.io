@@ -46,4 +46,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root:not(#a):not(#b) body #ix-foot .ix-links small,:root:not(#a):not(#b) body #ix-foot .ix-links .ix-ar{font-size:13px!important;color:#9D9DA4!important}
 :root:not(#a):not(#b) body footer.foot .fbar,:root:not(#a):not(#b) body footer.foot .fbar span,:root:not(#a):not(#b) body footer.foot .fbar a{font-size:13px!important;letter-spacing:.08em!important}
 :root:not(#a):not(#b) body #ix-works{padding-bottom:72px!important}
+:root:not(#a):not(#b) body #page #about.panel{padding-top:56px!important}
 }
