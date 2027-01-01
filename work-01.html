@@ -129,7 +129,7 @@
 <link rel="stylesheet" href="nav.css?v=21">
 <link rel="stylesheet" href="cursor.css?v=1">
 <style id="toc-room">@media (max-width:1379px){.toc{display:none!important}}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200&amp;display=swap">
-<link rel="stylesheet" href="next3.css?v=dff32081">
+<link rel="stylesheet" href="next4.css?v=4c5f433b">
 </head>
 <body>
 <div class="progress" id="prog" aria-hidden="true"></div>
@@ -1489,17 +1489,17 @@ if(!("IntersectionObserver" in window)){l.classList.add("in");return}
 const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){l.classList.add("in");o.disconnect()}},{threshold:.25});o.observe(l)})()</script>
 <style id="hero-best">
 /* 2027-01-01: 첫 화면. 사진은 화면의 78%라 아래에 Overview가 보이고, 글은 모두 사진 안에.
-   위계: 제목 > 설명 > 키워드 > 알약. 제목과 설명이 한 덩어리, 알약은 살짝 위 */
+   위계: 제목 > 항목 값 > 설명 > 항목 이름. 제목과 설명이 한 덩어리, 알약은 살짝 위 */
 html body .cs-hero .hcard .hin .hone{background:rgba(26,26,29,.6);margin:0 0 25px}
 html body .cs-hero .hcard .hin .hone .hstatus.hstatus.hstatus{font-size:13px;font-weight:500;line-height:20px;color:#9D9DA4}
 html body .cs-hero .hcard .hin .hone .hl{font-size:13px;line-height:14px;color:#8A8A92}
 html body .cs-hero .hcard .hh.hh.hh{margin:0!important;font-weight:700;color:#fff}
-html body .cs-hero .hcard .hp.hp.hp.hp{margin:14px 0 0!important;max-width:400px;font-size:16px;font-weight:400;line-height:1.65;color:#ABABB2}
-html body .cs-hero .facts.facts.facts.facts dt{font-size:12px;line-height:18px;color:#94949B;margin:0}
-html body .cs-hero .facts.facts.facts.facts dd{font-size:14px;line-height:20px;font-weight:400;color:#9D9DA4;margin:2px 0 0!important}
+html body .cs-hero .hcard .hp.hp.hp.hp{margin:14px 0 0!important;max-width:400px;font-size:16px;font-weight:400;line-height:1.65;color:var(--c-p,#ABABB2)}
+html body .cs-hero .facts.facts.facts.facts dt{display:table;padding:3px 8px;border-radius:4px;background:var(--c-b,#2B2B30);font-size:12px;line-height:18px;font-weight:500;color:var(--c-t,#BDBDC3);margin:0}
+html body .cs-hero .facts.facts.facts.facts dd{font-size:var(--s-d,16px);line-height:20px;font-weight:var(--w-d,600);color:#F2F2F2;margin:8px 0 0!important}
 html body .cs-hero .facts.facts.facts.facts div{border:0!important}
 @media (min-width:861px){
- html body .cs-hero.cs-hero.cs-hero{--H:clamp(560px,calc(var(--hv,78)*1svh),1016px);--g:var(--gt,clamp(40px,7svh,72px))}
+ html body .cs-hero.cs-hero.cs-hero{--H:clamp(612px,calc(var(--hv,78)*1svh),1016px);--g:var(--gt,clamp(40px,7svh,72px))}
  html body .cs-hero .hcard .hin.hin.hin.hin{padding:calc(65px + var(--g)) 0 16px!important;justify-content:center}
  html body .cs-hero .hcard .hbg.hbg.hbg.hbg.hbg{--ih:max(var(--H)*1.02,100vw/2.18);left:clamp(100vw - var(--ih)*2.399,var(--tr) + 176px - var(--ih)*1.0436,0px)}
  html body .cs-hero .facts.facts.facts.facts{position:static;width:auto;margin:var(--g) 0 0;display:grid;grid-template-columns:auto auto;gap:20px 48px}
@@ -1507,7 +1507,8 @@ html body .cs-hero .facts.facts.facts.facts div{border:0!important}
  html body .cs-hero+.cs-ov{padding-top:64px!important}
 }
 @media (max-width:860px){
- html body .cs-hero.cs-hero.cs-hero{--H:clamp(680px,85svh,790px);--pt:538px;--k:clamp(.74px,.19vw,1.1px);height:var(--H)}
+ html body .cs-hero .facts.facts.facts.facts dd{font-size:14px}
+ html body .cs-hero.cs-hero.cs-hero{--H:clamp(702px,87svh,810px);--pt:560px;--k:clamp(.74px,.19vw,1.1px);height:var(--H)}
  html body .cs-hero .hcard.hcard.hcard.hcard{position:static;display:block;height:auto!important;overflow:visible}
  html body .cs-hero .hcard .hbg.hbg.hbg.hbg.hbg{position:absolute;aspect-ratio:auto;width:calc(1000*var(--k));height:calc(1174*var(--k));left:calc(50% - 492*var(--k));top:calc(var(--pt) - 772*var(--k));bottom:auto;clip-path:none;max-width:none}
  html body .cs-hero .hcard .hin.hin.hin.hin{padding:106px 0 0!important}
@@ -1518,7 +1519,7 @@ html body .cs-hero .facts.facts.facts.facts div{border:0!important}
  html body .cs-hero .facts.facts.facts.facts{position:relative;z-index:4;width:100%;margin:0;padding:38px 0 0;gap:16px 0}
  html body .cs-hero+.cs-ov{padding-top:40px!important}
 }
-@media (max-width:374px){html body .cs-hero.cs-hero.cs-hero{--pt:566px;--H:clamp(710px,85svh,790px)}}
+@media (max-width:374px){html body .cs-hero.cs-hero.cs-hero{--pt:588px;--H:clamp(732px,87svh,810px)}}
 </style>
 </body>
 </html>
