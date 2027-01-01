@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 899 1201" width="899" height="1201" font-family="Pretendard,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" text-anchor="middle" fill="#F2F2F2">
 <defs><clipPath id="c"><rect x="12" y="228" width="875" height="875" rx="40"/></clipPath></defs>
 <rect width="899" height="1201" fill="#030304"/>
-<text x="450" y="70" font-size="70" font-weight="800" letter-spacing="-2">가치제안 캔버스</text>
+<text x="450" y="70" font-size="70" font-weight="800" letter-spacing="-2">가치 제안</text>
 <text x="450" y="178" font-size="42" font-weight="600" letter-spacing="-1">기대 효과 제공</text>
 <text x="450" y="1186" font-size="42" font-weight="600" letter-spacing="-1">불편 완화</text>
 <g clip-path="url(#c)">
