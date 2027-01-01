@@ -1,0 +1,13 @@
+/* 공통 헤더 2: 내려가도 헤더가 그대로 보임 (메인, 프로젝트 네 페이지).
+   첫 화면은 지금처럼 투명하고, 120px 넘게 내려가면 높이 72(폰 60)의 어두운 띠가 깔림. 글자, 크기, 좌우 여백은 첫 화면과 같음.
+   띠는 헤더의 ::before. 헤더 상자(버튼 46 + 아래 22 + 선 1)는 그대로 두고 top만 옮겨서, 버튼 가운데가 띠 가운데에 옴. 메뉴가 열려 있을 때는 예전 그대로 */
+html:root { --hb: 72px; --hx: 56px; --hc: 46px; scroll-padding-top: var(--hb); }
+html:root body #stage header.hd, html:root body #ix-hd { transition: top .3s ease, border-color .3s ease, opacity .5s ease !important; }
+html:root body #stage header.hd::before, html:root body #ix-hd::before { content: '' !important; display: block !important; position: absolute !important; z-index: -1; left: calc(var(--hx) * -1); right: calc(var(--hx) * -1); top: -60px; height: calc(60px + (var(--hb) + var(--hc)) / 2); box-sizing: border-box; background: rgba(5,5,6,.78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 0; border-bottom: 1px solid rgba(255,255,255,.07); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+html:root body.ix-scrolled:not(.ix-menu) #stage header.hd, html:root body.ix-scrolled:not(.ix-menu) #ix-hd { top: calc((var(--hb) - var(--hc)) / 2) !important; }
+html:root body.ix-scrolled:not(.ix-menu) #stage header.hd::before, html:root body.ix-scrolled:not(.ix-menu) #ix-hd::before { opacity: 1; pointer-events: auto; }
+html:root body.ix-scrolled:not(.ix-menu) #stage header.hd .brand, html:root body.ix-scrolled:not(.ix-menu) #ix-hd .brand { opacity: 1; transform: none; pointer-events: auto; }
+html:root body.ix-scrolled:not(.ix-menu) .ix-hr .ix-place { opacity: 1; pointer-events: auto; }
+html:root body.ix-scrolled:not(.ix-menu) #ix-mb .ix-mt { opacity: 1; }
+@media (max-width: 760px) { html:root { --hb: 60px; --hx: 18px; --hc: 40px; } }
+@media (prefers-reduced-motion: reduce) { html:root body #stage header.hd, html:root body #ix-hd, html:root body #stage header.hd::before, html:root body #ix-hd::before { transition: none !important; } }
