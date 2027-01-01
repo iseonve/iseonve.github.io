@@ -695,8 +695,8 @@ html body .hdr.hs .hnow b,html body .hdr.hs.lt .hnow b{color:#F2F2F2!important}
 <div class="fh-pill"><span><i></i>롯데 통합운영팀</span><b>웹사이트 디자인 · 운영</b></div>
 <h1><span class="l"><span style="--d:.1s">롯데의 <em>시즌</em>을,</span></span><span class="l"><span style="--d:.22s">화면으로 열었습니다.</span></span></h1>
 <p class="fh-p">시즌 페스티벌과 카드사&nbsp;·&nbsp;통신사 제휴 프로모션을 오픈 일정에 맞춰 디자인했습니다. 롯데 계열 사이트를 PC와 모바일로 함께 운영했습니다.</p>
-</div>
 <dl class="fh-f"><div><dt>소속</dt><dd>이트라이브</dd></div><div><dt>기간</dt><dd>2023.08 – 2026.03</dd></div><div><dt>한 일</dt><dd>페스티벌&nbsp;· 프로모션&nbsp;· 기업&nbsp;사이트</dd></div><div><dt>사이트</dt><dd>롯데월드&nbsp;· 서울스카이&nbsp;· 롯데물산</dd></div></dl>
+</div>
 </header>
 
 <main class="page">
@@ -1158,7 +1158,7 @@ a.forEach(function(x){near.observe(x);on.observe(x)})})();
 .fh picture{display:contents}
 .fh .fh-bg{position:absolute;display:block;max-width:none;margin:0;border:0;border-radius:0}
 .fh .fh-sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,3,4,.6) 0%,rgba(3,3,4,.38) 30%,rgba(3,3,4,0) 50%),linear-gradient(180deg,rgba(3,3,4,.55) 0,rgba(3,3,4,.25) 104px,rgba(3,3,4,0) 190px)}
-.fh .fh-in{position:relative;z-index:2;width:min(1200px,100% - 64px);margin:0 auto;padding:calc(103px + clamp(36px,6svh,64px)) 0 0}
+.fh .fh-in{position:relative;z-index:2;width:min(1200px,100% - 64px);margin:0 auto;height:100%;box-sizing:border-box;padding:103px 0 16px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .fh .fh-pill{display:inline-flex;align-items:center;max-width:100%;margin:0 0 25px;padding:7px 15px 7px 14px;border-radius:999px;background:rgba(26,26,29,.6);white-space:nowrap}
 .fh .fh-pill span{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:500;line-height:20px;color:#9D9DA4}
 .fh .fh-pill i{width:7px;height:7px;border-radius:50%;background:var(--fa);box-shadow:0 0 7px 1px rgba(var(--fr),.6)}
@@ -1169,8 +1169,9 @@ a.forEach(function(x){near.observe(x);on.observe(x)})})();
 .fh h1 .l{display:block;overflow:hidden}
 .fh h1 .l>span{display:inline-block}
 .fh .fh-p{margin-top:14px;max-width:400px;font-size:16px;font-weight:400;line-height:1.65;color:#ABABB2}
-.fh .fh-f{position:absolute;z-index:2;left:0;right:0;bottom:32px;width:min(1200px,100% - 64px);margin:0 auto;display:flex}
-.fh .fh-f div+div{margin-left:20px;padding-left:20px;border-left:1px solid rgba(255,255,255,.14)}
+.fh .fh-f{margin-top:38px;display:grid;grid-template-columns:auto auto;gap:16px 0}
+.fh .fh-f div{padding-right:24px}
+.fh .fh-f div:nth-child(even){padding:0 0 0 24px;border-left:1px solid rgba(255,255,255,.14)}
 .fh .fh-f dt{font-size:12px;font-weight:400;line-height:18px;color:#94949B}
 .fh .fh-f dd{margin-top:2px;font-size:14px;font-weight:400;line-height:20px;color:#9D9DA4;white-space:nowrap}
 @media (min-width:861px){.fh+*.fh-n{padding-top:64px!important}}
@@ -1179,19 +1180,18 @@ a.forEach(function(x){near.observe(x);on.observe(x)})})();
 .fh{--H:clamp(670px,84svh,780px);--pt:528px;--k:clamp(.74px,.19vw,1.1px);--fs:min(38px,10.4vw)}
 .fh .fh-bg{width:calc(1000*var(--k))!important;height:calc(1200*var(--k))!important;left:calc(50% - var(--cx)*var(--k))!important;top:calc(var(--pt) - 772*var(--k))!important}
 .fh .fh-sh{background:linear-gradient(180deg,rgba(3,3,4,.3) 0,rgba(3,3,4,0) 400px)}
-.fh .fh-in{width:calc(100% - 32px);padding-top:106px}
+.fh .fh-in{width:calc(100% - 32px);height:auto;display:block;padding:106px 0 0}
 .fh .fh-pill{margin-bottom:24px;padding:7px 14px}
 .fh .fh-pill b,.fh .fh-pill a{margin-left:10px;padding-left:10px}
 .fh .fh-p{max-width:none}
-.fh .fh-f{position:relative;bottom:auto;width:calc(100% - 32px);padding-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px 0}
-.fh .fh-f div+div{margin-left:0;padding-left:0;border-left:0}
-.fh .fh-f div:nth-child(even){padding-left:20px;border-left:1px solid rgba(255,255,255,.14)}
+.fh .fh-f{margin-top:28px;grid-template-columns:1fr 1fr;gap:14px 0}
+.fh .fh-f div{padding-right:0}
+.fh .fh-f div:nth-child(even){padding-left:20px}
 .fh .fh-f dd{white-space:normal}
 .fh+*.fh-n{padding-top:40px!important}
 }
 @media (max-width:374px){.fh{--pt:556px;--H:clamp(700px,84svh,780px)}}
 @media (min-width:861px){.fh .fh-bg{--iw:max(112vw,var(--H)*2);width:var(--iw);height:auto;left:calc(100vw - var(--iw));top:min(0px,124px - var(--iw)*.0993)}}
-@media (min-width:861px){.fh .fh-sh{background:linear-gradient(0deg,rgba(3,3,4,.62) 0,rgba(3,3,4,.42) 90px,rgba(3,3,4,0) 190px),linear-gradient(90deg,rgba(3,3,4,.6) 0%,rgba(3,3,4,.38) 30%,rgba(3,3,4,0) 50%),linear-gradient(180deg,rgba(3,3,4,.55) 0,rgba(3,3,4,.25) 104px,rgba(3,3,4,0) 190px)}}
 /* Overview가 사진 바로 아래에서 보이게 */
 @media (min-width:901px){.fh~.page .ov3.ov3{padding-top:56px}.fh~.page .ov3-icon.ov3-icon{top:calc(50% + 28px)}}.fh~.page .ov3-txt{opacity:1!important;transform:none!important}
 </style>
