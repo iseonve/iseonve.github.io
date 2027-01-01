@@ -1,6 +1,6 @@
-/* 네 프로젝트 페이지 맨 아래 Next project: 메인 Selected work 카드 한 장. 제목은 가이드의 28, 바탕은 페이지의 검정 */
+/* 네 프로젝트 페이지 맨 아래 Next project: 메인 Selected work 카드 한 장. 제목은 가이드의 28, 바탕은 페이지 검정과 아주 조금만 다른 검정 */
 .nxp,.nxp *{box-sizing:border-box}
-.nxp{position:relative;z-index:1;background:var(--nb,#030304);color:#F2F2F2;padding:88px 32px 104px;text-align:left;word-break:keep-all}
+.nxp{position:relative;z-index:1;background:var(--nb,#0A0A0C);color:#F2F2F2;padding:88px 32px 104px;text-align:left;word-break:keep-all}
 .nxp .nx1-t,.nxp a.nx1{width:min(var(--nw,640px),100%);margin-left:auto;margin-right:auto}
 .nxp .nx1-t{display:block;margin-top:0;margin-bottom:20px;padding:0;font:200 var(--nt,28px)/1.3 "Inter","Inter Tight","Pretendard Variable","Pretendard",sans-serif;letter-spacing:-.018em;text-transform:uppercase;white-space:nowrap;color:#BDBDC3}
 .nxp a.nx1{position:relative;display:flex;flex-direction:column;padding:14px 14px 20px;background:#07070A;border:1px solid rgba(255,255,255,.12);border-radius:0;color:#F2F2F2;text-decoration:none;transition:border-color .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease}
