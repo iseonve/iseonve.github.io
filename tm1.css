@@ -1309,7 +1309,8 @@ body .pv,body .tap{display:none!important}
 :root:not(#a):not(#b):not(#c) body .ch .pbox .pqs8 li:nth-child(even) span{background:var(--ac-bg)!important}
 :root:not(#a):not(#b):not(#c) body .ch .pbox .pqs8 li.hl{background:#131315!important;border-radius:16px!important;padding:22px 24px!important;margin:12px 0 0!important}
 :root:not(#a):not(#b):not(#c) body .ch .pbox .pqs8 li.hl b{color:#F2F2F2!important}
-:root:not(#a):not(#b):not(#c) body .ch .pbox .pqs8 li.hl span{display:grid!important;gap:8px!important;background:none!important;padding:0!important;margin:16px 0 0!important;width:auto!important}
+:root:not(#a):not(#b):not(#c) body .ch .pbox .pqs8 li.hl span{display:none!important}
+:root:not(#a):not(#b):not(#c) body .ch .pqs8 .qb{display:grid!important;gap:8px!important;margin:16px 0 0!important}
 :root:not(#a):not(#b):not(#c) body .ch .pqs8 q-s{display:none!important}
 :root:not(#a):not(#b):not(#c) body .ch .pqs8 q-b{display:block!important;border-radius:8px!important;padding:8px 14px!important;font-size:15px!important;line-height:1.65!important;font-weight:400!important;letter-spacing:-.01em!important;color:#9D9DA4!important;line-height:22px!important;font-weight:600!important;color:#fff!important;background:linear-gradient(90deg,var(--ac-fill) var(--w),#26262B 0)!important}
 :root:not(#a):not(#b):not(#c) body .ch .pbox .pnums{background:#131315!important;gap:22px!important;margin:24px 0 0!important}

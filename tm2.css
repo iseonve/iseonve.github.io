@@ -1160,4 +1160,6 @@ body .pv,body .tap{display:none!important}
 :root:not(#a):not(#b):not(#c) body .ch .stg4 ul li{display:inline-block!important;margin:0 5px 0 0!important}
 :root:not(#a):not(#b):not(#c) body .ch .stg4 ul li+li::before{content:none!important}
 :root:not(#a):not(#b):not(#c) body .ch .stg4 ul li:not(:last-child)::after{content:" ·"!important}
+:root:not(#a):not(#b):not(#c) body .ch .cov .cr:not(.hd) .cn{padding-right:0!important}
+:root:not(#a):not(#b):not(#c) body .ch .cov .cn b{font-size:15px!important;letter-spacing:-.045em!important}
 }
