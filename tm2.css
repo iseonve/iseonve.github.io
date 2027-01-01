@@ -133,6 +133,8 @@ body .mlg{display:none!important}
 :root:not(#a):not(#b) body .mvp h4 small{font-size:13px!important;line-height:1.55!important;font-weight:500!important;letter-spacing:0!important;color:#9D9DA4!important;margin-left:4px!important}
 :root:not(#a):not(#b) body .mfl .br.w p{grid-template-columns:82px minmax(0,1fr)!important}
 :root:not(#a):not(#b) body .zh{text-align:left!important}
+:root:not(#a):not(#b) body .mfl .q{opacity:1!important}
+:root:not(#a):not(#b) body .ch .fhmw.fhmw [data-rv],:root:not(#a):not(#b) body .ch .fhmw.fhmw .kb,:root:not(#a):not(#b) body .ch .fhmw.fhmw .doc{opacity:1!important;transform:none!important}
 :root:not(#a):not(#b) body .fh{--w:max(500px,133.4vw)!important;--ar:1.2!important;--sx:.49!important;--sy:.56!important}
 :root:not(#a):not(#b) body .ch .stage .swch{display:none!important}
 :root:not(#a):not(#b) body .sfc{display:block!important;margin:0!important;padding:0!important}
