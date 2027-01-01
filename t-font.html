@@ -1,12 +1,29 @@
 <!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>font</title>
-<style>body{margin:0;background:#fff;color:#111;font:12px/1.45 Arial}table{border-collapse:collapse}td{border:1px solid #ccc;padding:2px 6px;vertical-align:top;max-width:520px}iframe{position:fixed;left:0;top:0;width:1440px;height:900px;opacity:0;pointer-events:none}</style>
-<div id="o">wait</div><script>
-const q=new URLSearchParams(location.search),p=q.get('p')||'index.html';const f=document.createElement('iframe');f.src=p+'?a='+Date.now();document.body.append(f);
-f.onload=()=>setTimeout(()=>{const d=f.contentDocument,w=f.contentWindow,have=new Set([...d.fonts].map(x=>x.family.replace(/["']/g,'')));const g=new Map();
-const t=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);let n;while(n=t.nextNode()){const s=n.data.trim();if(!/[가-힣]/.test(s))continue;const e=n.parentElement;if(!e||/SCRIPT|STYLE|NOSCRIPT/.test(e.tagName))continue;const c=w.getComputedStyle(e);if(!q.get('hid')&&(c.display==='none'||!e.getClientRects().length))continue;
-const fam=c.fontFamily.split(',').map(x=>x.trim().replace(/["']/g,''));const px=parseFloat(c.fontSize),ls=c.letterSpacing==='normal'?0:parseFloat(c.letterSpacing)/px;
-const first=fam[0],ko=fam.find(x=>have.has(x)&&/Pretendard/i.test(x))||'SYSTEM';const mixed=/[A-Za-z0-9·,.\/]/.test(s);
-const bad=[];if(ko==='SYSTEM')bad.push('한글=시스템');if(/mono|doto/i.test(first))bad.push('모노 먼저');else if(mixed&&!/^Pretendard/i.test(first))bad.push('영문 먼저:'+first);else if(mixed&&first==='Pretendard'&&have.has('PretendardCS'))bad.push('영문·부호=다른 글꼴');else if(mixed&&/^Pretendard/.test(first)&&!have.has(first)&&!have.has('PretendardCS'))bad.push('첫 글꼴 없음');if(ls>.02)bad.push('자간 '+ls.toFixed(2)+'em');
-const k=e.tagName.toLowerCase()+'.'+(e.getAttribute('class')||'')+' < '+(e.parentElement.getAttribute('class')||e.parentElement.id||e.parentElement.tagName)+'|'+first+'|'+ko+'|'+ls.toFixed(3)+'|'+px;const r=g.get(k)||{n:0,s:s.slice(0,46),bad};r.n++;g.set(k,r)}
-const R=[...g].filter(([k,r])=>q.get('all')||r.bad.length);document.getElementById('o').innerHTML='<b>'+p+'</b> fonts: '+[...have].join(', ')+' / groups '+g.size+', shown '+R.length+'<table>'+R.map(([k,r])=>'<tr><td>'+r.bad.join(' · ')+'<td>'+r.n+'<td>'+r.s.replace(/</g,'&lt;')+'<td>'+k).join('')+'</table>'},+(q.get('w')||5000))
+<style>body{margin:0;background:#fff;color:#111;font:12px/1.45 monospace}pre{white-space:pre-wrap;margin:8px}iframe{position:fixed;left:0;top:0;border:0;opacity:0;pointer-events:none}</style>
+<pre id="o">wait</pre><script>
+const q=new URLSearchParams(location.search),P=(q.get('p')||'index.html,about.html,work-01.html,work-02.html,work-03.html,work-04.html').split(','),W=(q.get('w')||'1440,390').split(',').map(Number),o=document.getElementById('o');
+const H=/[가-힣ㄱ-ㅎㅏ-ㅣ]/,NOHAN=/^(Inter|Inter Tight|Inter Display|JetBrains Mono|Doto|Newsreader|La Belle Aurore|ui-monospace|monospace|Arial|Helvetica|Helvetica Neue|Segoe UI|Roboto)$/i;
+(async()=>{let out='';for(const p of P){const g=new Map();let fams='';
+for(const w of W){const f=document.createElement('iframe');f.style.width=w+'px';f.style.height=(w<700?844:900)+'px';document.body.append(f);
+await new Promise(r=>{f.onload=r;f.src=p+'?fc='+Date.now()});await new Promise(r=>setTimeout(r,1500));
+const d=f.contentDocument,win=f.contentWindow;await d.fonts.ready;const have=new Set([...d.fonts].map(x=>x.family.replace(/["']/g,'')));fams=[...have].join(', ');
+const ref=have.has('PretendardCS')?'PretendardCS':have.has('Pretendard Variable')?'Pretendard Variable':'Pretendard';const cx=d.createElement('canvas').getContext('2d');
+const J=[];const t=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);let n;
+while(n=t.nextNode()){const e=n.parentElement;if(!e||/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|TITLE|DESC)$/i.test(e.tagName)||!H.test(n.data))continue;if(!e.getClientRects().length)continue;const c=win.getComputedStyle(e);if(c.visibility==='hidden'&&!e.closest('.ix-m,#ix-menu'))0;J.push([e,c,n.data.trim(),''])}
+for(const e of d.body.querySelectorAll('*'))for(const ps of['::before','::after']){const c=win.getComputedStyle(e,ps);if(H.test(c.content)&&e.getClientRects().length)J.push([e,c,c.content,ps])}
+for(const[e,c,s,ps]of J){const fam=c.fontFamily.split(',').map(x=>x.trim().replace(/["']/g,''));const px=parseFloat(c.fontSize),ls=c.letterSpacing==='normal'?0:parseFloat(c.letterSpacing)/px;
+const han=(s.match(/[가-힣]/g)||['가']).join('').slice(0,20);const F=x=>`${c.fontStyle} ${c.fontWeight} 100px ${x}`;
+try{await d.fonts.load(F(c.fontFamily),han);await d.fonts.load(F(`"${ref}"`),han)}catch(_){}
+cx.font=F(c.fontFamily);const a=cx.measureText(han).width;cx.font=F(`"${ref}"`);const b=cx.measureText(han).width;const same=Math.abs(a-b)<.6;
+const first=fam[0],mixed=/[0-9A-Za-z·,.:\/()%+~\-–—“”‘’]/.test(s)||/\s/.test(s);const B=[];
+if(!same)B.push('한글X('+(a/han.length).toFixed(1)+'/'+(b/han.length).toFixed(1)+')');
+if(/mono|doto/i.test(first))B.push('모노');else if(NOHAN.test(first)&&mixed)B.push('영문 먼저');
+if(first==='Pretendard'&&have.has('PretendardCS')&&/[0-9A-Za-z·,.:\/()%+~\-–—“”‘’]/.test(s)){const nx=fam[1]||'';if(!/Pretendard/i.test(nx)||!have.has(nx))B.push('숫자부호→'+nx)}
+if(!/^Pretendard/i.test(first)&&!NOHAN.test(first))B.push('첫='+first);
+if(ls>.021)B.push('자간'+ls.toFixed(2));if(!B.length)continue;
+const nm=x=>x?(x.tagName.toLowerCase()+(x.id?'#'+x.id:'')+(x.getAttribute&&x.getAttribute('class')?'.'+x.getAttribute('class').trim().split(/\s+/).slice(0,3).join('.'):'')):'';
+const k=[B.join(' '),nm(e.parentElement?.parentElement)+'>'+nm(e.parentElement)+'>'+nm(e)+ps,fam.slice(0,3).join('/'),Math.round(px*10)/10+'px w'+c.fontWeight+' ls'+ls.toFixed(2),e.closest('svg')?'svg':''].join(' | ');
+const r=g.get(k)||{n:0,w:new Set,s:s.replace(/\s+/g,' ').slice(0,34)};r.n++;r.w.add(w);g.set(k,r)}f.remove()}
+out+='\n### '+p+'  ['+fams+'] '+g.size+'\n'+[...g].map(([k,r])=>r.n+'x '+[...r.w].join('+')+' “'+r.s+'” | '+k).join('\n')+'\n';o.textContent='wait\n'+out}
+o.textContent='DONE'+out})()
 </script>
