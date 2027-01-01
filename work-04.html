@@ -332,7 +332,7 @@ a{color:inherit;text-decoration:none}
 <a href="#event"><b>02</b><span>Event pages</span></a>
 </nav>
 <section class="ch cs" id="overview">
-<div class="cs-hero"><div class="hcard"><div class="hdesk"><img src="img/landit/hero-desk2.webp?v=6b2a9056" width="3802" height="1613" alt="밤, 스탠드가 켜진 공부 책상 위 모니터에 랜드잇 메인 페이지가 떠 있는 모습. 화면은 실제 페이지이고 책상은 연출한 이미지입니다" decoding="async" fetchpriority="high"></div><div class="hin">
+<div class="cs-hero"><div class="hcard"><div class="hdesk"><img src="img/landit/hero-study.webp?v=b6046d9f" width="2880" height="1222" alt="밤, 스탠드 불빛 아래에서 책과 노트를 펴고 시험을 준비하는 수험생의 뒷모습. 연출한 이미지입니다" decoding="async" fetchpriority="high"></div><div class="hin">
 <span class="hpill">랜드잇 · 웹사이트 메인 디자인</span>
 <h1 class="hh"><span class="ln"><span style="--d:.1s">학원의 <em>첫 화면,</em></span></span><span class="ln"><span style="--d:.22s">새로 그렸습니다.</span></span></h1>
 <p class="hp">랜드잇은 감정평가사 시험을 준비하는 학원입니다. 메인 페이지를 새로 디자인했고, 지금도 그 화면으로 운영되고 있습니다.</p>
@@ -693,5 +693,12 @@ html body .cs-hero .hcard .hin a.hstatus i{width:8px!important;height:8px!import
  #event .ev4 b{padding:12px 4px 14px;font-size:14px}
 }
 </style>
+<style id="lstudy">
+/* 2027-01-01: 첫 화면 사진은 공부하는 수험생(연출 이미지). 책이 글 오른쪽에서 시작하고 사진이 화면 끝까지 찬다 */
+body .cs-hero .hdesk.hdesk img{aspect-ratio:2880/1222}
+@media (min-width:861px){body .cs-hero .hdesk.hdesk img{--ih:max(var(--H)*1.01,100vw/2.357,620px);--iw:calc(var(--ih)*2.357);top:0;bottom:auto;left:clamp(100vw - var(--iw),max(32px,50vw - 600px) + 372px - var(--iw)*.335,0px)}}
+@media (max-width:860px){body .cs-hero .hdesk.hdesk img{--iw:max(232vw,760px);width:var(--iw);height:auto;top:0;left:calc(50vw - var(--iw)*.61)}body .cs-hero .hdesk.hdesk{height:min(98vw,520px)}}
+</style>
+
 </body>
 </html>
