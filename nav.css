@@ -85,3 +85,12 @@ html body .nextpj > b { font-family: Inter, 'Pretendard Variable', Pretendard, s
 html body #ix-mb .ix-mt { transition: opacity .3s ease; }
 html body.ix-scrolled:not(.ix-menu) #ix-mb .ix-mt { opacity: 0; }
 html body.ix-scrolled:not(.ix-menu) #ix-mb .ix-mc { background: rgba(10, 10, 12, .82); }
+
+/* phone-2027: 좌우 20, 작은 글자 13 (모바일 가이드) */
+@media (max-width: 760px) {
+  html body .nv-host .nv { width: calc(100% - 40px); --c: 50px; }
+  html body .nv-host .nv-bar, html body .nv-host .nv-n, html body .nv-host .nv-s, html body .nv-host .nv-sub a span { font-size: 13px; }
+  html body .nv-host .nv-bar { gap: 12px; letter-spacing: 0; color: #f0699f; }
+  html body .nv-host .nv-n, html body .nv-host .nv-sub a span { color: #9D9DA4; letter-spacing: 0; }
+  html body .nv-host .nv-sub a span { flex-basis: 128px; }
+}

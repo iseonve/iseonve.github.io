@@ -26,6 +26,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root:not(#a):not(#b) body .nxp .nx1-n{font-size:28px!important}
 :root:not(#a):not(#b) body .nxp .nx1-l>span+span,:root:not(#a):not(#b) body .nxp .nx1-g{font-size:13px!important}
 :root:not(#a):not(#b) body .nxp .nx1-d{font-size:15px!important;line-height:1.6!important;font-weight:400!important;letter-spacing:-.01em!important;color:#9D9DA4!important}
-:root:not(#a):not(#b) body .fh{--w:max(378px,101vw)!important;--ar:1.622!important;--sx:.5!important;--sy:.535!important}
+:root:not(#a):not(#b) body .fh{--w:max(500px,133.4vw)!important;--ar:1.2!important;--sx:.6251!important;--sy:.575!important}
 :root:not(#a):not(#b) body .js .fh+.ovw.ovw{margin-top:0!important}
+:root:not(#a):not(#b) body .chap.chap{font-size:13px!important;line-height:1.55!important;font-weight:500!important;letter-spacing:0!important;color:#9D9DA4!important}
+:root:not(#a):not(#b) body .js .ovs.ovs,:root:not(#a):not(#b) body .ovw.ovw .ovs{padding-left:20px!important;padding-right:20px!important}
+:root:not(#a):not(#b) body .ovt.ovt h3{font-size:36px!important;line-height:1.25!important;font-weight:700!important;letter-spacing:-.025em!important;color:#fff!important;margin-top:8px!important;text-wrap:balance!important}
+:root:not(#a):not(#b) body .ovi .pc .tb span{font-size:13px!important}
+:root:not(#a):not(#b) body #event.dsc,:root:not(#a):not(#b) body #event .dsc,:root:not(#a):not(#b) body .dsc.dsc{padding:96px 20px 64px!important}
+:root:not(#a):not(#b) body .dsc .dh.dh{font-size:36px!important;line-height:1.25!important;font-weight:700!important;letter-spacing:-.025em!important;color:#fff!important;margin-top:8px!important}
+:root:not(#a):not(#b) body .dsc .dp.dp{font-size:16px!important;line-height:1.65!important;font-weight:400!important;letter-spacing:-.01em!important;color:#BDBDC3!important;margin-top:12px!important}
+:root:not(#a):not(#b) body #event .fcs.fcs{margin-top:24px!important;gap:12px!important}
+:root:not(#a):not(#b) body #event .fcs>li{padding:20px 20px 0!important;border-radius:16px!important}
+:root:not(#a):not(#b) body #event .fcs h4{font-size:22px!important;line-height:1.38!important;font-weight:700!important;letter-spacing:-.02em!important;color:#F2F2F2!important;margin-top:10px!important}
+:root:not(#a):not(#b) body #event .fcs+.th{font-size:28px!important;line-height:1.34!important;font-weight:700!important;letter-spacing:-.025em!important;color:#F2F2F2!important;margin-top:64px!important}
+:root:not(#a):not(#b) body #event .ev2{margin-top:24px!important}
+:root:not(#a):not(#b) body #event .ev4 b{font-size:16px!important;line-height:1.5!important;font-weight:600!important;letter-spacing:-.01em!important;color:#F2F2F2!important;font-size:15px!important}
 }

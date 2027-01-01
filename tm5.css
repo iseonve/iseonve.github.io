@@ -2,5 +2,47 @@
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 @media (max-width:760px){
-:root:not(#a):not(#b) body #ix-nothing{color:inherit!important}
+:root:not(#a):not(#b) body{--ix-gut:20px!important;--hx:20px!important}
+:root:not(#a):not(#b) body #stage header.hd.hdc{left:20px!important;right:20px!important}
+:root:not(#a):not(#b) body #ix-hero{padding:0 0 12px!important}
+:root:not(#a):not(#b) body #ix-hero .ix-eye,:root:not(#a):not(#b) body #ix-hero .ix-eye b{font-size:13px!important}
+:root:not(#a):not(#b) body #ix-h{font-size:clamp(42px,13.4vw,72px)!important;line-height:1.1!important;gap:2px!important}
+:root:not(#a):not(#b) body #ix-h .ix-row{flex-wrap:wrap!important;gap:2px .2em!important;width:100%!important}
+:root:not(#a):not(#b) body #ix-h .ix-w{font-size:inherit!important}
+:root:not(#a):not(#b) body #ix-h .ix-row .ix-k{flex:0 0 100%!important;justify-content:center!important}
+:root:not(#a):not(#b) body #ix-hero .ix-hl{gap:22px!important}
+:root:not(#a):not(#b) body #ix-ko{font-size:16px!important;color:#BDBDC3!important}
+:root:not(#a):not(#b) body #ix-ko *{font-size:16px!important}
+:root:not(#a):not(#b) body #ix-cta a.ix-pill,:root:not(#a):not(#b) body #ix-cta a.ix-pill b{font-size:13px!important}
+:root:not(#a):not(#b) body .ix-mono.ix-mono,:root:not(#a):not(#b) body .ix-mono.ix-mono b,:root:not(#a):not(#b) body .ix-mono.ix-mono span,:root:not(#a):not(#b) body .ix-meta.ix-meta span,:root:not(#a):not(#b) body .ix-tags.ix-tags{font-size:13px!important}
+:root:not(#a):not(#b) body .ix-top.ix-top,:root:not(#a):not(#b) body .ix-side.ix-side .ix-mono,:root:not(#a):not(#b) body .ix-meta.ix-meta span:not(.ix-n),:root:not(#a):not(#b) body .ix-tags.ix-tags{color:#9D9DA4!important}
+:root:not(#a):not(#b) body #ix-works .ix-title.ix-title,:root:not(#a):not(#b) body #ix-ab.ix-ab.ix-vj .ix-jt,:root:not(#a):not(#b) body #ix-ab.ix-vj .ix-jt.ix-jt{font-size:clamp(40px,12.8vw,64px)!important;line-height:1.12!important}
+:root:not(#a):not(#b) body #ix-works{padding-top:64px!important}
+:root:not(#a):not(#b) body #ix-works .ix-cards{gap:20px!important}
+:root:not(#a):not(#b) body #ix-works .ix-card{padding:16px 16px 18px!important}
+:root:not(#a):not(#b) body #ix-works .ix-card .ix-meta{padding:0 0 12px!important}
+:root:not(#a):not(#b) body #ix-works .ix-card .ix-hd{margin-left:0!important;margin-right:0!important}
+:root:not(#a):not(#b) body #ix-works .ix-card .ix-ct.ix-ct{font-size:28px!important}
+:root:not(#a):not(#b) body #ix-works .ix-card .ix-cd{font-size:15px!important;line-height:1.6!important;font-weight:400!important;letter-spacing:-.01em!important;color:#9D9DA4!important;margin:10px 0 0!important;text-wrap:balance!important}
+:root:not(#a):not(#b) body #ix-works .ix-card .ix-tags{margin:16px 0 0!important}
+:root:not(#a):not(#b) body #ix-ab.ix-vj .ix-jt em{display:block!important}
+:root:not(#a):not(#b) body #ix-ab.ix-vj .ix-jp{font-size:16px!important;line-height:1.65!important;font-weight:400!important;letter-spacing:-.01em!important;color:#BDBDC3!important}
+:root:not(#a):not(#b) body #ix-ab.ix-vj .ix-jp i-l{text-wrap:pretty!important}
+:root:not(#a):not(#b) body #ix-ab.ix-vj .ix-jn{margin:36px 0 28px!important;gap:24px 16px!important;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important}
+:root:not(#a):not(#b) body #ix-ab.ix-vj .ix-jn strong{font-size:36px!important}
+:root:not(#a):not(#b) body #ix-ab.ix-vj .ix-jn span{font-size:13px!important;line-height:1.5!important;letter-spacing:.04em!important;color:#9D9DA4!important}
+:root:not(#a):not(#b) body #ix-ab.ix-vj .ix-jn div:nth-child(3){grid-column:1/-1!important}
+:root:not(#a):not(#b) body #ix-ab.ix-vj .ix-more,:root:not(#a):not(#b) body #ix-ab.ix-vj .ix-more span{font-size:13px!important}
+:root:not(#a):not(#b) body #ix-ab.ix-vj .ix-more{padding:14px 0 8px!important}
+:root:not(#a):not(#b) body #ix-ab.ix-vj .ix-jf{max-width:none!important;width:100%!important}
+:root:not(#a):not(#b) body #ix-ab.ix-vj .ix-jf img{width:100%!important;height:auto!important;max-width:none!important}
+:root:not(#a):not(#b) body #ix-ab.ix-vj .ix-jf figcaption,:root:not(#a):not(#b) body #ix-ab.ix-vj .ix-jf figcaption span{font-size:13px!important;color:#9D9DA4!important}
+:root:not(#a):not(#b) body footer.foot.foot.foot.foot{padding-top:44px!important}
+:root:not(#a):not(#b) body #ix-foot .ix-fh,:root:not(#a):not(#b) body #ix-foot .ix-fh span,:root:not(#a):not(#b) body #ix-foot .ix-fh b,:root:not(#a):not(#b) body #ix-foot .ix-say{font-size:13px!important}
+:root:not(#a):not(#b) body #ix-foot .ix-fh{color:#9D9DA4!important}
+:root:not(#a):not(#b) body #ix-foot .ix-big{font-size:clamp(32px,10.4vw,56px)!important}
+:root:not(#a):not(#b) body #ix-foot .ix-links a{padding:20px 0!important}
+:root:not(#a):not(#b) body #ix-foot .ix-links strong{font-size:14px!important}
+:root:not(#a):not(#b) body #ix-foot .ix-links small,:root:not(#a):not(#b) body #ix-foot .ix-links .ix-ar{font-size:13px!important;color:#9D9DA4!important}
+:root:not(#a):not(#b) body footer.foot .fbar,:root:not(#a):not(#b) body footer.foot .fbar span,:root:not(#a):not(#b) body footer.foot .fbar a{font-size:13px!important;letter-spacing:.08em!important}
 }
