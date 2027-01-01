@@ -4,7 +4,7 @@
 .nxp{position:relative;z-index:1;background:var(--nb,#131315);color:#F2F2F2;padding:72px 32px 80px;text-align:left;word-break:keep-all}
 .nxp .nx1-t,.nxp .nx1-e,.nxp a.nx1{width:min(var(--nw,680px),100%);margin-left:max(0px,50% - 600px);margin-right:0}
 .nxp .nx1-t{display:block;margin-top:0;margin-bottom:0;padding:0;font:100 var(--nt,56px)/1.2 "Inter","Inter Tight","Pretendard Variable","Pretendard",sans-serif;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap;color:#F2F2F2}
-.nxp .nx1-t .pk{color:#F0699F;font-weight:200;text-shadow:0 0 28px rgba(240,105,159,.5)}
+.nxp .nx1-t .nx1-k{color:#F0699F;font-weight:200;text-shadow:0 0 28px rgba(240,105,159,.5)}
 /* 박스 오른쪽 위의 작은 영어: 글 아랫선을 제목 둘째 줄에 맞춤 */
 .nxp .nx1-e{display:block;margin-top:-32px;margin-bottom:40px;padding:0;text-align:right;font:400 13px/20px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#9D9DA4}
 .nxp a.nx1{position:relative;display:grid;grid-template:'i l' auto 'i h' 1fr 'i d' auto 'i g' auto/var(--ni,308px) minmax(0,1fr);column-gap:28px;padding:16px;background:var(--cb,#0A0A0C);border:1px solid rgba(255,255,255,.12);border-radius:0;color:#F2F2F2;text-decoration:none;transition:border-color .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease}
