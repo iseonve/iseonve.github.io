@@ -1,0 +1,23 @@
+/* 폰 전용 (가로 760 이하). 만든 곳: 모바일 가이드. PC에는 영향 없음 */
+
+@media (max-width:760px){
+:root:not(#a):not(#b) body #ix-hd.ix-photo,:root:not(#a):not(#b) body #ix-hd{border-bottom-color:transparent!important}
+:root:not(#a):not(#b) body .fh{--H:clamp(500px,84svh,586px)!important;--pt:330px!important;--h:calc(var(--w)*var(--ar))!important;--k:1px!important}
+:root:not(#a):not(#b) body .fh .fh-bg.fh-bg{width:var(--w)!important;height:var(--h)!important;left:calc(50vw - var(--w)*var(--sx))!important;top:min(0px,max(var(--pt) - var(--h)*var(--sy),var(--H) - var(--h)))!important}
+:root:not(#a):not(#b) body .fh .fh-sh{background:linear-gradient(180deg,rgba(3,3,4,.5) 0,rgba(3,3,4,.28) 250px,rgba(3,3,4,0) 360px)!important}
+:root:not(#a):not(#b) body .fh .fh-in{width:auto!important;margin:0 20px!important;padding:84px 0 0!important}
+:root:not(#a):not(#b) body .fh .fh-pill{margin:0 0 20px!important;padding:5px 12px!important;background:rgba(43,43,48,.72)!important}
+:root:not(#a):not(#b) body .fh .fh-pill span,:root:not(#a):not(#b) body .fh .fh-pill b,:root:not(#a):not(#b) body .fh .fh-pill a{font-size:13px!important;color:#BDBDC3!important}
+:root:not(#a):not(#b) body .fh h1{font-size:36px!important;line-height:1.25!important;letter-spacing:-.025em!important;color:#fff!important}
+:root:not(#a):not(#b) body .fh .fh-p{margin-top:16px!important;font-size:15px!important;line-height:1.6!important;letter-spacing:-.01em!important;color:#BDBDC3!important}
+:root:not(#a):not(#b) body .fh .fh-p .s{display:block!important;text-wrap:balance!important}
+:root:not(#a):not(#b) body .fh .fh-p .s+.s{margin-top:2px!important}
+:root:not(#a):not(#b) body .fh .fh-f{display:block!important;padding:28px 20px 32px!important;text-align:left!important}
+:root:not(#a):not(#b) body .fh .fh-f div{display:grid!important;grid-template-columns:86px minmax(0,1fr)!important;align-items:baseline!important;padding:0!important}
+:root:not(#a):not(#b) body .fh .fh-f div+div{margin-top:12px!important}
+:root:not(#a):not(#b) body .fh .fh-f div::before{content:none!important}
+:root:not(#a):not(#b) body .fh .fh-f dt{font-size:13px!important;line-height:24px!important;color:#9D9DA4!important}
+:root:not(#a):not(#b) body .fh .fh-f dd{margin:0!important;font-size:15px!important;line-height:24px!important;letter-spacing:-.015em!important;font-weight:600!important;color:#F2F2F2!important;text-wrap:pretty!important}
+:root:not(#a):not(#b) body #ix-hd{left:20px!important;right:20px!important;--hx:20px!important}
+:root:not(#a):not(#b) body .fh{--w:max(500px,133.4vw)!important;--ar:1.2!important;--sx:.6251!important;--sy:.575!important}
+}
