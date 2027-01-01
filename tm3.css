@@ -56,4 +56,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root:not(#a):not(#b) body #festival .ximp-txt.ximp-txt{padding:0!important}
 :root:not(#a):not(#b) body .xcat .xcat-all{margin-left:20px!important;margin-right:20px!important}
 :root:not(#a):not(#b) body .xcat figcaption{font-size:15px!important;line-height:1.6!important;font-weight:400!important;letter-spacing:-.01em!important;color:#9D9DA4!important;color:#F2F2F2!important}
+:root:not(#a):not(#b) body .dir.dir{margin-top:96px!important;padding-top:64px!important;padding-bottom:64px!important}
+:root:not(#a):not(#b) body .ximp#main-banner .ximp-txt.ximp-txt{padding-left:0!important;padding-right:0!important;margin-left:20px!important;margin-right:20px!important}
 }
