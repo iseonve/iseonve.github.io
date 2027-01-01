@@ -695,6 +695,7 @@ body .mlg{display:none!important}
 :root:not(#a):not(#b) body #test .ba.ba .bap .tg1{color:var(--ac-2)!important}
 :root:not(#a):not(#b) body #test .ba.ba .bap .scw{width:100%!important;max-width:none!important;margin:0!important;position:relative!important}
 :root:not(#a):not(#b) body .ch .sbtabs button{height:44px!important;border-radius:22px!important}
+:root:not(#a):not(#b) body .ch .rvl{margin-top:24px!important}
 :root:not(#a):not(#b) body .fh{--w:172vw!important;--ar:1.1736!important;--sx:.5!important;--sy:.645!important;--pt:342px!important}
 :root:not(#a):not(#b) body .stage .phone{max-width:220px!important}
 :root:not(#a):not(#b) body .ch .cs.dvC .dwrap,:root:not(#a):not(#b) body .ch .cs.dvG .dwrap,:root:not(#a):not(#b) body .ch .cs.dvM .dwrap,:root:not(#a):not(#b) body .ch .cs.dvF .dwrap,:root:not(#a):not(#b) body .ch .cs.dvU .dwrap,:root:not(#a):not(#b) body .ch .cs.dvP .dwrap,:root:not(#a):not(#b) body .ch .cs.rvw2 .dwrap,:root:not(#a):not(#b) body .ch .cs.dfk .dwrap{padding-top:64px!important}

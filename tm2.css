@@ -696,4 +696,5 @@ body .mlg{display:none!important}
 :root:not(#a):not(#b) body #test .ba.ba .bap .tg1{color:var(--ac-2)!important}
 :root:not(#a):not(#b) body #test .ba.ba .bap .scw{width:100%!important;max-width:none!important;margin:0!important;position:relative!important}
 :root:not(#a):not(#b) body .ch .sbtabs button{height:44px!important;border-radius:22px!important}
+:root:not(#a):not(#b) body .ch .rvl{margin-top:24px!important}
 }
