@@ -323,6 +323,7 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="cursor.css?v=1">
 <style id="toc-room">@media (max-width:1379px){.toc{display:none!important}}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200&amp;display=swap">
 <link rel="stylesheet" href="next12.css?v=e6abea38">
+<link rel="stylesheet" href="m4.css?v=8dd801bc">
 </head>
 <body>
 <!-- 공통 헤더: <body> 바로 다음에. 페이지마다 바꿀 곳은 .ix-role 한 줄뿐 -->
@@ -335,11 +336,11 @@ a{color:inherit;text-decoration:none}
 <section class="ch cs" id="overview">
 <header class="fh" id="fh" style="--fa:#7DB0FF;--fr:125,176,255;--cx:552">
 <div class="fh-ph">
-<picture><source media="(max-width:860px)" srcset="img/landit/hero-study-m.webp?v=c54e1852"><img class="fh-bg" src="img/landit/hero-study.webp?v=b9253b54" width="2880" height="1222" alt="밤, 스탠드 불빛 아래에서 책과 노트를 펴고 시험을 준비하는 수험생의 뒷모습. 연출한 이미지입니다" decoding="async" fetchpriority="high"></picture><span class="fh-sh" aria-hidden="true"></span>
+<picture><source media="(max-width:860px)" srcset="img/landit/hero-study-m2.webp?v=c77b612e"><img class="fh-bg" src="img/landit/hero-study.webp?v=b9253b54" width="2880" height="1222" alt="밤, 스탠드 불빛 아래에서 책과 노트를 펴고 시험을 준비하는 수험생의 뒷모습. 연출한 이미지입니다" decoding="async" fetchpriority="high"></picture><span class="fh-sh" aria-hidden="true"></span>
 <div class="fh-in">
 <div class="fh-pill"><span><i></i>랜드잇 웹사이트 메인 디자인</span><a href="https://www.land-it.co.kr" target="_blank" rel="noopener">운영 중인 사이트 ↗</a></div>
 <h1><span class="l"><span style="--d:.1s">학원의 <em>첫 화면,</em></span></span><span class="l"><span style="--d:.22s">새로 그렸습니다.</span></span></h1>
-<p class="fh-p">랜드잇은 감정평가사 시험을 준비하는 학원입니다. 메인 페이지를 새로 디자인했고, 지금도 그 화면으로 운영되고 있습니다.</p>
+<p class="fh-p"><span class="s">랜드잇은 감정평가사 시험을 준비하는 학원입니다.</span> <span class="s">메인 페이지를 새로 디자인했고, 지금도 그 화면으로 운영되고 있습니다.</span></p>
 </div>
 </div>
 <dl class="fh-f"><div><dt>회사</dt><dd>(주)랜드잇</dd></div><div><dt>기간</dt><dd>2026.03 – 2026.08</dd></div><div><dt>역할</dt><dd>웹 디자인</dd></div><div><dt>한 일</dt><dd>메인&nbsp;· 상세 페이지&nbsp;· 유튜브 썸네일</dd></div></dl>
@@ -419,7 +420,7 @@ addEventListener("pointerdown",()=>c.classList.add("dn"));addEventListener("poin
   mb.addEventListener('click', function () { setMenu(!document.body.classList.contains('ix-menu')); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
-  function spy() { document.body.classList.toggle('ix-scrolled', scrollY > 120); }
+  function spy() { document.body.classList.toggle('ix-scrolled', scrollY > (innerWidth > 760 ? 120 : 6)); }
   addEventListener('scroll', spy, { passive: true }); spy();
 })();
 </script>

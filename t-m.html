@@ -1,7 +1,7 @@
 <!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>measure</title><style>body{margin:0;font:12px/1.4 monospace;background:#fff;color:#000}pre{white-space:pre-wrap;margin:8px}iframe{border:0;position:absolute;left:-3000px;top:0}</style><pre id="o">loading</pre><script>
 const q=new URLSearchParams(location.search),W=+q.get("w")||375,H=+q.get("h")||812,P=q.get("p"),M=q.get("m")||"all",G=+q.get("g")||120,o=document.getElementById("o");
 const sleep=t=>new Promise(r=>setTimeout(r,t));
-const f=document.createElement("iframe");f.width=W;f.height=H;f.src=P;document.body.append(f);
+const f=document.createElement("iframe");f.width=W;f.height=H;f.src=P;const hd=document.createElement("div");hd.setAttribute("aria-hidden","true");hd.inert=true;hd.append(f);setTimeout(()=>document.body.append(hd),400);
 const nm=e=>{let s=e.tagName.toLowerCase();if(e.id)s+="#"+e.id;if(e.classList&&e.classList.length)s+="."+[...e.classList].slice(0,3).join(".");return s};
 const path=(e,n=3)=>{const a=[];while(e&&e.tagName!="BODY"&&a.length<n){a.unshift(nm(e));e=e.parentElement}return a.join(">")};
 f.onload=async()=>{try{const w=f.contentWindow,d=w.document;const st=d.createElement("style");st.textContent="::-webkit-scrollbar{display:none!important}html{scroll-behavior:auto!important}";d.head.append(st);await sleep(1200);

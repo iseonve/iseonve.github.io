@@ -131,6 +131,7 @@
 <link rel="stylesheet" href="cursor.css?v=1">
 <style id="toc-room">@media (max-width:1379px){.toc{display:none!important}}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200&amp;display=swap">
 <link rel="stylesheet" href="next12.css?v=e6abea38">
+<link rel="stylesheet" href="m1.css?v=19a68376">
 </head>
 <body>
 <div class="progress" id="prog" aria-hidden="true"></div>
@@ -153,7 +154,7 @@
 <div class="fh-in">
 <div class="fh-pill"><span><i></i>개인정보 보호 ON</span><b>ChatGPT 기능 제안</b></div>
 <h1><span class="l"><span style="--d:.1s">AI 속 내 <em>개인정보,</em></span></span><span class="l"><span style="--d:.22s"><em>내가</em> 컨트롤합니다.</span></span></h1>
-<p class="fh-p">AI에 질문을 쓰다 보면 이름이나 회사 이름 같은 개인정보가 함께 들어갑니다. 보내기 전에 개인정보를 확인하고, 처리 방법을 직접 고를 수 있는 기능을 기획했습니다.</p>
+<p class="fh-p"><span class="s">AI에 질문을 쓰다 보면 이름이나 회사 이름 같은 개인정보가 함께 들어갑니다.</span> <span class="s">보내기 전에 개인정보를 확인하고, 처리 방법을 직접 고를 수 있는 기능을 기획했습니다.</span></p>
 </div>
 </div>
 <dl class="fh-f"><div><dt>키워드</dt><dd>개인정보 보호&nbsp;· 사용자 선택권</dd></div><div><dt>프로젝트 유형</dt><dd>UX/UI 콘셉트</dd></div><div><dt>과정</dt><dd>Double Diamond</dd></div><div><dt>참여자</dt><dd>인터뷰 4명&nbsp;· <span style="white-space:nowrap">사용성 테스트 5명</span></dd></div></dl>
@@ -1154,7 +1155,7 @@ html body .hdr.hs .hnow,html body .hdr.hs.lt .hnow{color:#9D9DA4!important}html 
   mb.addEventListener('click', function () { setMenu(!document.body.classList.contains('ix-menu')); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
-  function spy() { document.body.classList.toggle('ix-scrolled', scrollY > 120); }
+  function spy() { document.body.classList.toggle('ix-scrolled', scrollY > (innerWidth > 760 ? 120 : 6)); }
   addEventListener('scroll', spy, { passive: true }); spy();
 })();
 </script>

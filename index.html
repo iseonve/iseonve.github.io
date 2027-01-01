@@ -938,6 +938,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
 <link rel="stylesheet" href="nav.css?v=21">
 <link rel="stylesheet" href="hd.css?v=0f2375bc">
 <link rel="stylesheet" href="cursor.css?v=1">
+<link rel="stylesheet" href="m5.css?v=10f5f266">
 </head>
 <body>
 <div id="root"></div>
@@ -1021,7 +1022,7 @@ setTimeout(function(){document.documentElement.classList.add('mp-ready')},4000);
         [['ix-works'], ['about'], ['foot']].forEach(function (a) { var el = a[0] === 'foot' ? document.querySelector('footer.foot') : document.getElementById(a[0]); if (el && el.getBoundingClientRect().top + scrollY < y) on = a[0]; });
         [].forEach.call(tk.children, function (a) { a.classList.toggle('on', a.dataset.t === on); });
         hud.style.opacity = scrollY > 120 ? '0' : '';
-        document.body.classList.toggle('ix-scrolled', scrollY > 120);
+        document.body.classList.toggle('ix-scrolled', scrollY > (innerWidth > 760 ? 120 : 6));
         requestAnimationFrame(spy);
       })();
     }

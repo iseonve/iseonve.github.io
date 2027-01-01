@@ -686,6 +686,7 @@ html body .hdr.hs .hnow b,html body .hdr.hs.lt .hnow b{color:#F2F2F2!important}
 <link rel="stylesheet" href="cursor.css?v=1">
 <style id="toc-room">@media (max-width:1379px){.toc{display:none!important}}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200&amp;display=swap">
 <link rel="stylesheet" href="next12.css?v=e6abea38">
+<link rel="stylesheet" href="m3.css?v=57b58295">
 </head>
 <body>
 <header id="ix-hd" class="ix-photo"><div class="brand"><a class="logo" href="index.html" aria-label="iseo Kim, home"><b>i</b>seo Kim</a><span class="ix-role">Project 03<i>/</i>Lotte Web</span></div><div class="ix-hr"><span class="ix-place">Seoul / KR</span><button type="button" id="ix-mb" aria-expanded="false" aria-controls="ix-menu"><span class="ix-mt">Menu</span><span class="ix-mc" aria-hidden="true"></span></button></div></header>
@@ -696,7 +697,7 @@ html body .hdr.hs .hnow b,html body .hdr.hs.lt .hnow b{color:#F2F2F2!important}
 <div class="fh-in">
 <div class="fh-pill"><span><i></i>롯데 통합운영팀</span><b>웹사이트 디자인 · 운영</b></div>
 <h1><span class="l"><span style="--d:.1s">롯데의 <em>시즌</em>을,</span></span><span class="l"><span style="--d:.22s">화면으로 열었습니다.</span></span></h1>
-<p class="fh-p">시즌 페스티벌과 카드사&nbsp;·&nbsp;통신사 제휴 프로모션을 오픈 일정에 맞춰 디자인했습니다. 롯데 계열 사이트를 PC와 모바일로 함께 운영했습니다.</p>
+<p class="fh-p"><span class="s">시즌 페스티벌과 카드사&nbsp;·&nbsp;통신사 제휴 프로모션을 오픈 일정에 맞춰 디자인했습니다.</span> <span class="s">롯데 계열 사이트를 PC와 모바일로 함께 운영했습니다.</span></p>
 </div>
 </div>
 <dl class="fh-f"><div><dt>소속</dt><dd>이트라이브</dd></div><div><dt>기간</dt><dd>2023.08 – 2026.03</dd></div><div><dt>한 일</dt><dd>페스티벌&nbsp;· 프로모션&nbsp;· 기업&nbsp;사이트</dd></div><div><dt>사이트</dt><dd>롯데월드&nbsp;· 서울스카이&nbsp;· 롯데물산</dd></div></dl>
@@ -923,7 +924,7 @@ html body .hdr.hs .hnow,html body .hdr.hs.lt .hnow{color:#9D9DA4!important}html 
   mb.addEventListener('click', function () { setMenu(!document.body.classList.contains('ix-menu')); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
-  function spy() { document.body.classList.toggle('ix-scrolled', scrollY > 120); }
+  function spy() { document.body.classList.toggle('ix-scrolled', scrollY > (innerWidth > 760 ? 120 : 6)); }
   addEventListener('scroll', spy, { passive: true }); spy();
 })();
 </script>
