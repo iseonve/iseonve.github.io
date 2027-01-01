@@ -1018,4 +1018,9 @@ body .mlg{display:none!important}
 :root:not(#a):not(#b) body .ch .htbl td:nth-child(n+2){display:block!important;position:relative!important;padding-left:104px!important}
 :root:not(#a):not(#b) body .ch .htbl td:nth-child(n+2)::before{position:absolute!important;left:0!important;top:4px!important}
 :root:not(#a):not(#b) body .ch .htbl .tag{display:block!important}
+:root:not(#a):not(#b) body .ch .hyp .hyt em{white-space:nowrap!important}
+:root:not(#a):not(#b) body .ch .rsq .rqm{justify-content:flex-start!important;gap:10px!important;text-align:left!important}
+:root:not(#a):not(#b) body .ch .rsq .rqm *{margin:0!important;padding:0!important}
+:root:not(#a):not(#b) body .ch .rsq .rqm::before{content:none!important}
+:root:not(#a):not(#b) body .ch .rsq blockquote,:root:not(#a):not(#b) body .ch .rsq blockquote *{text-wrap:pretty!important}
 }
