@@ -788,21 +788,21 @@ html body .hdr.hs .hnow b,html body .hdr.hs.lt .hnow b{color:#F2F2F2!important}
   </div>
   <article class="fst-r">
     <div class="fst-t" data-r><em>SPRING</em><h4>포켓몬 스프링 캠프</h4><span>03.02 — 05.25</span></div>
-    <div class="fst-s" data-r style="--t:12s">
+    <div class="fst-s" data-r style="--t:14s">
       <div class="safari fst-pc"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">adventure.lotteworld.com</div><div></div></div><div class="view"><img decoding="async" src="img/pj03/fest-pokemon-pc.webp?v=ce7b390b" alt="포켓몬 스프링 캠프 PC 화면"></div></div>
       <div class="iphone fst-ph"><div class="scr"><div class="sb"><b>9:41</b><i></i></div><div class="feed"><img decoding="async" src="img/pj03/fest-pokemon-mo.webp?v=ccd972a3" alt="포켓몬 스프링 캠프 모바일 화면"></div></div></div>
     </div>
   </article>
   <article class="fst-r">
     <div class="fst-t" data-r><em>HALLOWEEN</em><h4>다크문 월드</h4><span>09.07 — 11.17</span></div>
-    <div class="fst-s" data-r style="--t:26s">
+    <div class="fst-s" data-r style="--t:36s">
       <div class="safari fst-pc"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">adventure.lotteworld.com</div><div></div></div><div class="view"><img decoding="async" src="img/pj03/fest-doll-pc.webp?v=0fd0b4b1" alt="다크문 월드 PC 화면"></div></div>
       <div class="iphone fst-ph"><div class="scr"><div class="sb"><b>9:41</b><i></i></div><div class="feed"><img decoding="async" src="img/pj03/fest-doll-mo.webp?v=a7976eef" alt="다크문 월드 모바일 화면"></div></div></div>
     </div>
   </article>
   <article class="fst-r">
     <div class="fst-t" data-r><em>COLLABO</em><h4>메이플스토리 인 롯데월드</h4><span>03.14 — 06.14</span></div>
-    <div class="fst-s" data-r style="--t:22s">
+    <div class="fst-s" data-r style="--t:30s">
       <div class="safari fst-pc"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="url">adventure.lotteworld.com</div><div></div></div><div class="view"><img decoding="async" src="img/pj03/fest-maple-pc.webp?v=542c207e" alt="메이플스토리 인 롯데월드 PC 화면"></div></div>
       <div class="iphone fst-ph"><div class="scr"><div class="sb"><b>9:41</b><i></i></div><div class="feed"><img decoding="async" src="img/pj03/fest-maple-mo.webp?v=e5506344" alt="메이플스토리 인 롯데월드 모바일 화면"></div></div></div>
     </div>
@@ -1106,10 +1106,12 @@ html body footer.end small,html body footer.end a span{font-family:"JetBrains Mo
 .fst-s{position:relative;padding-bottom:calc(5*var(--u))}
 .fst-pc{width:calc(54*var(--u));border-radius:12px}
 .fst-pc .view{--h:calc(33*var(--u) - 30px);cursor:default}
-@keyframes fstroll{0%,5%{transform:translateY(0)}52%,56%{transform:translateY(min(0px,100cqh - 100%))}100%{transform:translateY(0)}}
+/* 처음부터 같은 속도로 움직이고, 마우스를 올려도 멈추지 않는다 */
+@keyframes fstroll{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.3,.33,.75,.95)}48%,51%{transform:translateY(min(0px,100cqh - 100%));animation-timing-function:cubic-bezier(.3,.15,.7,.85)}99%,100%{transform:translateY(0)}}
+.fst-s[data-r]{transition:opacity .25s ease;transform:none}
 .fst-s .view img,.iphone.fst-ph .feed img{display:block;transition:none;animation:none}
-.fst-s.run .view img,.fst-s.run .iphone.fst-ph .feed img{animation:fstroll var(--t,20s) cubic-bezier(.4,.1,.6,.9) infinite;will-change:transform}
-.safari.fst-pc:hover .view img{transform:none}.fst-s:hover .view img,.fst-s:hover .feed img{animation-play-state:paused!important}
+.fst-s.run .view img,.fst-s.run .iphone.fst-ph .feed img{animation:fstroll var(--t,20s) infinite;will-change:transform}
+.safari.fst-pc:hover .view img{transform:none}.fst-s.run:hover .view img,.fst-s.run:hover .feed img{animation-play-state:running!important}
 .iphone.fst-ph{position:absolute;right:0;bottom:0;width:calc(14*var(--u));box-shadow:0 0 0 1px #3A3A3E,0 0 0 2px #B9B9BF,0 0 0 2.6px #6E6E74,0 30px 60px rgba(0,0,0,.5)}
 .xsea{padding-bottom:0}
 @media (max-width:900px){
@@ -1145,8 +1147,8 @@ body:not(.ix-menu) #ix-hd.ix-red .logo b{color:#fff}
 <script>
 /* 페스티벌: 화면에 들어온 세트만 맨 위에서부터 움직인다. 큰 그림은 미리 풀어 둔다 */
 (function(){var a=[].slice.call(document.querySelectorAll('.fst-s'));if(!a.length)return;
-var near=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;near.unobserve(e.target);e.target.querySelectorAll('img').forEach(function(i){if(i.decode)i.decode().catch(function(){})})})},{rootMargin:'1200px 0px'});
-var on=new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.25)e.target.classList.add('run');else if(!e.isIntersecting)e.target.classList.remove('run')})},{threshold:[0,.25]});
+var near=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;near.unobserve(e.target);e.target.querySelectorAll('img').forEach(function(i){if(i.decode)i.decode().catch(function(){})})})},{rootMargin:'2400px 0px'});
+var on=new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.06)e.target.classList.add('run','in');else if(!e.isIntersecting)e.target.classList.remove('run')})},{threshold:[0,.06]});
 a.forEach(function(x){near.observe(x);on.observe(x)})})();
 </script>
 <style id="lotte-order">

@@ -333,7 +333,7 @@ a{color:inherit;text-decoration:none}
 </nav>
 <section class="ch cs" id="overview">
 <header class="fh" id="fh" style="--fa:#7DB0FF;--fr:125,176,255;--cx:552">
-<picture><source media="(max-width:860px)" srcset="img/landit/hero-m-t.webp?v=f2596c37"><img class="fh-bg" src="img/landit/hero-desk2.webp?v=6b2a9056" width="3802" height="1613" alt="밤, 스탠드가 켜진 공부 책상 위 모니터에 랜드잇 메인 페이지가 떠 있는 모습. 화면은 실제 페이지이고 책상은 연출한 이미지입니다" decoding="async" fetchpriority="high"></picture><span class="fh-sh" aria-hidden="true"></span>
+<picture><source media="(max-width:860px)" srcset="img/landit/hero-study-m-t.webp?v=c54e1852"><img class="fh-bg" src="img/landit/hero-study.webp?v=b6046d9f" width="2880" height="1222" alt="밤, 스탠드 불빛 아래에서 책과 노트를 펴고 시험을 준비하는 수험생의 뒷모습. 연출한 이미지입니다" decoding="async" fetchpriority="high"></picture><span class="fh-sh" aria-hidden="true"></span>
 <div class="fh-in">
 <div class="fh-pill"><span><i></i>랜드잇 웹사이트 메인 디자인</span><a href="https://www.land-it.co.kr" target="_blank" rel="noopener">운영 중인 사이트 ↗</a></div>
 <h1><span class="l"><span style="--d:.1s">학원의 <em>첫 화면,</em></span></span><span class="l"><span style="--d:.22s">새로 그렸습니다.</span></span></h1>
@@ -683,7 +683,7 @@ html body .cs-hero .hcard .hin a.hstatus i{width:8px!important;height:8px!import
 #event .ev4 img{display:block;width:100%;height:auto;aspect-ratio:1/1.49;object-fit:cover;object-position:50% 0;border-radius:12px}
 #event .ev4 .po img{aspect-ratio:1160/1398}
 #event .ev4 li.hs{flex-grow:625}#event .ev4 .hs img{aspect-ratio:1/1.6}
-#event .ev4 li.hs+li{flex-grow:578}#event .ev4 .hs+li img{aspect-ratio:1/1.73}
+#event .ev4 li.hs+li{flex-grow:565}#event .ev4 .hs+li img{aspect-ratio:1/1.77}
 #event .ev4 b{padding:16px 8px 20px;font-size:16px}
 @media (max-width:1100px){#event .fcs.fcs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){
@@ -696,6 +696,13 @@ html body .cs-hero .hcard .hin a.hstatus i{width:8px!important;height:8px!import
  #event .ev4 b{padding:12px 4px 14px;font-size:14px}
 }
 </style>
+<style id="lstudy">
+/* 2027-01-01: 첫 화면 사진은 공부하는 수험생(연출 이미지). 책이 글 오른쪽에서 시작하고 사진이 화면 끝까지 찬다 */
+body .cs-hero .hdesk.hdesk img{aspect-ratio:2880/1222}
+@media (min-width:861px){body .cs-hero .hdesk.hdesk img{--ih:max(var(--H)*1.01,100vw/2.357,620px);--iw:calc(var(--ih)*2.357);top:0;bottom:auto;left:clamp(100vw - var(--iw),max(32px,50vw - 600px) + 372px - var(--iw)*.335,0px)}}
+@media (max-width:860px){body .cs-hero .hdesk.hdesk img{--iw:max(232vw,760px);width:var(--iw);height:auto;top:0;left:calc(50vw - var(--iw)*.61)}body .cs-hero .hdesk.hdesk{height:min(98vw,520px)}}
+</style>
+
 <style id="first">
 /* 첫 화면 (네 페이지 같은 틀). 사진은 화면의 78%라 아래에 Overview가 보이고, 글은 모두 사진 안에.
    위계: 제목 > 설명 > 키워드 > 알약 */
@@ -734,7 +741,9 @@ html body .cs-hero .hcard .hin a.hstatus i{width:8px!important;height:8px!import
 .fh+*.fh-n{padding-top:40px!important}
 }
 @media (max-width:374px){.fh{--pt:588px;--H:clamp(732px,87svh,810px)}}
-@media (min-width:861px){.fh .fh-bg{--ih:max(860px,var(--H)*1.24,100vw/2.35);height:var(--ih);width:auto;top:0;left:clamp(100vw - var(--ih)*2.357,var(--tr) + 76px - var(--ih)*1.1149,0px)}}
+@media (min-width:861px){.fh .fh-bg{--ih:max(var(--H)*1.01,100vw/2.357);height:var(--ih);width:auto;top:0;left:clamp(100vw - var(--ih)*2.357,max(32px,50vw - 600px) + 400px - var(--ih)*2.357*.335,0px)}}
+/* 폰: 책과 손이 글 아래에 */
+@media (max-width:860px){.fh .fh-bg.fh-bg{--w:max(163vw,var(--H)*.76);width:var(--w)!important;height:auto!important;left:calc(50vw - var(--w)*.452)!important;top:max(var(--pt) - 8px - var(--w)*.9877,var(--H) - var(--w)*1.339)!important}}
 /* Overview가 사진 바로 아래에서 보이게: 멈춰 서는 화면의 위쪽 여백만큼 당김 */
 .fh{z-index:3}@media (min-width:861px){.js .fh+.ovw.ovw{margin-top:calc(110px - 23.5svh);padding-top:0!important}}@media (max-width:860px){.fh{--H:clamp(736px,90svh,830px)}.js .fh+.ovw.ovw{margin-top:-26px;padding-top:0!important}}
 </style>
