@@ -45,8 +45,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root:not(#a):not(#b) body #ix-foot .ix-links strong{font-size:14px!important}
 :root:not(#a):not(#b) body #ix-foot .ix-links small,:root:not(#a):not(#b) body #ix-foot .ix-links .ix-ar{font-size:13px!important;color:#9D9DA4!important}
 :root:not(#a):not(#b) body footer.foot .fbar,:root:not(#a):not(#b) body footer.foot .fbar span,:root:not(#a):not(#b) body footer.foot .fbar a{font-size:13px!important;letter-spacing:.08em!important}
-:root:not(#a):not(#b) body #ix-works{padding-bottom:120px!important}
-:root:not(#a):not(#b) body #page #about.panel{padding-top:88px!important;padding-bottom:88px!important}
+:root:not(#a):not(#b) body #ix-works{padding-bottom:32px!important}
+:root:not(#a):not(#b) body #page #about.panel{padding-top:88px!important;padding-bottom:56px!important}
 :root:not(#a):not(#b) body #ix-works .ix-card .ix-hd{margin-top:24px!important}
 :root:not(#a):not(#b) body #ix-works .ix-side{gap:16px!important;padding-bottom:0!important}
 :root:not(#a):not(#b) body #ix-ab.ix-vj .ix-jg{gap:48px!important}
