@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>text check</title><style>iframe{position:absolute;left:0;top:0;opacity:.01;pointer-events:none}pre{white-space:pre-wrap;font:12px sans-serif;position:relative;background:#fff}</style><pre id="o">wait</pre><script>
+/* q=페이지(PC)  m=페이지(폰) : 같은 구역의 PC 글이 폰에 다 보이는지 */
+const q=new URLSearchParams(location.search),P=q.get("q"),M=q.get("m")||P,A=q.get("a")||1,W=+q.get("w")||375;
+const mk=(u,w,h)=>new Promise(r=>{const f=document.createElement("iframe");f.width=w;f.height=h;f.inert=true;f.setAttribute("aria-hidden","true");f.src=u+"?a="+A;f.onload=()=>setTimeout(()=>r(f),4500);document.body.append(f)});
+const N=s=>s.replace(/[\s\u2060\u200b\ufe0e\ufe0f\u00a0]/g,"");
+function grab(f){const w=f.contentWindow,D=w.document,out={};const vis=new Map();
+ const V=e=>{if(!e||e===D.body)return true;if(vis.has(e))return vis.get(e);const c=w.getComputedStyle(e);let v=c.display!=="none"&&c.visibility!=="hidden"&&V(e.parentElement);if(v&&!e.closest("svg")){if(c.clip==="rect(0px, 0px, 0px, 0px)"||c.clipPath==="inset(50%)"||parseFloat(c.fontSize)<2)v=false}vis.set(e,v);return v};
+ D.querySelectorAll("main section.ch, section.ch, nav.nxp").forEach((s,k)=>{const a=[],id=s.id||"next";
+  const t=D.createTreeWalker(s,5);let n;while(n=t.nextNode()){if(n.nodeType===3){const x=N(n.data);if(x&&!/^(SCRIPT|STYLE|TITLE|DESC|DEFS)$/i.test(n.parentElement.tagName)&&V(n.parentElement))a.push([x,n.parentElement])}else if(!n.closest("svg"))for(const p of["::before","::after"]){const c=w.getComputedStyle(n,p).content;if(c&&c[0]==='"'&&V(n)&&w.getComputedStyle(n,p).display!=="none"){const x=N(c.slice(1,-1));if(x)a.push([x,n])}}}
+  out[id]=a});return out}
+const cnt=(h,n)=>{let c=0,i=0;while((i=h.indexOf(n,i))>-1){c++;i+=n.length}return c};
+const path=e=>{const r=[];while(e&&!e.matches("section.ch,nav.nxp")&&r.length<5){r.push(e.tagName.toLowerCase()+(e.classList.length?"."+[...e.classList].slice(0,2).join("."):""));e=e.parentElement}return r.reverse().join(" ")};
+addEventListener("load",async()=>{const [p,m]=await Promise.all([mk(P,1440,900),mk(M,W,812)]);const a=grab(p),b=grab(m),L=[];let miss=0,few=0;
+ for(const id in a){const J=(b[id]||[]).map(x=>x[0]).join(""),JP=a[id].map(x=>x[0]).join(""),seen=new Set;L.push(`## ${id}  PC 글 ${a[id].length}조각 ${JP.length}자 / 폰 ${(b[id]||[]).length}조각 ${J.length}자`);
+  for(const [x,e] of a[id]){if(seen.has(x))continue;seen.add(x);const c=cnt(J,x),d=cnt(JP,x);if(!c){miss++;L.push(`  없음: ${x}   <${path(e)}>`)}else if(c<d&&x.length>1){few++;if(q.get("f"))L.push(`  적음 ${c}<${d}: ${x}   <${path(e)}>`)}}}
+ document.getElementById("o").textContent=`${P} → ${M} (${W})  빠진 글 ${miss}개, 횟수가 적은 글 ${few}개\n`+L.join("\n")},{once:true});
+</script>
