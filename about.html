@@ -373,7 +373,7 @@ html:root body#top .ft .hlogo{font-size:24px!important;font-weight:400;letter-sp
 .fg{--u:10px;--u:round(.95vw,1px);bottom:calc(100% + 6.8vw)}.fg i{width:calc(var(--u) - 1px);height:calc(var(--u) - 1px)}
 /* 인터뷰 사진: 내려오는 선의 왼쪽 */
 @media (min-width:761px){html body #s1b{--h:min(calc(var(--pw)/.74),calc(100vh - 13.58vw - 40px));--pw:var(--c);left:calc(var(--g) + var(--s));top:13.58vw;width:var(--pw);height:var(--h)}html body #s1b img{object-position:50% 0}
-html body #s1a,html body #p2,html body .s1t{left:calc(var(--g) + var(--s)*2.5)!important}html body #s1a{width:var(--c)}}
+html body #s1a,html body #p2,html body .s1t{left:calc(var(--g) + var(--s)*2.5)!important}html body #s1a{width:calc(var(--s)*1.5 - var(--gp))}}
 @media (min-width:761px) and (max-width:1099px){html body #s1a,html body #p2,html body .s1t{left:calc(var(--g) + var(--s)*2.5)!important}html body #s1a{width:calc(var(--s)*1.5 - var(--gp))}}
 @media (min-width:761px) and (orientation:portrait){html body #s1b{--pw:calc(var(--s)*1.5 - var(--gp));left:calc(var(--g) + var(--s)*.5)}}
 /* 영어 제목의 핵심 단어: 첫 제목의 GET STUCK.과 같은 핑크 */
@@ -404,8 +404,9 @@ html{scroll-padding-top:72px}@media (max-width:760px){html{scroll-padding-top:60
 @media (prefers-reduced-motion:reduce){.mh,.mh::before{transition:none}}
 .mbr{display:none}@media (max-width:760px){.mbr{display:inline}#hw{scroll-margin-top:28px}}
 /* 구역 사이 간격 */
-.bl{display:block;width:100vw;height:77px;margin-top:200px}html body .pz{margin-top:87px}html:root body#top .pz h2.pz-t.pz-t{font-size:66px!important}@media (max-width:1099px){html:root body#top .pz h2.pz-t.pz-t{font-size:47px!important}}
-@media (max-width:760px){.bl{height:45px;margin-top:132px}html body .pz{margin-top:66px}.trk>h2#hw{margin-top:120px}html:root body#top .pz .pz-t{top:calc(var(--pt) - 64px)}}
+.bl{display:block;width:100vw;height:77px;margin-top:220px}html body .pz{margin-top:67px}html:root body#top .pz h2.pz-t.pz-t{font-size:66px!important}@media (max-width:1099px){html:root body#top .pz h2.pz-t.pz-t{font-size:47px!important}}
+@media (max-width:760px){.bl{height:45px;margin-top:144px}html body .pz{margin-top:54px}.trk>h2#hw{margin-top:120px}html:root body#top .pz .pz-t{top:calc(var(--pt) - 64px)}}
+.wl{display:block;margin-top:16px;color:#ededed}@media (max-width:1099px){html body#top .bd:has(.wl){line-height:1.6!important}.wl{margin-top:10px}}@media (max-width:760px){html body #p2{margin-top:18px}html body#top .bd:has(.wl){line-height:1.75!important}.wl{margin-top:16px}}
 .dn-l{height:calc(300px + var(--dx,0px))}
 @media (min-width:761px) and (orientation:portrait){.dn-l{height:230px}}
 @media (max-width:760px){.dn-l{height:246px}
@@ -456,12 +457,12 @@ html body .pz-line b{left:-6px;width:13px;height:13px;margin-top:-6px;border-rad
     <a class="pill" id="pill" href="#hw">How I work <i>↓</i></a>
     <div class="fly" id="fly" aria-hidden="true"></div>
    </div>
-   <div class="s1t"><p class="bd fd" id="p1">화면을 그리기 전에 먼저 이야기를 듣고,<br>사용자가 어디서 멈추는지 찾습니다.</p></div><p class="bd fd" id="p2">그렇게 찾은 멈춘 순간을,<br>끝까지 지나갈 수 있는 화면으로 잇습니다.</p>
-   <div class="ph fd s1p" id="s1a" style="top:10.6%;height:9.65%"><img src="img/about/s1a.webp" alt="사용성 테스트를 기록하는 김이서"></div>
+   <p class="bd fd" id="p2">화면을 그리기 전에,<br>먼저 사람들의 이야기를 듣습니다.</p>
+   <div class="ph fd s1p" id="s1a" style="top:10.6%;height:14%"><img src="img/about/s1a.webp" alt="사용성 테스트를 기록하는 김이서"></div>
    <div class="ph fd s1p" id="s1b"><img src="img/about/s1b-2.webp" alt="인터뷰하는 김이서"></div>
 
    <h2 class="hd fd s2" style="left:calc(100vw + var(--g) + var(--s)*0);top:12.195%">Who <span class="pk">I am</span></h2>
-   <p class="bd fd s2" style="left:calc(100vw + var(--g) + var(--s)*0);top:17.683%;width:25%;line-height:1.75">화면을 그리기 전에 먼저 <br class="mbr">사람들의 이야기를 듣습니다.<br>들은 이야기를 잘게 나누어, <br class="mbr">사용자가 멈추는 곳을 찾습니다.<br>갈 수 있는 길을 여러 개 그려&nbsp;보고, <br class="mbr">끊긴 곳을 다시 잇습니다.</p>
+   <p class="bd fd s2" style="left:calc(100vw + var(--g) + var(--s)*0);top:17.683%;width:25%;line-height:1.75">들은 이야기를 잘게 나누어 <br class="mbr">사용자가 멈추는 곳을 찾고,<br>갈 수 있는 길을 여러 개 그려&nbsp;봅니다.<span class="wl">그렇게 찾은 멈춘 순간을,<br>끝까지 지나갈 수 있는 화면으로 잇습니다.</span></p>
    <div class="ph fd s2" style="left:calc(100vw + var(--g) + var(--s)*2.5);top:12.195%;width:calc(var(--s)*1.5 - var(--gp));height:20.09%"><img src="img/about/me.webp" alt="포스트잇 벽 앞에서 웃는 김이서"></div>
    <figure class="xp fd s2" style="left:calc(100vw + var(--gi) + (var(--ci) + var(--gp))*0);top:40.5%"><div><img src="img/about/r1.webp" alt=""></div><figcaption>01 · 이야기 묶기</figcaption></figure>
    <figure class="xp fd s2" style="left:calc(100vw + var(--gi) + (var(--ci) + var(--gp))*1);top:40.5%"><div><img src="img/about/r2.webp" alt=""></div><figcaption>02 · 시안은 여러 개</figcaption></figure>
@@ -522,7 +523,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const XW=2560;let XH=1625;/* How I work 줄이 화면 아래쪽에 오도록 끝나는 자리 */
 const us=$("#us"),trk=$("#trk"),path=$("#xl");
-const P1=$("#p1"),P2=$("#p2");
+const P2=$("#p2");
 const T=(f,ms)=>setTimeout(f,RM?0:ms);
 /* 첫 화면 1) 제목이 쳐지고  2) 마침표 옆에서 분홍 네모가 나와 오른쪽으로 가고 회색 네모들이 뒤따라 흩어진다 */
 /* 네모 하나 = [흐름 위의 자리, 옆으로 벗어난 정도, 크기, 진하기]: 마침표에서 퍼져 나가며, 몇 개만 또렷하고 끝으로 갈수록 옅다 */
@@ -600,7 +601,7 @@ function first(q){
   if(q!==lastQ){
     h0.style.transform=`translateY(${-D}px)`;
     path.style.strokeDashoffset=1-v;
-    [P1,P2,...$$(".s1p")].forEach(e=>e.classList.toggle("on",q>.01));
+    [P2,...$$(".s1p")].forEach(e=>e.classList.toggle("on",q>.01));
     if(open)Q.forEach((e,i)=>{if(i!==K)e.style.opacity=OP[i]*c((G.fy+POS[i][1]-pan*R-84)/60);}); /* 머리글에 닿기 전에 사라진다 */
     lastQ=q;
   }
