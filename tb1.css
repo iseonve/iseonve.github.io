@@ -156,7 +156,7 @@
 @media (min-width:761px) and (max-width:1300px){
 :root:not(#a):not(#b):not(#c):not(#d) body .sktrack.sktrack{padding:0 32px!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .mwf .st figure:first-child img{width:97.2%!important}
-:root:not(#a):not(#b):not(#c):not(#d) body #wf #w11 img,:root:not(#a):not(#b):not(#c):not(#d) body #wf #w21 img,:root:not(#a):not(#b):not(#c):not(#d) body #wf #w31 img{width:97.2%!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #wf #w11>img,:root:not(#a):not(#b):not(#c):not(#d) body #wf #w11 .wzw>img,:root:not(#a):not(#b):not(#c):not(#d) body #wf #w21>img,:root:not(#a):not(#b):not(#c):not(#d) body #wf #w21 .wzw>img,:root:not(#a):not(#b):not(#c):not(#d) body #wf #w31>img,:root:not(#a):not(#b):not(#c):not(#d) body #wf #w31 .wzw>img{width:97.2%!important}
 }
 @media (min-width:761px) and (max-width:1100px){
 :root:not(#a):not(#b):not(#c):not(#d) body .cs-proc .plist h3{font-size:28px!important}
