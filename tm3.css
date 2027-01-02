@@ -68,4 +68,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root:not(#a):not(#b) body .xcat .xcat-all + .xcat-all{margin-top:80px!important}
 :root:not(#a):not(#b) body .xcat .xcat-all .xcat-grid{row-gap:40px!important}
 :root:not(#a):not(#b) body .xcat .xcat-all figcaption{margin-top:16px!important}
+:root:not(#a):not(#b) body .cin .c5.c5{gap:16px!important}
+:root:not(#a):not(#b) body .cin .c5 .c5-r{gap:16px!important;grid-template-rows:auto 46vw!important}
+:root:not(#a):not(#b) body .cin .c5 .c5-kw{height:auto!important;padding:16px!important}
+:root:not(#a):not(#b) body .cin .c5 .kw-rows.kw-rows{position:static!important;transform:none!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;width:auto!important}
+:root:not(#a):not(#b) body .cin .c5 .kw-rows.kw-rows div{display:flex!important;gap:8px!important;width:100%!important}
+:root:not(#a):not(#b) body .cin .c5 .kw-rows.kw-rows b{flex:1 1 auto!important;justify-content:center!important;height:56px!important;padding:0 10px!important;font-size:18px!important;letter-spacing:-.03em!important}
+:root:not(#a):not(#b) body .cin .c5 .kw-rows.kw-rows .kc{width:56px!important;height:56px!important;flex:none!important}
+:root:not(#a):not(#b) body .cin .c5 .kw-rows.kw-rows .kc svg{width:26px!important;height:26px!important}
+:root:not(#a):not(#b) body .cin .c5 .kw-rows.kw-rows .kp{width:auto!important;min-width:44px!important;height:56px!important;flex:1 1 44px!important}
 }
