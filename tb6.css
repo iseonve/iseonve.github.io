@@ -1,0 +1,15 @@
+/* 어바웃, 태블릿 (761~1263). 폰과 1264 이상에는 영향 없음 */
+@media (min-width:761px) and (max-width:1263px){
+html:root body#top .stp n-b{white-space:nowrap}
+html:root body#top :is(.tlb div,.tlb span,.stp span){word-break:keep-all}
+}
+@media (min-width:761px) and (max-width:1099px){
+html:root body#top :is(.bd,.s1t .bd,#p2){font-size:16px}
+}
+@media (min-width:761px) and (max-width:819px){
+html:root body#top .pz h2.pz-t.pz-t{font-size:40px!important}
+}
+@media (min-width:1100px) and (max-width:1263px){
+html:root body#top .pz-v{--fw:calc(var(--s)*2 - var(--gp))}
+html:root body#top .pz-frame img{object-position:50% 32%}
+}
