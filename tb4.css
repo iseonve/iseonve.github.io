@@ -58,7 +58,7 @@
 :root:not(#a):not(#b):not(#c):not(#d) body .ovn{margin-top:20px!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .ovi .pc{margin-top:20px!important;border-radius:16px!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .pc .tb{height:40px!important}
-:root:not(#a):not(#b):not(#c):not(#d) body .ovi .vw{height:clamp(240px,calc(100svh - 660px),540px)!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .ovi .vw{height:clamp(160px,calc(100svh - 660px),540px)!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .ovi .cap.cap{font-size:14px!important}
 }
 @media (min-width:861px) and (max-width:1100px){
