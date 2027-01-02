@@ -218,3 +218,8 @@
 @media (min-width:761px) and (max-width:1263px){
 :root:not(#a):not(#b):not(#c):not(#d) body #develop .skblk{width:auto!important;margin-left:-32px!important;margin-right:-32px!important}
 }
+@media (min-width:761px) and (max-width:900px){
+:root:not(#a):not(#b):not(#c):not(#d) body #define .pname{gap:4px 20px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #define .pname b{flex:0 0 100%!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #define .pname span{padding:0!important}
+}
