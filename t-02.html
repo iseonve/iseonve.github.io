@@ -212,7 +212,11 @@ html body #develop .msum.msum p:first-child b{grid-row:span 4}
 }
 @media (min-width:761px) and (max-width:1000px){
 html body #research ol.sfd.sfd{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-html body #research .covw .cov .cn.cn b .tp{display:table;margin:0 0 6px}
+html body #research .covw .cov .cn.cn b{display:block!important;min-width:0}
+html body #research .covw .cov .cn.cn b .tp{display:table!important;width:auto!important;margin:0 0 6px!important}
+html body #research .covw .cov .cr.hd .lgd2.lgd2{flex-wrap:wrap;gap:4px 10px;font-size:13px!important}
+html body #research .covw .cov .cr.hd .lgd2.lgd2 span{white-space:nowrap}
+html body #research ul.stg4.stg4>li:nth-child(even) .sh4{min-width:84px}
 html body #develop .mbox.mbox .mp b{font-size:12px;letter-spacing:-.04em}
 }</style>
 <meta name="format-detection" content="telephone=no">
