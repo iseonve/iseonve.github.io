@@ -76,5 +76,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root:not(#a):not(#b) body .cin .c5 .kw-rows.kw-rows b{flex:1 1 auto!important;justify-content:center!important;height:56px!important;padding:0 10px!important;font-size:18px!important;letter-spacing:-.03em!important}
 :root:not(#a):not(#b) body .cin .c5 .kw-rows.kw-rows .kc{width:56px!important;height:56px!important;flex:none!important}
 :root:not(#a):not(#b) body .cin .c5 .kw-rows.kw-rows .kc svg{width:26px!important;height:26px!important}
-:root:not(#a):not(#b) body .cin .c5 .kw-rows.kw-rows .kp{width:auto!important;min-width:44px!important;height:56px!important;flex:1 1 44px!important}
+:root:not(#a):not(#b) body .cin .c5 .kw-rows.kw-rows .kp{background-image:url(img/pj03/hero-tower-s.webp)!important;width:auto!important;min-width:44px!important;height:56px!important;flex:1 1 44px!important}
 }
