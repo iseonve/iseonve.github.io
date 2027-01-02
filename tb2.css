@@ -30,6 +30,130 @@
 :root:not(#a):not(#b):not(#c):not(#d) body .fh{--fs:52px!important;--tr:414px!important}
 }
 @media (min-width:761px) and (max-width:1199px){
-:root:not(#a):not(#b):not(#c):not(#d) body [data-rv],:root:not(#a):not(#b):not(#c):not(#d) body [data-r],:root:not(#a):not(#b):not(#c):not(#d) body .rv{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;transition:none!important}
+:root:not(#a):not(#b):not(#c):not(#d) body [data-rv],:root:not(#a):not(#b):not(#c):not(#d) body [data-r],:root:not(#a):not(#b):not(#c):not(#d) body .rv,:root:not(#a):not(#b):not(#c):not(#d) body .sq,:root:not(#a):not(#b):not(#c):not(#d) body .kpp li.ppx,:root:not(#a):not(#b):not(#c):not(#d) body .pnote2>*,:root:not(#a):not(#b):not(#c):not(#d) body .rtl .rtd.me,:root:not(#a):not(#b):not(#c):not(#d) body .rtl .rtc li.me,:root:not(#a):not(#b):not(#c):not(#d) body .dbc.af.afx{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;transition:none!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .mbox .mp{opacity:1!important;transition:none!important;transform:translate(-14px,-50%)!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .jour .jf{opacity:1!important;transition:none!important;transform:translate(-50%,-50%)!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .jour .jsv{clip-path:none!important;transition:none!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .mbox .q,:root:not(#a):not(#b):not(#c):not(#d) body .ufsvg .uf-n,:root:not(#a):not(#b):not(#c):not(#d) body .ufsvg .uf-l,:root:not(#a):not(#b):not(#c):not(#d) body .dbc .dbn,:root:not(#a):not(#b):not(#c):not(#d) body .vpc .vps,:root:not(#a):not(#b):not(#c):not(#d) body .rszoom .rpin{opacity:1!important;transition:none!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .fhmw .fl{opacity:1!important;transform:none!important;transition:none!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .wf .wfp,:root:not(#a):not(#b):not(#c):not(#d) body .wf .wfd,:root:not(#a):not(#b):not(#c):not(#d) body .wf .wfn,:root:not(#a):not(#b):not(#c):not(#d) body .wf .wfr{opacity:1!important;transform:none!important;transition:none!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .fcs>li,:root:not(#a):not(#b):not(#c):not(#d) body .vpm>li{background-color:#1A1A1D!important;transition:none!important}
 }
-
+@media (min-width:761px) and (max-width:1300px){
+:root:not(#a):not(#b):not(#c):not(#d) body .fhmw{margin-left:32px!important;margin-right:32px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .qst em{white-space:nowrap!important}
+}
+@media (min-width:761px) and (max-width:1100px){
+:root:not(#a):not(#b):not(#c):not(#d) body .cs-proc .pin{padding:110px 32px!important;align-items:stretch!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .cs-proc .plist{max-width:none!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .cs-proc .dd{width:100%!important}
+}
+@media (min-width:761px) and (max-width:1139px){
+:root:not(#a):not(#b):not(#c):not(#d) body .wfx{display:none!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .mwf{display:block!important;margin:40px 0 0!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .mwf section{margin:0 0 72px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .mwf section:last-child{margin-bottom:0!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .mwf h4{font-size:20px!important;line-height:1.5!important;font-weight:700!important;color:var(--ac)!important;margin:0 0 20px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .mwf h4 small{display:none!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .mwf .st{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:24px!important;overflow:visible!important;margin:0!important;padding:0!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .mwf figure{margin:0!important;position:relative!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .mwf figure img{display:block!important;width:100%!important;height:auto!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .mwf figure+figure::before{content:""!important;position:absolute!important;left:-17px!important;top:34%!important;width:8px!important;height:8px!important;border-top:2px solid #77777E!important;border-right:2px solid #77777E!important;transform:rotate(45deg)!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .mwf figcaption{margin:16px 0 0!important;font-size:13px!important;line-height:1.5!important;color:#9D9DA4!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .mwf figcaption b{display:block!important;font-size:16px!important;line-height:1.5!important;color:#F2F2F2!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .mwf .tap{display:block!important;width:fit-content!important;margin:10px 0 0!important;padding:5px 12px!important;border-radius:999px!important;background:var(--ac-bg)!important;color:var(--ac-2)!important;font-size:13px!important;line-height:20px!important;font-weight:600!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .mwf .s2n{display:flex!important;flex-wrap:wrap!important;gap:6px 24px!important;align-items:baseline!important;margin:24px 0 0!important;padding:20px 24px!important;border-radius:16px!important;background:#1A1A1D!important;font-size:14px!important;line-height:1.6!important;color:#BDBDC3!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .mwf .s2n b{flex:0 0 100%!important;font-size:16px!important;color:#F2F2F2!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .mwf .s2n small{margin-left:8px!important;color:#9D9DA4!important;font-size:13px!important}
+}
+@media (min-width:761px) and (max-width:1139px){
+:root:not(#a):not(#b):not(#c):not(#d) body .fcs{margin-top:96px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .mwf section:nth-of-type(2) .st{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:20px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .mwf section:nth-of-type(2) figure+figure::before{left:-15px!important}
+}
+@media (min-width:761px) and (max-width:1100px){
+:root:not(#a):not(#b):not(#c):not(#d) body .ufw .uf2{display:none!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .pvf{display:block!important;margin:0 auto!important;max-width:460px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .ufw{overflow:visible!important;padding:32px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .karr{transform:none!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .kpp li{flex-direction:column!important;align-items:flex-start!important;gap:10px!important;padding:16px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .krow .kin{padding:24px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .ptop{flex-direction:row!important;align-items:center!important;gap:28px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .vpc3 .vsvg{display:none!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .vpc3 .vsvg.vtb{display:block!important;max-width:860px!important;margin:0 auto!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .vtb .tt{font-size:24px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .vtb .st{font-size:16px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .vtb .ct{font-size:13px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .vtb .bn{font-size:12px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .vtb .ar{transform:none!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .aff{grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:32px 12px!important;padding:24px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .aff .ac{grid-column:span 3!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .aff .ac:nth-child(n+5){grid-column:span 4!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .aff .sn{min-height:72px!important;font-size:14px!important;line-height:1.5!important;padding:12px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .aff .ah{min-height:80px!important;font-size:14px!important;padding:12px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .ba{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr)!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .ba .bap figure:first-child{grid-column:1!important;grid-row:2 / span 2!important;padding:24px 24px 28px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .ba .bap figure:last-child{grid-column:3!important;grid-row:2!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .ba .bal{grid-column:3!important;grid-row:3!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .ba::after{display:grid!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #review .rv3 ol{grid-template-columns:1fr 1fr!important;grid-template-rows:auto auto!important;grid-auto-flow:column!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #review .rv3 li+li::before{display:none!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #test .u5p{grid-template-columns:repeat(6,minmax(0,1fr))!important;row-gap:24px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #test .u5p li{grid-column:span 2!important;padding:12px 20px!important;border-left:1px solid #2B2B30!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #test .u5p li:nth-child(n+4){grid-column:span 3!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #test .u5p li:nth-child(1),:root:not(#a):not(#b):not(#c):not(#d) body #test .u5p li:nth-child(4){border-left:0!important;padding-left:0!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #spec .iox2{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #spec .iox2 .rc{grid-column:span 2!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #spec .iox2 .rc:nth-child(n+4){grid-column:span 3!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .sbm .sbg{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:32px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .sbm .sbg figure:last-child:nth-child(odd){grid-column:1 / -1!important;justify-self:center!important;width:calc(50% - 16px)!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #develop .cvi .nb{flex:none!important}
+}
+@media (min-width:761px) and (max-width:1000px){
+:root:not(#a):not(#b):not(#c):not(#d) body #develop .dcg{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #develop .dcg>section:last-child{grid-column:1 / -1!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #research .pq3 .pql{margin:0 0 12px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #develop .cviz{padding:24px 20px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #develop .cvl{gap:12px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #develop .cvl li{padding:16px 14px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #develop .cvl b{font-size:16px!important;line-height:1.5!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .vtw li>div{padding:16px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .vtw .vt4 li>div{padding:16px 14px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .vtw li b{font-size:18px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .vtw li p{flex-wrap:wrap!important;gap:2px 8px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .three{gap:40px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .three li{padding:24px 20px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .three b{font-size:20px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .three li+li::before{left:-40px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .fhmw .fo-w{width:112px!important;top:-8px!important;right:-14px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .fhmw .fo-ph{width:180px!important;left:-36px!important;bottom:-44px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #test .u3k{grid-template-columns:repeat(4,1fr)!important;gap:0!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #test .u3h,:root:not(#a):not(#b):not(#c):not(#d) body #test .u3r{grid-template-columns:28px minmax(0,1fr) 150px 150px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #test .sq3{display:flex!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #test .u3h span:last-child{display:block!important}
+}
+@media (min-width:761px) and (max-width:960px){
+:root:not(#a):not(#b):not(#c):not(#d) body #research .pin7>ul li:not(.nxt7){grid-template-columns:1fr!important;row-gap:12px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #research .pin7>ul li:not(.nxt7) b{grid-row:2!important;grid-column:1!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #research .pin7>ul li:not(.nxt7) p{margin-top:0!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #research .pin7>ul li{padding:20px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #research .pin7>ul li b{white-space:nowrap!important}
+}
+@media (min-width:761px) and (max-width:1263px){
+:root:not(#a):not(#b):not(#c):not(#d) body #develop .mwrap{grid-template-columns:1fr!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #develop .mlist ul{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:repeat(5,auto)!important;grid-auto-flow:column!important;column-gap:20px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #develop .skhead{padding-left:32px!important;padding-right:32px!important}
+}
+@media (min-width:761px) and (max-width:1000px){
+:root:not(#a):not(#b):not(#c):not(#d) body #develop .mlist ul{grid-template-columns:1fr 1fr!important;grid-template-rows:repeat(10,auto)!important}
+}
+@media (min-width:761px) and (max-width:1300px){
+:root:not(#a):not(#b):not(#c):not(#d) body #define .jour .jsv{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .vsvg:not(.vtb) .ar{transform:translateX(-45px) scale(.85)!important;transform-box:fill-box!important;transform-origin:50% 50%!important}
+}
+@media (min-width:1140px) and (max-width:1263px){
+:root:not(#a):not(#b):not(#c):not(#d) body #wf{grid-template-columns:repeat(4,calc((100% - 140px)/4)) 140px!important;min-width:0!important}
+:root:not(#a):not(#b):not(#c):not(#d) body #wf .wfp,:root:not(#a):not(#b):not(#c):not(#d) body #wf .wfp.wt{width:128px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .wfx{overflow:visible!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .fcs{margin-top:96px!important}
+}
