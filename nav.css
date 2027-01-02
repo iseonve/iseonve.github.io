@@ -97,8 +97,8 @@ html body.ix-scrolled:not(.ix-menu) #ix-mb .ix-mc { background: rgba(10, 10, 12,
 }
 @media (min-width: 372px) and (max-width: 760px) { html body .nv-host .nv-bar span { white-space: nowrap; } html body .nv-host .nv-bar { letter-spacing: -.01em; } }
 
-/* 태블릿 (761~1263): 바깥 여백 56, 위쪽 글은 닫기 버튼 아래로 16, 뒤 글자가 비치지 않게 */
-@media (min-width: 761px) and (max-width: 1263px) {
+/* 태블릿 (761~1300): 바깥 여백 56, 위쪽 글은 닫기 버튼 아래로 16, 뒤 글자가 비치지 않게 */
+@media (min-width: 761px) and (max-width: 1300px) {
   html body .nv-host { background: radial-gradient(620px circle at 84% 18%, rgba(240, 105, 159, .045), transparent 70%), #030304 !important; }
   html body .nv-host .nv, html body .nv-host .nv.nv-on { width: calc(100% - 112px); --pt: 96px; }
 }
