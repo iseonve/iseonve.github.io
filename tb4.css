@@ -65,5 +65,5 @@
 :root:not(#a):not(#b):not(#c):not(#d) body .ovn{min-height:180px!important;margin:12px 0!important}
 }
 @media (min-width:761px) and (max-width:1100px) and (orientation:portrait){
-:root:not(#a):not(#b):not(#c):not(#d) body .fh .fh-bg.fh-bg{width:100vw!important;height:auto!important;left:0!important;top:calc(var(--H) - 160.5vw)!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .fh .fh-bg.fh-bg{width:100vw!important;height:auto!important;left:0!important;top:calc(var(--H) - 157vw)!important}
 }
