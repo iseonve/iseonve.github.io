@@ -123,6 +123,7 @@
 @media (min-width:761px) and (max-width:1300px){
 :root:not(#a):not(#b):not(#c):not(#d) body .hyr .wh{margin-left:-22px!important;clip-path:inset(0 0 0 22px)!important;gap:0!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .hyr .wh i{position:relative!important;padding-left:22px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .hyr .wh::before{box-sizing:border-box!important;padding-left:22px!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .hyr .wh i:not(:last-child)::after{content:none!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .hyr .wh i:not(:first-child)::before{content:"·"!important;position:absolute!important;left:8px!important;color:#7E8783!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .hyr.me .wh i:not(:first-child)::before{color:#BFE3D4!important}

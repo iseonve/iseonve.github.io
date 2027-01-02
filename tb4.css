@@ -53,7 +53,8 @@
 @media (min-width:761px) and (max-width:860px){
 :root:not(#a):not(#b):not(#c):not(#d) body .ovt .dp.dp{display:block!important;margin-top:16px!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .ovt .dp br{display:none!important}
-:root:not(#a):not(#b):not(#c):not(#d) body .ovs{padding:72px 32px 0!important;align-items:center!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .fh+.ovw.ovw{margin-top:0!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .ovs{padding:96px 32px 0!important;align-items:flex-start!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .ovn{margin-top:20px!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .ovi .pc{margin-top:20px!important;border-radius:16px!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .pc .tb{height:40px!important}
