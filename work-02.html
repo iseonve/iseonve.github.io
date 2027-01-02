@@ -209,7 +209,6 @@ html body #define .kpp.kpp,html body #define .kpp.kpp li{min-width:0}
 html body #define .kpp.kpp p{white-space:normal;word-break:keep-all;min-width:0}
 html body #develop .cvi.cvi span{white-space:normal;min-width:0;align-items:flex-start;line-height:1.5}
 html body #develop .cvi.cvi .nb{flex:none}
-html body .blk.skblk{overflow-x:clip}
 html body #research .sfn.sfn .fb b{white-space:nowrap}
 html body #research .sfn.sfn li.on .fb i{min-width:200px}
 html body #develop .msum.msum p{grid-template-columns:88px repeat(3,minmax(0,1fr))!important}
@@ -219,6 +218,15 @@ html body #develop .msum.msum p:first-child b{grid-row:span 4}
 html body #research ol.sfd.sfd{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 html body #research ul.stg4.stg4>li:nth-child(even) .sh4{min-width:84px}
 html body #develop .mbox.mbox .mp b{font-size:12px;letter-spacing:-.04em}
+}
+@media (min-width:761px) and (max-width:900px){
+html body #test ol.t3l.t3l{gap:28px}
+html body #test ol.t3l.t3l li{display:grid;grid-template-columns:16px minmax(0,1fr);column-gap:16px;text-align:left!important}
+html body #test ol.t3l.t3l li>*{grid-column:2}
+html body #test ol.t3l.t3l li>.nd{grid-column:1;grid-row:1;margin:4px 0 0}
+html body #test ol.t3l.t3l li>b{grid-row:1;margin:0}
+html body #test ol.t3l.t3l li>.eb2{justify-self:start}
+html body #test ol.t3l.t3l li:not(:last-child)::after{left:7px!important;top:26px!important;bottom:-28px;width:2px!important;height:auto!important}
 }</style>
 <meta name="format-detection" content="telephone=no">
 <link rel="stylesheet" href="m2.css?v=a535ebfa">
