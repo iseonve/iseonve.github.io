@@ -1,9 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>y</title><body style="margin:0;background:#26262b;color:#fff;font:13px/1.5 monospace"><pre id="o">..</pre><script>
-/* 여러 페이지를 여러 너비로 열어 높이, 넘침, 그림 자리 비교. l=page@width,... */
-const q=new URLSearchParams(location.search),out=[];
-setTimeout(()=>q.get("l").split(",").forEach((it,n)=>{const[p,w]=it.split("@"),f=document.createElement("iframe");f.width=w;f.height=800;f.style.cssText="position:fixed;left:-9999px;border:0";f.setAttribute("aria-hidden","true");f.src=p+"?a="+q.get("a");f.onload=()=>setTimeout(()=>{const D=f.contentDocument,W=f.contentWindow;let ov=0,bad=0,im=[];
-D.querySelectorAll("main img,.page img,section img").forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||!e.naturalWidth)return;im.push([r.left|0,(r.top+W.scrollY)|0,r.width|0,r.height|0].join());const c=W.getComputedStyle(e);if(c.objectFit=="fill"&&c.transform=="none"&&Math.abs(r.width/r.height/(e.naturalWidth/e.naturalHeight)-1)>.02){bad++;im.name=(im.name||"")+" "+e.currentSrc.split("/").pop()+" "+[r.width,r.height,e.naturalWidth,e.naturalHeight].map(x=>x|0)}});
-let op=0;D.querySelectorAll("[data-r]").forEach(e=>{if(W.getComputedStyle(e).opacity<.99)op++});
-let h=0;for(const c of im.join("|"))h=(h*31+c.charCodeAt(0))|0;
-out[n]=it+" H"+D.documentElement.scrollHeight+" sw"+D.documentElement.scrollWidth+"/"+D.documentElement.clientWidth+" imgs "+im.length+" ratio-bad "+bad+(im.name||"")+" hidden[data-r] "+op+" details open "+D.querySelectorAll(".rsg details[open]").length+"/"+D.querySelectorAll(".rsg details").length+" summary h "+[...D.querySelectorAll(".rsg summary")].map(e=>e.getBoundingClientRect().height|0)+" hmw "+[...D.querySelectorAll(".fhmw")].map(e=>e.getBoundingClientRect().height|0)+" posHash "+h;document.getElementById("o").textContent=out.join("\n")},6000);document.body.append(f)}),1500);
-</script>
