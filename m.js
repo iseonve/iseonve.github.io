@@ -13,5 +13,5 @@ const c=()=>{if(innerWidth>760)return;const b=t.querySelector('[aria-selected="t
 c();addEventListener("load",c);if(document.fonts)document.fonts.ready.then(c);
 new MutationObserver(c).observe(t,{subtree:true,attributes:true,attributeFilter:["aria-selected"]});})();
 
-/* 폰에서만: 하위 그룹을 펼친 채로 보여 줌 (글이 누르는 뒤에 숨지 않게) */
-(()=>{if(innerWidth<=760)document.querySelectorAll(".rsg details").forEach(d=>d.open=true);})();
+/* 폰에서만: 하위 그룹은 늘 접힌 채로 시작 (뒤로 가기로 돌아왔을 때도) */
+addEventListener("pageshow",e=>{if(e.persisted&&innerWidth<=760)document.querySelectorAll(".rsg details[open]").forEach(d=>d.open=false);});
