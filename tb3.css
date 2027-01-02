@@ -1,0 +1,16 @@
+/* 태블릿 (761 이상 1300 이하). 760 이하와 1301 이상에는 영향 없음 */
+@media (min-width:761px) and (max-width:1100px){
+:root:not(#a):not(#b):not(#c):not(#d) body .fh{--fs:56px!important;--H:clamp(560px,64svh,760px)!important;--tr:444px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .fh .fh-in{padding:112px 0 24px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .fh .fh-p{max-width:330px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .fh .fh-f dd{white-space:normal!important;text-wrap:balance!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .fh .fh-f{padding:36px 32px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .fh .fh-f div{padding:0 12px!important}
+}
+@media (min-width:761px) and (max-width:820px){
+:root:not(#a):not(#b):not(#c):not(#d) body .fh{--fs:52px!important;--tr:414px!important}
+}
+@media (min-width:761px) and (max-width:1199px){
+:root:not(#a):not(#b):not(#c):not(#d) body [data-rv],:root:not(#a):not(#b):not(#c):not(#d) body [data-r],:root:not(#a):not(#b):not(#c):not(#d) body .rv{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;transition:none!important}
+}
+
