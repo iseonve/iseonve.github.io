@@ -93,9 +93,9 @@
 :root:not(#a):not(#b):not(#c):not(#d) body .ffl .ffc ul li{border-radius:16px!important;line-height:1.4!important;word-break:keep-all!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .ffl .sarr{display:grid!important;place-items:center!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .ufsvg{display:none!important}
-:root:not(#a):not(#b):not(#c):not(#d) body .pvf{display:block!important;margin:0 auto!important;max-width:460px!important}
-:root:not(#a):not(#b):not(#c):not(#d) body .ufw{overflow:visible!important;padding:32px!important}
-:root:not(#a):not(#b):not(#c):not(#d) body .ufx{overflow:visible!important;padding:28px 20px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .pvf{display:block!important;margin:32px 0 0!important;max-width:none!important;padding:32px!important;box-sizing:border-box!important;border-radius:28px!important;background:#1A1A1D!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .pvf svg{max-width:460px!important;margin:0 auto!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .ufx{display:none!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .ia{min-width:0!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .iacols{gap:12px!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .ian{padding:8px 10px!important;word-break:keep-all!important}

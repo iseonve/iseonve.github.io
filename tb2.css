@@ -72,9 +72,9 @@
 :root:not(#a):not(#b):not(#c):not(#d) body .mwf section:nth-of-type(2) figure+figure::before{left:-15px!important}
 }
 @media (min-width:761px) and (max-width:1100px){
-:root:not(#a):not(#b):not(#c):not(#d) body .ufw .uf2{display:none!important}
-:root:not(#a):not(#b):not(#c):not(#d) body .pvf{display:block!important;margin:0 auto!important;max-width:460px!important}
-:root:not(#a):not(#b):not(#c):not(#d) body .ufw{overflow:visible!important;padding:32px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .ufw{display:none!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .pvf{display:block!important;margin:32px 0 0!important;max-width:none!important;padding:32px!important;box-sizing:border-box!important;border-radius:28px!important;background:#1A1A1D!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .pvf svg{max-width:460px!important;margin:0 auto!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .karr{transform:none!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .kpp li{flex-direction:column!important;align-items:flex-start!important;gap:10px!important;padding:16px!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .krow .kin{padding:24px!important}
@@ -156,4 +156,11 @@
 :root:not(#a):not(#b):not(#c):not(#d) body #wf .wfp,:root:not(#a):not(#b):not(#c):not(#d) body #wf .wfp.wt{width:128px!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .wfx{overflow:visible!important}
 :root:not(#a):not(#b):not(#c):not(#d) body .fcs{margin-top:96px!important}
+}
+@media (min-width:761px) and (max-width:900px){
+:root:not(#a):not(#b):not(#c):not(#d) body .sxc.wide{overflow:visible!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .sxc.wide svg{min-width:0!important}
+}
+@media (min-width:761px) and (max-width:1263px){
+:root:not(#a):not(#b):not(#c):not(#d) body .bnd.b-g:empty{padding:0!important}
 }
