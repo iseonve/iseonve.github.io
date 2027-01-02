@@ -164,3 +164,22 @@
 @media (min-width:761px) and (max-width:1263px){
 :root:not(#a):not(#b):not(#c):not(#d) body .bnd.b-g:empty{padding:0!important}
 }
+@media (min-width:761px) and (max-width:900px){
+:root:not(#a):not(#b):not(#c):not(#d) body .sxc.wide svg text{font-size:18px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .sxc.wide .pl rect{transform-box:fill-box!important;transform-origin:center!important;transform:scale(1.26,1.2)!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .sxc.wide .dl.ds{transform:translateX(-14px)!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .blk.tv .vtf{position:static!important;transform:none!important;margin:24px 0 0!important;justify-content:flex-start!important}
+}
+@media (min-width:901px) and (max-width:1100px){
+:root:not(#a):not(#b):not(#c):not(#d) body .sxc.wide svg text{font-size:15px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .sxc.wide .pl rect{transform-box:fill-box!important;transform-origin:center!important;transform:scale(1.1,1.08)!important}
+}
+@media (min-width:761px) and (max-width:1100px){
+:root:not(#a):not(#b):not(#c):not(#d) body .vtb .bn{font-size:13px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .dch .ns{font-size:14px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .dch .nl{font-size:15px!important}
+}
+@media (min-width:1101px) and (max-width:1263px){
+:root:not(#a):not(#b):not(#c):not(#d) body .uf2 text{font-size:15px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .uf2 text.s,:root:not(#a):not(#b):not(#c):not(#d) body .uf2 text.s2,:root:not(#a):not(#b):not(#c):not(#d) body .uf2 .lb text{font-size:13.5px!important}
+}

@@ -140,3 +140,7 @@
 :root:not(#a):not(#b):not(#c):not(#d) body #wf .wfn{margin-left:36px!important;padding:16px!important}
 :root:not(#a):not(#b):not(#c):not(#d) body #wf .wfn3{margin-left:0!important}
 }
+@media (min-width:761px) and (max-width:860px){
+:root:not(#a):not(#b):not(#c):not(#d) body .mbox .mp{font-size:13px!important;gap:6px!important}
+:root:not(#a):not(#b):not(#c):not(#d) body .mbox .mp[style*="--o:0"],:root:not(#a):not(#b):not(#c):not(#d) body .mbox .mp[style*="left:7"]{transform:translate(-26px,-50%)!important}
+}
